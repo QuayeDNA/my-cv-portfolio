@@ -1,1 +1,433 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #1b1722;
+  --color-bone: #f1ede2;
+  --color-carbon: #2f44b8;
+  --color-folder: #d9a21b;
+  --color-ledger: #2e6b4f;
+  --color-index: #e3a6a0;
+  --color-tracing: #e2e0d8;
+  --color-pad: #c23b2a;
+  --color-mimeo: #b9a7db;
+
+  --font-sans: "Funnel Sans", system-ui, sans-serif;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --frame: 16px;
+  --frame-mobile: 8px;
+  --tab-h: 44px;
+  --tab-h-active: 52px;
+  --tab-r: 14px;
+  --fillet: 14px;
+  --tab-gap: 4px;
+  --tab-overlap: calc(var(--tab-h-active) - var(--tab-h));
+  --row-inset: calc(var(--body-r) + var(--fillet));
+  --body-r: 28px;
+  --body-r-mobile: 20px;
+  --t-hover: 160ms;
+  --t-switch: 480ms;
+  --sheet-max: 90rem;
+  --page-gutter: clamp(1.25rem, 5vw, 4rem);
+  --marquee-h: 56px;
+  --marquee-h-mobile: 44px;
+  --marquee-speed: 70px;
+  --marquee-speed-mobile: 45px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media screen {
+    html,
+    body,
+    #root {
+      height: 100%;
+    }
+
+    body {
+      overflow: hidden;
+    }
+  }
+
+  body {
+    @apply bg-bone font-sans text-ink antialiased;
+    font-synthesis-weight: none;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-bone);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .muted {
+    opacity: var(--muted-opacity, 0.8);
+  }
+
+  .tab-strip {
+    position: relative;
+  }
+
+  .page-stage {
+    position: relative;
+    min-height: 0;
+    flex: 1;
+  }
+
+  .folder-footer,
+  .page-gutter {
+    padding-inline: var(--page-gutter);
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sheet {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, currentColor 35%, transparent) transparent;
+  }
+
+  .sheet::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .sheet::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sheet::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, currentColor 30%, transparent);
+  }
+
+  .sheet::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, currentColor 45%, transparent);
+  }
+
+  .sheet:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -4px;
+  }
+
+  .sheet-in {
+    animation: sheet-in var(--t-switch) var(--ease-paper) both;
+  }
+
+  .sheet-body > header {
+    animation: sheet-head 260ms var(--ease-paper) both;
+  }
+
+  .sheet-body > :not(header) {
+    animation: sheet-body 300ms var(--ease-paper) 60ms both;
+  }
+
+  .page-rule {
+    transform-origin: left;
+    animation: page-rule 220ms var(--ease-paper) both;
+  }
+
+  .paper {
+    background-image: url("/paper-256.svg");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+    background-attachment: fixed; /* tabs, fillets, and page share one texture grid */
+  }
+  
+  .tab-fillet {
+    position: absolute;
+    top: calc(var(--tab-h) - var(--fillet));
+    width: var(--fillet);
+    height: var(--fillet);
+    pointer-events: none;
+    background-color: var(--tab-stock);
+  }
+  .tab-fillet-left {
+    right: 100%;
+    -webkit-mask-image: radial-gradient(circle at 0 0, transparent calc(var(--fillet) - 0.5px), #000 calc(var(--fillet) + 0.5px));
+    mask-image: radial-gradient(circle at 0 0, transparent calc(var(--fillet) - 0.5px), #000 calc(var(--fillet) + 0.5px));
+  }
+  .tab-fillet-right {
+    left: 100%;
+    -webkit-mask-image: radial-gradient(circle at 100% 0, transparent calc(var(--fillet) - 0.5px), #000 calc(var(--fillet) + 0.5px));
+    mask-image: radial-gradient(circle at 100% 0, transparent calc(var(--fillet) - 0.5px), #000 calc(var(--fillet) + 0.5px));
+  }
+
+  .marquee {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: var(--marquee-h);
+    border-radius: var(--body-r);
+    overflow: hidden;
+  }
+
+  .marquee-viewport {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation-name: marquee;
+    animation-duration: 30s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .marquee[data-direction="right"] .marquee-track {
+    animation-direction: reverse;
+  }
+
+  .marquee-half {
+    display: flex;
+    align-items: center;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-inline: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .marquee-dot {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: color-mix(in srgb, currentColor 30%, transparent);
+  }
+
+  .marquee-toggle {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    margin-inline: 0.5rem 0.75rem;
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .marquee-toggle:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --body-r: var(--body-r-mobile);
+  }
+
+  .marquee {
+    height: var(--marquee-h-mobile);
+    --marquee-speed: var(--marquee-speed-mobile);
+  }
+
+  .marquee-item {
+    font-size: 1.125rem;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-body {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-head {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-rule {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes view-transition-old {
+  to {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+}
+
+@keyframes view-transition-new {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+::view-transition-old(root) {
+  animation: view-transition-old var(--t-switch) var(--ease-paper) both;
+}
+
+::view-transition-new(root) {
+  animation: view-transition-new var(--t-switch) var(--ease-paper) both;
+}
+
+.app-shell {
+  padding-left: max(var(--frame-mobile), env(safe-area-inset-left));
+  padding-right: max(var(--frame-mobile), env(safe-area-inset-right));
+  padding-bottom: max(var(--frame-mobile), env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+  .app-shell {
+    padding-left: max(var(--frame), env(safe-area-inset-left));
+    padding-right: max(var(--frame), env(safe-area-inset-right));
+    padding-bottom: max(var(--frame), env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sheet-in,
+  .sheet-body > header,
+  .sheet-body > :not(header),
+  .page-rule {
+    animation: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 120ms !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: var(--color-ink) !important;
+  }
+
+  .app-shell {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: var(--color-ink) !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .page-stage {
+    padding: 0 !important;
+  }
+
+  .sheet {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    animation: none !important;
+    transform: none !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    background-image: none !important;
+    color: var(--color-ink) !important;
+  }
+
+  .sheet-body > header,
+  .sheet-body > :not(header) {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .page-rule {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .muted {
+    opacity: 1 !important;
+  }
+}
