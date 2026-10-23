@@ -71,16 +71,6 @@ export function Marquee({ stock, ink, text, direction }: MarqueeProps) {
           ))}
         </div>
       </div>
-      {!reduced && (
-        <button
-          type="button"
-          className="marquee-toggle"
-          aria-pressed={paused}
-          onClick={() => setPaused((value) => !value)}
-        >
-          {paused ? 'Play' : 'Pause'}
-        </button>
-      )}
     </div>
   )
 }

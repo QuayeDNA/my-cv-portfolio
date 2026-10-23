@@ -225,22 +225,6 @@
     border-radius: 9999px;
     background: color-mix(in srgb, currentColor 30%, transparent);
   }
-
-  .marquee-toggle {
-    position: relative;
-    z-index: 1;
-    flex: none;
-    margin-inline: 0.5rem 0.75rem;
-    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
-    border-radius: 9999px;
-    padding: 0.25rem 0.75rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-
-  .marquee-toggle:hover {
-    background: color-mix(in srgb, currentColor 12%, transparent);
-  }
 }
 
 @media (max-width: 639px) {

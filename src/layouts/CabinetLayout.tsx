@@ -232,7 +232,7 @@ export function CabinetLayout({ content }: { content?: SectionContent }) {
           >
             <div className="sheet-body flex min-h-full flex-1 flex-col">
               {content?.[section.id]}
-              <div className="mt-auto pt-12">
+              <div className="mt-auto py-12">
                 <Marquee
                   stock={nextSection.stock}
                   ink={nextSection.ink}
