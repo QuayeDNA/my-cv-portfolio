@@ -148,6 +148,7 @@ export function CabinetLayout({ content }: { content?: SectionContent }) {
   const pageStyle = {
     backgroundColor: section.stock,
     color: section.ink,
+    '--page-stock': section.stock,
   } as CSSProperties
 
   const nextSection = SECTIONS[(activeIndex + 1) % SECTIONS.length]

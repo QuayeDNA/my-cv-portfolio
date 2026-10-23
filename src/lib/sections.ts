@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 export type SectionId =
   | 'hello'
   | 'work'
-  | 'games'
+  | 'play'
   | 'about'
   | 'resume'
   | 'contact'
@@ -18,7 +18,7 @@ export type Section = {
 export const SECTIONS: Section[] = [
   { id: 'hello', label: 'Hello', stock: 'var(--color-carbon)', ink: 'var(--color-bone)' },
   { id: 'work', label: 'Work', stock: 'var(--color-folder)', ink: 'var(--color-ink)' },
-  { id: 'games', label: 'Games', stock: 'var(--color-ledger)', ink: 'var(--color-bone)' },
+  { id: 'play', label: 'Play', stock: 'var(--color-ledger)', ink: 'var(--color-bone)' },
   { id: 'about', label: 'About', stock: 'var(--color-index)', ink: 'var(--color-ink)' },
   { id: 'resume', label: 'Resume', stock: 'var(--color-tracing)', ink: 'var(--color-ink)' },
   { id: 'contact', label: 'Contact', stock: 'var(--color-pad)', ink: 'var(--color-bone)' },
@@ -27,26 +27,26 @@ export const SECTIONS: Section[] = [
 export const PATHS: Record<SectionId, string> = {
   hello: '/',
   work: '/work',
-  games: '/games',
+  play: '/play',
   about: '/about',
   resume: '/resume',
   contact: '/contact',
 }
 
 export const TITLES: Record<SectionId, string> = {
-  hello: 'David Quaye — software, design, and games from Accra',
+  hello: 'David Quaye — software, design and games from Accra',
   work: 'Work — David Quaye',
-  games: 'Games — David Quaye',
+  play: 'Play — David Quaye',
   about: 'About — David Quaye',
   resume: 'Resume — David Quaye',
   contact: 'Contact — David Quaye',
 }
 
 export const MARQUEE_LINES: Record<SectionId, string> = {
-  hello: 'Software, design and game worlds from Accra',
+  hello: 'Software, design and games from Accra',
   work: 'Selected work, filed and labelled',
-  games: 'Games, prototypes and play',
-  about: 'Rooted, not bounded',
+  play: 'Games, prototypes and practice',
+  about: 'A different vantage point',
   resume: 'The short version of a longer story',
   contact: 'Say hello — quayedavid245@gmail.com',
 }
