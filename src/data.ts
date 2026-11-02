@@ -15,7 +15,6 @@ export type ResumeRole = {
   title: string
   org: string
   points: string[]
-  download?: boolean
 }
 
 export const RESUME_ROLES: ResumeRole[] = [
@@ -55,9 +54,27 @@ export const RESUME_ROLES: ResumeRole[] = [
     title: 'Graphic design teaching assistant',
     org: 'Kids Seminar Program, 2019 to 2020',
     points: ['Taught children design fundamentals with Adobe tools.'],
-    download: true,
   },
 ]
+
+export const RESUME_SUMMARY =
+  'Full-stack developer building web, mobile, and client products for teams in Ghana and West Africa. I take work from interface design through implementation and deployment, with a focus on accessible, production-ready systems.'
+
+export const RESUME_SKILLS = [
+  'TypeScript',
+  'React',
+  'Next.js',
+  'React Native',
+  'Angular',
+  'Node.js',
+  'PostgreSQL',
+  'Supabase',
+  'Tailwind CSS',
+  'Kotlin',
+  'Figma',
+]
+
+export const RESUME_FILE = '/resume/David-Quaye-Resume.pdf'
 
 export const EMAIL = 'quayedavid245@gmail.com'
 
