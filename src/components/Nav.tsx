@@ -1,38 +1,20 @@
 import { useCallback, useMemo } from 'react'
-import type { MouseEvent, ReactNode } from 'react'
-import { NavContext, useNav } from '../lib/nav'
-import { PATHS, pathToSection } from '../lib/sections'
+import type { ReactNode } from 'react'
+import { NavContext } from '../lib/nav'
+import { replaceHash, useHash } from '../lib/router'
+import { DEFAULT_SECTION, isSectionId } from '../lib/sections'
 import type { SectionId } from '../lib/sections'
-import { navigate, usePathname } from '../lib/router'
 
 export function NavProvider({ children }: { children: ReactNode }) {
-  const pathname = usePathname()
-  const active = pathToSection(pathname)
-  const navigateTo = useCallback((id: SectionId) => {
-    navigate(PATHS[id])
-  }, [])
+  const hash = useHash()
+  const active = isSectionId(hash) ? hash : DEFAULT_SECTION
+  const navigateTo = useCallback(
+    (id: SectionId) => {
+      if (id === active) return
+      replaceHash(id)
+    },
+    [active],
+  )
   const value = useMemo(() => ({ active, navigateTo }), [active, navigateTo])
   return <NavContext.Provider value={value}>{children}</NavContext.Provider>
-}
-
-type CabinetLinkProps = {
-  to: SectionId
-  children: ReactNode
-  className?: string
-}
-
-export function CabinetLink({ to, children, className }: CabinetLinkProps) {
-  const { navigateTo } = useNav()
-  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-      return
-    }
-    event.preventDefault()
-    navigateTo(to)
-  }
-  return (
-    <a href={PATHS[to]} onClick={onClick} className={className}>
-      {children}
-    </a>
-  )
 }

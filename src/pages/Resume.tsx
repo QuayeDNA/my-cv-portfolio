@@ -1,53 +1,51 @@
-import { PageHead } from '../components/PageHead'
-import { RESUME } from '../data'
+import { useEffect, useRef } from 'react'
+import { RESUME_ROLES } from '../data'
 
 export function Resume() {
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+    const sheet = section.closest('.sheet') as HTMLElement | null
+    if (!sheet) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('in', entry.isIntersecting && entry.intersectionRatio > 0.2)
+        })
+      },
+      { root: sheet, threshold: [0.2, 0.5] },
+    )
+
+    section.querySelectorAll('.row').forEach((row) => observer.observe(row))
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <>
-      <PageHead label={RESUME.label} title={RESUME.title} lead={RESUME.lead} />
-      <div className="page-gutter pb-8">
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="rounded-full border border-current/40 px-5 py-2 text-sm font-semibold hover:bg-current/10"
-        >
-          {RESUME.downloadLabel}
-        </button>
-      </div>
-      <div className="page-gutter grid gap-10 pb-14 lg:grid-cols-2">
-        <section>
-          <h2 className="font-display text-2xl font-bold">Experience</h2>
-          <ul className="mt-5 space-y-6 border-t border-current/25 pt-5 text-[1.0625rem] leading-[1.55]">
-            {RESUME.experience.map((entry) => (
-              <li key={entry.role}>
-                <p className="font-semibold">
-                  {entry.role} — {entry.period}
-                </p>
-                <p>{entry.note}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className="space-y-8">
+    <section ref={sectionRef} id="resume" className="pg on">
+      {RESUME_ROLES.map((role) => (
+        <article key={role.year} className="row">
+          <h2 className="yr">{role.year}</h2>
           <div>
-            <h2 className="font-display text-2xl font-bold">Education</h2>
-            <ul className="mt-5 space-y-4 border-t border-current/25 pt-5 text-[1.0625rem] leading-[1.55]">
-              {RESUME.education.map((entry) => (
-                <li key={entry.qualification}>
-                  <p className="font-semibold">{entry.qualification}</p>
-                  <p>{entry.institution}</p>
-                </li>
+            <h3>{role.title}</h3>
+            <p className="o">{role.org}</p>
+            <ul>
+              {role.points.map((point) => (
+                <li key={point}>{point}</li>
               ))}
             </ul>
+            {role.download ? (
+              <p className="mt-[1.4rem]">
+                <button type="button" className="lk">
+                  Download the PDF
+                </button>
+              </p>
+            ) : null}
           </div>
-          <div>
-            <h2 className="font-display text-2xl font-bold">Skills</h2>
-            <p className="mt-5 border-t border-current/25 pt-5 text-[1.0625rem] leading-[1.55]">
-              {RESUME.skills}
-            </p>
-          </div>
-        </section>
-      </div>
-    </>
+        </article>
+      ))}
+    </section>
   )
 }

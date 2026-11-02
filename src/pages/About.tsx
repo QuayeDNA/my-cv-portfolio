@@ -1,30 +1,64 @@
-import { PageHead } from '../components/PageHead'
-import { ABOUT } from '../data'
+import { Fragment, useEffect, useRef } from 'react'
 
-export function About() {
+function Words({ text }: { text: string }) {
   return (
     <>
-      <PageHead label={ABOUT.label} title={ABOUT.title} lead={ABOUT.lead} />
-      <div className="page-gutter grid gap-10 pb-14 lg:grid-cols-[18rem_minmax(0,1fr)]">
-        <figure className="self-start">
-          <div className="font-display flex aspect-3/4 items-center justify-center rounded-[10px] border-8 border-bone bg-current/10 text-6xl font-extrabold">
-            {ABOUT.portrait.monogram}
-          </div>
-          <figcaption className="mt-3 text-sm">{ABOUT.portrait.caption}</figcaption>
-        </figure>
-        <div className="max-w-[62ch] space-y-5 text-[1.0625rem] leading-[1.55]">
-          {ABOUT.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <ul className="space-y-2 border-t border-current/25 pt-5 text-sm">
-            {ABOUT.principles.map((principle) => (
-              <li key={principle.title}>
-                <span className="font-semibold">{principle.title}</span> {principle.note}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      {text.split(' ').map((word, index) => (
+        <Fragment key={`${word}-${index}`}>
+          {index > 0 ? ' ' : null}
+          <span className="w">{word}</span>
+        </Fragment>
+      ))}
     </>
+  )
+}
+
+export function About() {
+  const litRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const lit = litRef.current
+    if (!lit) return
+    const sheet = lit.closest('.sheet') as HTMLElement | null
+    if (!sheet) return
+
+    const lightWords = () => {
+      const height = sheet.clientHeight
+      const sheetTop = sheet.getBoundingClientRect().top
+      lit.querySelectorAll<HTMLElement>('.w').forEach((word) => {
+        const top = word.getBoundingClientRect().top - sheetTop
+        const progress = Math.min(1, Math.max(0, (height * 0.9 - top) / (height * 0.3)))
+        word.style.opacity = String(0.16 + 0.84 * progress)
+      })
+    }
+
+    const frame = window.requestAnimationFrame(lightWords)
+    sheet.addEventListener('scroll', lightWords, { passive: true })
+    window.addEventListener('resize', lightWords)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      sheet.removeEventListener('scroll', lightWords)
+      window.removeEventListener('resize', lightWords)
+    }
+  }, [])
+
+  return (
+    <section id="about" className="pg on">
+      <div ref={litRef} className="lit">
+        <p>
+          <Words text="I build" />{' '}
+          <span className="roll w"><span><b>software</b><b>interfaces</b><b>worlds</b><b>software</b></span></span><span className="w">.</span>
+        </p>
+        <p>
+          <Words text="Most problems don’t stay inside one of them, so I don’t either." />
+        </p>
+        <p>
+          <Words text="I start with the person using it, then I earn the tool." />
+        </p>
+        <p>
+          <Words text="Based in Accra, working with anyone, anywhere. Open to remote, hybrid, and on-site work." />
+        </p>
+      </div>
+    </section>
   )
 }

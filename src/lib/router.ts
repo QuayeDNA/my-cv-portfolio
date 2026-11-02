@@ -3,19 +3,25 @@ import { useSyncExternalStore } from 'react'
 type Listener = () => void
 
 const listeners = new Set<Listener>()
-let current = typeof window !== 'undefined' ? window.location.pathname : '/'
+
+function readHash() {
+  if (typeof window === 'undefined') return ''
+  return window.location.hash.replace(/^#/, '')
+}
+
+let current = readHash()
 
 function emit() {
   for (const listener of listeners) listener()
 }
 
-function handlePop() {
-  current = window.location.pathname
+function handleHashChange() {
+  current = readHash()
   emit()
 }
 
 if (typeof window !== 'undefined') {
-  window.addEventListener('popstate', handlePop)
+  window.addEventListener('hashchange', handleHashChange)
 }
 
 function subscribe(listener: Listener) {
@@ -29,25 +35,14 @@ function getSnapshot() {
   return current
 }
 
-export function navigate(path: string, replace = false) {
-  if (path === current) return
-  const apply = () => {
-    if (replace) window.history.replaceState(null, '', path)
-    else window.history.pushState(null, '', path)
-    current = path
-    emit()
-  }
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const doc = document as Document & {
-    startViewTransition?: (callback: () => void) => unknown
-  }
-  if (!reduce && typeof doc.startViewTransition === 'function') {
-    doc.startViewTransition(apply)
-  } else {
-    apply()
-  }
+export function replaceHash(id: string) {
+  const hash = `#${id}`
+  if (typeof window === 'undefined' || window.location.hash === hash) return
+  window.history.replaceState(null, '', hash)
+  current = id
+  emit()
 }
 
-export function usePathname() {
+export function useHash() {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
 }
