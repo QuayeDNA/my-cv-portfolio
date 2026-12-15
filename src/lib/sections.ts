@@ -43,7 +43,7 @@ export const SECTIONS: Section[] = [
     label: 'About',
     stock: '#e3a6a0',
     ink: '#1b1722',
-    marquee: 'Most problems don’t stay inside one of them',
+    marquee: 'Most problems don’t stay inside one discipline',
   },
   {
     id: 'resume',

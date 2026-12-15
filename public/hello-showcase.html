@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hello — redesign showcase (DRAFT for approval)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#1b1722; --bone:#f1ede2; --sheet:#2f44b8; --paper:#fbf7e8;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --tex:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/></svg>");
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bone);color:var(--ink);font:400 16px/1.5 "Funnel Sans",system-ui,sans-serif}
+  .page{max-width:1240px;margin:0 auto;padding:28px 20px 72px}
+  .draft-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;border:2px dashed #b3301f;color:#b3301f;padding:10px 14px;margin-bottom:22px}
+  .draft-bar b{font:700 .78rem/1 "Funnel Sans";letter-spacing:.14em;text-transform:uppercase}
+  .draft-bar span{font-size:.9rem}
+  h1.doc{font:300 clamp(1.9rem,4vw,3rem)/1.05 "Funnel Display";letter-spacing:-.03em;margin:0 0 6px}
+  .doc-sub{max-width:46rem;color:#5b5344;margin:0 0 26px}
+  h2.sec{font:700 .78rem/1 "Funnel Sans";letter-spacing:.16em;text-transform:uppercase;color:#8a7562;margin:38px 0 12px}
+  .hint{font-size:.88rem;color:#6e5b4a;margin:0 0 12px}
+
+  /* ---------- cabinet mock ---------- */
+  .mock-wrap{max-width:1180px}
+  .tabs{display:flex;gap:4px;padding:0 42px}
+  .tab{flex:1;text-align:center;padding:12px 0 9px;border-radius:14px 14px 0 0;font-weight:600;font-size:15px;position:relative}
+  .tab.on{font-weight:700;padding-top:16px}
+  .tab.on::before,.tab.on::after{content:"";position:absolute;top:34px;width:14px;height:14px;background:inherit}
+  .tab.on::before{right:100%;-webkit-mask:radial-gradient(circle at 0 0,#0000 13.5px,#000 14.5px);mask:radial-gradient(circle at 0 0,#0000 13.5px,#000 14.5px)}
+  .tab.on::after{left:100%;-webkit-mask:radial-gradient(circle at 100% 0,#0000 13.5px,#000 14.5px);mask:radial-gradient(circle at 100% 0,#0000 13.5px,#000 14.5px)}
+  .sheet{position:relative;border-radius:28px;background-color:var(--sheet);background-image:var(--tex);background-attachment:fixed;color:var(--bone);padding:clamp(22px,4vw,48px) clamp(20px,5vw,64px) clamp(26px,4vw,44px);overflow:hidden}
+  .hi{font:600 clamp(1.35rem,2.6vw,2.1rem)/1.15 "Funnel Display";margin:0;position:relative;z-index:2}
+  .dv{position:relative;display:inline-block}
+  .dv svg{position:absolute;left:0;bottom:-.22em;width:100%;height:.3em;overflow:visible}
+  .dv path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:230;stroke-dashoffset:230;animation:draw 1.1s var(--ease) .9s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  /* photo card + annotation */
+  .photo-card{position:absolute;top:clamp(56px,7vw,84px);right:clamp(16px,4vw,52px);width:clamp(150px,17vw,196px);background:#fffdf6;padding:10px 10px 30px;transform:rotate(-3deg);box-shadow:0 18px 40px #0005;z-index:3}
+  .photo-frame{overflow:hidden;aspect-ratio:4/5}
+  .photo-card::before{content:"";position:absolute;top:-14px;left:50%;width:92px;height:26px;transform:translateX(-50%) rotate(2deg);background:#e9dcbcb3;border:1px solid #00000014}
+  .photo-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 10%;filter:grayscale(1) contrast(1.07) brightness(.98);transform:scale(1.32);transform-origin:50% 16%}
+  .photo-card figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:"Segoe Script","Bradley Hand",cursive;font-size:15px;color:#4a4238}
+  .anno{position:absolute;top:clamp(120px,16vw,168px);right:calc(clamp(150px,17vw,196px) + clamp(120px,11vw,168px));z-index:4;transform:rotate(-6deg);font-family:"Segoe Script","Bradley Hand",cursive;font-size:clamp(15px,2vw,20px);color:var(--bone);pointer-events:none;text-align:right}
+  .anno svg{display:block;width:74px;height:44px;margin-left:auto;overflow:visible;transform:scaleX(-1)}
+  .anno path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:160;stroke-dashoffset:160;animation:draw 1s var(--ease) 1.5s forwards}
+
+  .hero{display:block;margin-top:clamp(70px,11vw,140px);cursor:pointer;position:relative;z-index:1;transform:translate(calc(var(--px,0)*7px),calc(var(--py,0)*5px));transition:transform .25s var(--ease)}
+  .hero.go .vb,.hero.go .nn{animation:exit .36s var(--ease) forwards}
+  @keyframes exit{to{opacity:0;transform:translateY(-10px) scale(.985)}}
+  .vb,.nn{display:block;overflow:hidden}
+  .vb{font:600 clamp(1.5rem,3.6vw,3.1rem)/1.15 "Funnel Display";padding-bottom:.06em}
+  .nn{font:800 clamp(3rem,10.5vw,9rem)/.95 "Funnel Display";letter-spacing:-.035em;white-space:nowrap;padding:.06em .1em .14em 0}
+  .l{display:inline-block}
+  /* t0 typed */
+  .t0 .nn{font-family:"Courier New",monospace;font-weight:700;letter-spacing:-.07em}
+  .t0 .nn .l{animation:tp 0s steps(1) backwards;animation-delay:calc(var(--i)*45ms)}
+  .t0 .nn .l::after{content:"";position:absolute;top:.06em;width:.08em;height:.78em;margin-left:.05em;background:currentColor;opacity:0}
+  .t0 .nn .l{position:relative}
+  .t0 .nn .l::after{animation:caret 45ms steps(1) forwards;animation-delay:calc(var(--i)*45ms)}
+  .t0 .nn .l:last-child::after{animation:blink 1s steps(1) infinite}
+  @keyframes tp{from{opacity:0}}
+  @keyframes caret{from{opacity:1}to{opacity:0}}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  /* t1 assembled + cursor */
+  .pw{position:relative;display:inline-block;padding:0 .18em .08em;border:.045em solid;border-radius:.5em}
+  .pw::before{content:"";position:absolute;inset:-.045em;border:.045em solid currentColor;border-radius:inherit;clip-path:inset(0 0 0 0 round .5em);animation:drawin .7s var(--ease) .3s backwards}
+  @keyframes drawin{from{clip-path:inset(0 100% 0 0 round .5em)}}
+  .t1 .nn{font-weight:300;letter-spacing:-.04em}
+  .t1 .l{--dx:-.25em;--dy:.55em;--rot:-3deg;animation:asm 1s cubic-bezier(.16,1.2,.3,1) backwards;animation-delay:calc(var(--i)*40ms)}
+  .t1 .l:nth-child(3n){--dx:.32em;--dy:.7em;--rot:5deg}
+  .t1 .l:nth-child(3n+1){--dx:-.38em;--dy:.4em;--rot:-6deg}
+  @keyframes asm{from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.96)}}
+  .cursor-arrow{position:absolute;right:-.14em;bottom:-.18em;width:.22em;height:.3em;background:#fff;clip-path:polygon(0 0,100% 58%,56% 64%,72% 100%,50% 100%,34% 70%,0 82%);mix-blend-mode:difference;opacity:0}
+  .t1 .cursor-arrow{animation:cursorclick 6.4s var(--ease) 1.2s infinite}
+  @keyframes cursorclick{0%{opacity:1;transform:translate(-1.9em,-1.5em)}18%,78%{opacity:1;transform:none}84%{opacity:1;transform:scale(.82)}90%,100%{opacity:1;transform:none}}
+  /* t2 stamped */
+  .t2 .nn{font-family:"Courier New",monospace;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;padding-bottom:.24em;text-shadow:.03em .03em 0 #e9b949,.06em .06em 0 #e9b949,.09em .09em 0 #d9701b,.12em .12em 0 #d9701b,.15em .15em 0 #b3301f;animation:stampin .38s steps(2,end) .25s backwards}
+  @keyframes stampin{from{text-shadow:0 0 0 transparent}}
+  .t2 .nn .l{animation:dropin .85s steps(5,end) backwards;animation-delay:calc(var(--i)*70ms)}
+  @keyframes dropin{0%{opacity:0;transform:translateY(-130%) scale(1.15,.7)}55%{opacity:1;transform:translateY(6%) scale(.88,1.18)}75%{transform:translateY(-3%) scale(1.04,.96)}100%{transform:none}}
+  .ps{display:block;margin-top:.3rem;font:700 1rem "Courier New",monospace;letter-spacing:.08em;text-transform:none;text-shadow:none;animation:blink 1.1s steps(1) infinite}
+
+  .selectors{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+  .sel{position:relative;overflow:hidden;background:#ffffff14;border:1px solid #f1ede266;color:var(--bone);border-radius:0;padding:10px 16px;font:700 .74rem/1 "Funnel Sans";letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .sel b{opacity:.6;margin-right:8px;font-weight:600}
+  .sel[aria-pressed="true"]{background:var(--bone);color:var(--sheet)}
+  .sel .prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:currentColor;transform-origin:0 50%;transform:scaleX(0)}
+  .sel.on .prog{animation:prog 6.4s linear forwards}
+  .mock-paused .sel.on .prog{animation-play-state:paused}
+  @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .sub{max-width:36rem;margin:30px 0 0;font-size:1.08rem;font-weight:500;position:relative;z-index:2}
+  .proof{margin:16px 0 0;font:700 .72rem/1.6 "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;opacity:.85;position:relative;z-index:2}
+  .cta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:22px;position:relative;z-index:2}
+  .pill{padding:.8rem 1.6rem;border:2px solid var(--bone);border-radius:99px;background:var(--bone);color:var(--sheet);font:700 1.02rem "Funnel Sans";cursor:pointer}
+  .lk{background:none;border:0;color:var(--bone);font-weight:600;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
+  .callout{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#b3301f;color:#fff;font:700 11px/1 "Funnel Sans";vertical-align:super;margin-left:4px}
+  .sheet .callout{background:#e9b949;color:var(--ink)}
+
+  /* mobile mock */
+  .mobile-frame{width:390px;max-width:100%}
+  .mobile-frame .sheet{padding:22px 18px 26px;min-height:640px}
+  .mobile-frame .tabs{padding:0 18px}
+  .mobile-frame .tab{font-size:12px;padding:9px 0 7px}
+  .mobile-frame .tab.on{padding-top:12px}
+  .mobile-frame .photo-card{top:58px;right:14px;width:104px;padding:6px 6px 20px}
+  .mobile-frame .photo-card::before{width:56px;height:18px;top:-10px}
+  .mobile-frame .photo-card figcaption{font-size:10px;bottom:3px}
+  .mobile-frame .anno{display:none}
+  .mobile-frame .hero{margin-top:172px}
+  .mobile-frame .vb{font-size:1.35rem}
+  .mobile-frame .nn{font-size:3.3rem}
+  .mobile-frame .sub{font-size:.98rem;margin-top:20px}
+  .mobile-frame .proof{font-size:.64rem}
+  .mobile-frame .sel{padding:8px 11px;font-size:.66rem}
+
+  /* spec panel */
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}
+  .spec{background:#fffdf6;border:2px solid var(--ink);padding:16px 18px;box-shadow:5px 5px 0 #1b17221f}
+  .spec h3{margin:0 0 8px;font-size:.95rem}
+  .spec p,.spec li{font-size:.9rem;color:#3d362b}
+  .spec ul{margin:0;padding-left:1.1rem}
+  .checklist{background:#fffdf6;border:2px solid var(--ink);padding:18px 20px;box-shadow:5px 5px 0 #1b17221f;margin-top:14px}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:.95rem;cursor:pointer}
+  .checklist input{margin-top:3px;width:17px;height:17px;accent-color:#b3301f}
+  .foot-note{margin-top:26px;font-size:.85rem;color:#6e5b4a;border-top:1px solid #1b172233;padding-top:14px}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition:none !important}
+  }
+  @media (max-width:760px){ .anno{display:none} .photo-card{width:118px} }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="draft-bar"><b>Draft — for approval</b><span>Standalone showcase. No production code has been changed. Click <b>01 / 02 / 03</b> or the headline to switch variants; hover pauses the cycle.</span></div>
+
+  <h1 class="doc">Hello — proposed redesign</h1>
+  <p class="doc-sub">The rotating trio stays, but each variant becomes a physical cabinet artefact, a real photo card joins the sheet with a handwritten annotation, the invisible click-to-cycle becomes explicit numbered selectors with a progress fill, and the glow lamp is replaced by a whisper of pointer parallax. Numbered markers <span class="callout">1</span>–<span class="callout">6</span> refer to the spec panel below.</p>
+
+  <h2 class="sec">Desktop mock</h2>
+  <p class="hint">Interactive: selectors, headline click, auto-cycle (6.4s), hover-to-pause, pointer parallax.</p>
+  <div class="mock-wrap" id="mockDesktop">
+    <div class="tabs" aria-hidden="true">
+      <div class="tab on" style="background:#2f44b8;color:#f1ede2">Hello</div>
+      <div class="tab" style="background:#d9a21b">Work</div>
+      <div class="tab" style="background:#2e6b4f;color:#f1ede2">Games</div>
+      <div class="tab" style="background:#e3a6a0">About</div>
+      <div class="tab" style="background:#e2e0d8">Resume</div>
+      <div class="tab" style="background:#b3301f;color:#f1ede2">Contact</div>
+    </div>
+    <div class="sheet" id="sheetDesktop">
+      <p class="hi">Hello, I’m
+        <span class="dv">Dave.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 40 2, 95 12, 197 4"/></svg></span>
+      </p>
+
+      <figure class="photo-card" id="photoCard">
+        <div class="photo-frame"><img src="/shots/dave.jpg" alt="Portrait of David Quaye" /></div>
+        <figcaption>dave, accra</figcaption>
+        <span class="callout" style="position:absolute;top:-8px;right:-8px">1</span>
+      </figure>
+      <div class="anno" aria-hidden="true">that’s me
+        <svg viewBox="0 0 74 44"><path d="M68 4 C 40 26, 22 30, 6 34 M6 34 l10 -2 M6 34 l3 -9"/></svg>
+        <span class="callout">2</span>
+      </div>
+
+      <span class="hero t0" id="hero" title="Click to see the next one">
+        <span class="vb" id="verb"></span>
+        <span class="nn" id="noun"></span>
+      </span>
+      <span class="callout">3</span>
+
+      <div class="selectors" id="selectors" role="group" aria-label="Hero variant">
+        <button class="sel" type="button" aria-pressed="true"><b>01</b>Software<span class="prog"></span></button>
+        <button class="sel" type="button" aria-pressed="false"><b>02</b>Interfaces<span class="prog"></span></button>
+        <button class="sel" type="button" aria-pressed="false"><b>03</b>Games<span class="prog"></span></button>
+        <span class="callout">4</span>
+      </div>
+
+      <p class="sub">Full-stack developer in Accra — I take products from interface design through deployment, built to be accessible and production-ready.<span class="callout">5</span></p>
+      <p class="proof">MomoBridge · founding developer, EduNexus · three telecom storefronts on one API · open to remote work<span class="callout">6</span></p>
+      <p class="cta"><button class="pill" type="button">See my work</button><button class="lk" type="button">Say hello</button></p>
+    </div>
+  </div>
+
+  <h2 class="sec">Mobile mock — 390px</h2>
+  <p class="hint">Static frame showing the <b>games.</b> variant. Photo shrinks top-right; annotation is hidden so nothing collides with the type.</p>
+  <div class="mobile-frame">
+    <div class="tabs" aria-hidden="true">
+      <div class="tab on" style="background:#2f44b8;color:#f1ede2">Hello</div>
+      <div class="tab" style="background:#d9a21b">Work</div>
+      <div class="tab" style="background:#2e6b4f;color:#f1ede2">Games</div>
+      <div class="tab" style="background:#e3a6a0">About</div>
+      <div class="tab" style="background:#e2e0d8">Resume</div>
+      <div class="tab" style="background:#b3301f;color:#f1ede2">Contact</div>
+    </div>
+    <div class="sheet">
+      <p class="hi">Hello, I’m Dave.</p>
+      <figure class="photo-card">
+        <div class="photo-frame"><img src="/shots/dave.jpg" alt="" /></div>
+        <figcaption>dave, accra</figcaption>
+      </figure>
+      <span class="hero t2" style="cursor:default">
+        <span class="vb">I make</span>
+        <span class="nn">games.<span class="ps">Press start</span></span>
+      </span>
+      <div class="selectors">
+        <button class="sel" type="button" aria-pressed="false"><b>01</b>Software</button>
+        <button class="sel" type="button" aria-pressed="false"><b>02</b>Interfaces</button>
+        <button class="sel" type="button" aria-pressed="true"><b>03</b>Games</button>
+      </div>
+      <p class="sub">Full-stack developer in Accra — I take products from interface design through deployment, built to be accessible and production-ready.</p>
+      <p class="proof">MomoBridge · founding developer, EduNexus · three telecom storefronts on one API · open to remote work</p>
+      <p class="cta"><button class="pill" type="button">See my work</button><button class="lk" type="button">Say hello</button></p>
+    </div>
+  </div>
+
+  <h2 class="sec">Specification notes</h2>
+  <div class="specs">
+    <div class="spec"><h3><span class="callout">1</span> Photo card</h3>
+      <p>Real portrait (currently <code>public/shots/hero.png</code>, 7.8MB) — production will use the optimized crop <code>/shots/dave.jpg</code> (900px, ~115KB, black side bars trimmed). Card: white polaroid border, tape strip on top, −3° rotation, 4:5 crop eyeball-level, grayscale + slight contrast so it sits on the blue sheet.</p>
+      <p><b>Known issue:</b> a faint halo around the head in the source image. Grayscale softens it; a cleaner original would remove it entirely. Decide in the checklist below.</p></div>
+    <div class="spec"><h3><span class="callout">2</span> Handwritten annotation</h3>
+      <p>SVG curved arrow + cursive text (“that’s me”), stroke draws on after the underline (~1.5s). Imperfect on purpose — signals a human hand, not a template. Hidden under 760px wide so it never collides with type.</p></div>
+    <div class="spec"><h3><span class="callout">3</span> Hero variants (refined, not rebuilt)</h3>
+      <ul>
+        <li><b>software.</b> — stepped typing with caret; compile-flash glitch toned down.</li>
+        <li><b>interfaces.</b> — letters assemble inside the drawn frame; cursor arrow flies in and “clicks” the word on each cycle, becoming the affordance for advancing.</li>
+        <li><b>games.</b> — stamped extrusion + blinking “Press start” (unchanged in spirit; it’s the strongest variant).</li>
+        <li>Exit animation 360ms; letter staggers unchanged from production.</li>
+      </ul></div>
+    <div class="spec"><h3><span class="callout">4</span> Selectors + progress</h3>
+      <p>Numbered mini cabinet tabs (real buttons, <code>aria-pressed</code>). Active tab fills over the 6.4s cycle. Auto-cycle pauses on hover/focus-within and when the tab is hidden; clicking a selector or the hero advances immediately and restarts the cycle. This replaces today’s discoverability problem (hint was only a <code>title</code> attribute).</p></div>
+    <div class="spec"><h3><span class="callout">5</span> Sub-copy</h3>
+      <p>Replaces the generic role list with one specific sentence about how you work. Exact wording in the mocks — approve or edit in the checklist.</p></div>
+    <div class="spec"><h3><span class="callout">6</span> Proof ledger</h3>
+      <p>One mono line of verifiable facts from the resume data (MomoBridge, EduNexus founding dev, three telecom storefronts on one API, open to remote). Peers read receipts, not adjectives.</p></div>
+    <div class="spec"><h3>Motion &amp; accessibility</h3>
+      <ul>
+        <li>The pointer “lamp” glow is removed; replaced by subtle pointer parallax (hero vs photo drift, transform-only, fine pointers only).</li>
+        <li><code>prefers-reduced-motion</code>: no auto-cycle, no parallax, letters static.</li>
+        <li>Screen-reader summary line kept; variant text stays <code>aria-hidden</code> behind it; selectors are keyboard-operable buttons.</li>
+        <li>Parallax and progress pause while interacting; cycle pauses when the page is hidden.</li>
+      </ul></div>
+    <div class="spec"><h3>Production plan (phase 2, after approval)</h3>
+      <ul>
+        <li><code>src/pages/Hello.tsx</code> — photo card, annotation, selectors, pause logic, parallax (lamp handler removed).</li>
+        <li><code>src/data.ts</code> — selector labels + proof items.</li>
+        <li><code>src/index.css</code> — Hello section only (photo/annotation/selectors/progress; delete <code>.lamp</code>).</li>
+        <li>Cabinet shell and other pages untouched. Verify in agent-browser at desktop + mobile, then build.</li>
+      </ul></div>
+  </div>
+
+  <div class="checklist">
+    <h3 style="margin:0 0 6px">Approval checklist — tick / reply per item</h3>
+    <label><input type="checkbox" /> Photo card: crop, rotation, tape and grayscale treatment look right</label>
+    <label><input type="checkbox" /> Photo halo: acceptable as-is, or I’ll supply a cleaner original</label>
+    <label><input type="checkbox" /> Annotation wording (“that’s me” + arrow) approved</label>
+    <label><input type="checkbox" /> Variant treatments: toned-down glitch, cursor-click cue, stamp unchanged</label>
+    <label><input type="checkbox" /> Numbered selectors + progress fill + pause-on-hover behaviour approved</label>
+    <label><input type="checkbox" /> Sub-copy sentence approved as written</label>
+    <label><input type="checkbox" /> Proof ledger line approved as written</label>
+    <label><input type="checkbox" /> Lamp glow removal / parallax replacement approved</label>
+  </div>
+
+  <p class="foot-note">Draft showcase only — this file is not production code and should not be committed as-is. The photo is served from <code>/shots/dave.jpg</code> (optimized crop of <code>hero.png</code>). Open via the dev server: <code>http://localhost:5173/hello-showcase.html</code></p>
+</div>
+
+<script>
+(function(){
+  var VARIANTS = [
+    { verb:'I build',  noun:'software.',   style:0 },
+    { verb:'I design', noun:'interfaces.', style:1 },
+    { verb:'I make',   noun:'games.',      style:2 }
+  ];
+  var CYCLE = 6400, EXIT = 360;
+  var hero = document.getElementById('hero');
+  var verbEl = document.getElementById('verb');
+  var nounEl = document.getElementById('noun');
+  var sheet = document.getElementById('sheetDesktop');
+  var mock = document.getElementById('mockDesktop');
+  var sels = Array.prototype.slice.call(document.querySelectorAll('#selectors .sel'));
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var active = 0, busy = false, timer = null, paused = false;
+
+  function letters(text){
+    return Array.prototype.map.call(text, function(ch, i){
+      if (ch === ' ') return ' ';
+      return '<span class="l" style="--i:'+i+'">'+ch+'</span>';
+    }).join('');
+  }
+  function render(){
+    var v = VARIANTS[active];
+    hero.className = 'hero t' + v.style;
+    verbEl.innerHTML = letters(v.verb);
+    nounEl.innerHTML = (v.style === 1
+      ? '<span class="pw">' + letters(v.noun) + '<span class="cursor-arrow" aria-hidden="true"></span></span>'
+      : letters(v.noun)) + (v.style === 2 ? '<span class="ps">Press start</span>' : '');
+    sels.forEach(function(s, i){
+      s.setAttribute('aria-pressed', i === active ? 'true' : 'false');
+      s.classList.remove('on');
+      var p = s.querySelector('.prog');
+      if (p){ p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; }
+      if (i === active && !reduced && !paused) s.classList.add('on');
+    });
+  }
+  function go(next){
+    if (busy) return;
+    busy = true;
+    hero.classList.add('go');
+    setTimeout(function(){
+      active = (next + VARIANTS.length) % VARIANTS.length;
+      render();
+      busy = false;
+    }, reduced ? 0 : EXIT);
+  }
+  function start(){
+    if (reduced || paused || document.hidden) return;
+    stop();
+    timer = setInterval(function(){ go(active + 1); }, CYCLE);
+  }
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+  function restartProgress(){
+    var s = sels[active];
+    if (!s) return;
+    s.classList.remove('on');
+    var p = s.querySelector('.prog');
+    if (p){ p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; }
+    if (!reduced && !paused) s.classList.add('on');
+  }
+
+  sels.forEach(function(s, i){
+    s.addEventListener('click', function(){ go(i); stop(); start(); restartProgress(); });
+  });
+  hero.addEventListener('click', function(){ go(active + 1); stop(); start(); restartProgress(); });
+
+  mock.addEventListener('mouseenter', function(){ paused = true; stop(); mock.classList.add('mock-paused'); });
+  mock.addEventListener('mouseleave', function(){ paused = false; mock.classList.remove('mock-paused'); start(); restartProgress(); });
+  mock.addEventListener('focusin', function(){ paused = true; stop(); mock.classList.add('mock-paused'); });
+  mock.addEventListener('focusout', function(){ paused = false; mock.classList.remove('mock-paused'); start(); restartProgress(); });
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden){ stop(); } else if (!paused){ start(); restartProgress(); }
+  });
+
+  if (!reduced && window.matchMedia('(hover:hover)').matches){
+    sheet.addEventListener('pointermove', function(e){
+      var r = sheet.getBoundingClientRect();
+      sheet.style.setProperty('--px', (((e.clientX - r.left) / r.width) - .5).toFixed(3));
+      sheet.style.setProperty('--py', (((e.clientY - r.top) / r.height) - .5).toFixed(3));
+    });
+  }
+
+  render();
+  start();
+})();
+</script>
+</body>
+</html>

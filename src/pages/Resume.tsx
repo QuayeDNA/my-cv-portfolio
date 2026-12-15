@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react'
 import {
   RESUME_FILE,
   RESUME_ROLES,
@@ -7,29 +6,8 @@ import {
 } from '../data'
 
 export function Resume() {
-  const sectionRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const section = sectionRef.current
-    if (!section) return
-    const sheet = section.closest('.sheet') as HTMLElement | null
-    if (!sheet) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle('in', entry.isIntersecting && entry.intersectionRatio > 0.2)
-        })
-      },
-      { root: sheet, threshold: [0.2, 0.5] },
-    )
-
-    section.querySelectorAll('.row').forEach((row) => observer.observe(row))
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section ref={sectionRef} id="resume" className="pg on">
+    <section id="resume" className="pg on">
       <header className="rs-head">
         <div>
           <p className="rs-kicker">Curriculum vitae / 2026</p>

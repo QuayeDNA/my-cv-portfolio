@@ -1671,18 +1671,235 @@ button {
 .lit {
   max-width: 62rem;
   margin-block: 1rem 22vh;
-  font: 600 clamp(1.7rem, 4.3vw, 3.7rem) / 1.2 "Funnel Display";
+  font: 600 clamp(1.7rem, 4.3vw, 3.7rem) / 1.32 "Funnel Display";
   letter-spacing: -0.015em;
 }
 
+.lit p {
+  text-wrap: pretty;
+}
+
 .lit p + p {
-  margin-top: 1.6rem;
+  margin-top: 2rem;
+}
+
+.ab-p {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--e),
+    transform 0.8s var(--e);
+}
+
+.ab-p.in {
+  opacity: 1;
+  transform: none;
+}
+
+.ab-mark {
+  padding: 0 0.16em 0.04em;
+  background-image: linear-gradient(var(--c), var(--c));
+  background-repeat: no-repeat;
+  background-size: 0 100%;
+  color: var(--s);
+}
+
+.ab-p.in .ab-mark {
+  animation: ab-mark-in 0.65s var(--e) 0.15s forwards;
+}
+
+.ab-hollow {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--c);
+}
+
+.ab-caps {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ab-pill {
+  position: relative;
+  padding: 0 0.26em 0.05em;
+  border-radius: 99px;
+}
+
+.ab-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--c);
+  border-radius: 99px;
+  clip-path: inset(0 100% 0 0 round 99px);
+  transition: clip-path 0.75s var(--e) 0.2s;
+}
+
+.ab-p.in .ab-pill::after {
+  clip-path: inset(0 0 0 0 round 99px);
+}
+
+.ab-underline {
+  padding-bottom: 0.04em;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 0.07em;
+}
+
+.ab-p.in .ab-underline {
+  animation: ab-underline-in 0.7s var(--e) 0.2s forwards;
+}
+
+.ab-indent {
+  padding-left: 1.2em;
+}
+
+.ab-creed {
+  position: relative;
+  padding: 1.2rem 0;
+}
+
+.ab-creed::before,
+.ab-creed::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--c);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.8s var(--e);
+}
+
+.ab-creed::before {
+  top: 0;
+}
+
+.ab-creed::after {
+  bottom: 0;
+  transition-delay: 0.1s;
+}
+
+.ab-creed.in::before,
+.ab-creed.in::after {
+  transform: scaleX(1);
+}
+
+.ab-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.6s var(--e),
+    transform 0.7s var(--e);
+}
+
+.ab-creed.in .ab-line {
+  opacity: 1;
+  transform: none;
+}
+
+.ab-line:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.ab-line:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.ab-line + .ab-line {
+  margin-top: 0.28em;
+}
+
+.ab-index {
+  display: inline-block;
+  width: 1.4em;
+  font: 700 0.34em/1 "Funnel Sans";
+  letter-spacing: 0.1em;
+  transform: translateY(-0.22em);
+}
+
+.ab-quote {
+  margin-top: 2rem;
+  padding-left: 1.1em;
+  border-left: 2px solid;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ab-practices {
+  margin-top: 2rem;
+  padding: 0;
+  border-top: 2px solid;
+  list-style: none;
+}
+
+.ab-practice {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(4.5rem, 7rem) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: baseline;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  font: 600 clamp(0.82rem, 1vw, 1.02rem) / 1.45 "Funnel Sans";
+  letter-spacing: 0;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 0.55s var(--e),
+    transform 0.65s var(--e),
+    background-color 0.25s,
+    padding-left 0.25s;
+}
+
+.ab-practices.in .ab-practice {
+  opacity: 1;
+  transform: none;
+}
+
+.ab-practices.in .ab-practice:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.ab-practices.in .ab-practice:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.ab-practice:hover {
+  padding-left: 0.35rem;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.ab-practice .ab-index {
+  width: auto;
+  font-size: 0.78em;
+  transform: translateY(-0.08em);
+}
+
+.ab-practice-name {
+  font: 800 clamp(0.9rem, 1.25vw, 1.2rem) / 1.3 "Funnel Display";
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+
+.ab-practice-note {
+  opacity: 0.72;
 }
 
 .w {
   display: inline-block;
   opacity: 0.16;
-  transition: opacity 0.3s;
+  transform: translateY(0.18em);
+  transition:
+    opacity 0.3s,
+    transform 0.7s var(--e);
+  transition-delay: calc(var(--wi, 0) * 16ms);
+}
+
+.ab-p.in .w {
+  transform: none;
 }
 
 .roll {
@@ -1722,6 +1939,45 @@ button {
 
   100% {
     transform: translateY(-3.6em);
+  }
+}
+
+@keyframes ab-mark-in {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes ab-underline-in {
+  to {
+    background-size: 100% 0.07em;
+  }
+}
+
+@media (max-width: 700px) {
+  .lit p + p {
+    margin-top: 1.5rem;
+  }
+
+  .ab-indent {
+    padding-left: 0.6em;
+  }
+
+  .ab-index {
+    width: 1.5em;
+  }
+
+  .ab-quote {
+    padding-left: 0.8em;
+  }
+
+  .ab-practice {
+    grid-template-columns: 1.3rem minmax(3.9rem, 5.5rem) minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  .ab-practice .ab-index {
+    font-size: 0.7em;
   }
 }
 
@@ -1837,15 +2093,10 @@ button {
   position: sticky;
   top: 1rem;
   align-self: start;
-  color: transparent;
+  color: var(--c);
   font: 800 clamp(3.5rem, 13vw, 11rem) / 0.85 "Funnel Display";
   letter-spacing: -0.04em;
-  transition: color 0.6s;
   -webkit-text-stroke: 2px var(--c);
-}
-
-.row.in .yr {
-  color: var(--c);
 }
 
 .row h3 {
@@ -1989,5 +2240,13 @@ button {
   .hub {
     width: auto;
     border: 0;
+  }
+
+  .ab-mark {
+    background-size: 100% 100%;
+  }
+
+  .ab-underline {
+    background-size: 100% 0.07em;
   }
 }

@@ -257,40 +257,6 @@ export const WORK_PROJECTS: WorkProject[] = [
     "shot": "/shots/momobridge.jpg"
   },
   {
-    "slug": "cyber-guidance-app",
-    "title": "Cyber Guidance App",
-    "label": "Cyber Guidance",
-    "kind": "software",
-    "category": "software",
-    "year": "2024",
-    "status": "completed",
-    "tagline": "Connecting students with counselors",
-    "summary": "Student counseling with booking and live sessions",
-    "description": "A counseling platform for Takoradi Technical University that connects students with qualified counselors. Session booking, real-time chat, and video and audio calls — built so academic and personal support is one tap away.",
-    "role": "Full-stack developer",
-    "client": "Takoradi Technical University",
-    "duration": "",
-    "technologies": [
-      "React",
-      "TypeScript",
-      "WebRTC",
-      "Socket.IO",
-      "REST API"
-    ],
-    "platform": [
-      "Web"
-    ],
-    "repo": "https://github.com/QuayeDNA/CyberGuidance",
-    "links": [],
-    "problem": "Students needing support had to find a counselor through word of mouth and offices, with no way to see availability or talk outside fixed hours.",
-    "solution": "A platform where students book sessions with qualified counselors and talk in real time over chat, video, or audio — making the support line a product, not a queue.",
-    "highlights": [
-      "Session booking flow lets students pick a counselor and a time",
-      "Real-time chat, video, and audio calls keep support accessible beyond office hours",
-      "Built for Takoradi Technical University's student body"
-    ]
-  },
-  {
     "slug": "skaflo",
     "title": "skaflo",
     "label": "skaflo",
@@ -313,86 +279,14 @@ export const WORK_PROJECTS: WorkProject[] = [
       "CLI"
     ],
     "repo": "https://github.com/QuayeDNA/skaflo",
+    "live": "https://npm.io/package/skaflo",
     "links": [],
-    "highlights": []
-  },
-  {
-    "slug": "easel",
-    "title": "EASEL",
-    "label": "EASEL",
-    "kind": "software",
-    "category": "software",
-    "year": "2025",
-    "status": "completed",
-    "tagline": "A color palette maker for the browser",
-    "summary": "Browser-based color palette maker",
-    "description": "A React-based color palette maker app. Build, save, and explore palettes with a clean interface built around the color itself.",
-    "role": "Solo developer",
-    "client": "Self-initiated",
-    "duration": "",
-    "technologies": [
-      "React",
-      "JavaScript"
+    "highlights": [
+      "Released first major version 1.0 with genuine reviews from reddit community.",
+      "Recorded 1.6k downloads for the first year since official version release.",
+      "Second major version release 1.6 with new structures and frameworks and better performance and developer experience"
     ],
-    "platform": [
-      "Web"
-    ],
-    "repo": "https://github.com/QuayeDNA/EASEL",
-    "links": [],
-    "highlights": []
-  },
-  {
-    "slug": "financial-literacy-mobile-app",
-    "title": "Financial Literacy Mobile App",
-    "label": "Financial app",
-    "kind": "software",
-    "category": "software",
-    "year": "2025",
-    "status": "completed",
-    "tagline": "Money skills, in your pocket",
-    "summary": "Kotlin app for financial education and budgeting",
-    "description": "A Kotlin mobile app for improving financial literacy — interactive lessons, budget tracking, investment guidance, and financial goal setting, built with Material Design.",
-    "role": "Android developer",
-    "client": "Self-initiated",
-    "duration": "",
-    "technologies": [
-      "Kotlin",
-      "Android Studio",
-      "Firebase",
-      "Material Design"
-    ],
-    "platform": [
-      "Android"
-    ],
-    "repo": "https://github.com/QuayeDNA/Financial-Literacy-Kotlin",
-    "links": [],
-    "highlights": []
-  },
-  {
-    "slug": "markdown-editor",
-    "title": "Markdown Editor",
-    "label": "Markdown editor",
-    "kind": "software",
-    "category": "software",
-    "year": "2025",
-    "status": "completed",
-    "tagline": "Write markdown, preview instantly",
-    "summary": "In-browser markdown editor with live preview",
-    "description": "An in-browser markdown editor with live preview — no setup, no dependencies beyond the browser.",
-    "role": "Solo developer",
-    "client": "Self-initiated",
-    "duration": "",
-    "technologies": [
-      "JavaScript",
-      "HTML",
-      "CSS"
-    ],
-    "platform": [
-      "Web"
-    ],
-    "repo": "https://github.com/QuayeDNA/Markdown_Editor",
-    "links": [],
-    "highlights": []
+    "shot": "/shots/skaflo.png"
   },
   {
     "slug": "client-websites",
@@ -455,245 +349,245 @@ export const WORK_PROJECTS: WorkProject[] = [
       }
     ]
   },
-  {
-    "slug": "mobile-coffee-shop-ui-design",
-    "title": "Mobile Coffee Shop UI Design",
-    "label": "Coffee shop UI",
-    "kind": "design",
-    "category": "design",
-    "year": "2024",
-    "status": "completed",
-    "tagline": "Warm, inviting, built for coffee people",
-    "summary": "A warm UI for finding the next great coffee shop",
-    "description": "A UI/UX design for a coffee shop discovery app. Location-based discovery, menu browsing, ordering, loyalty rewards, and social features — warm, inviting, and built for coffee people.",
-    "role": "UI/UX designer",
-    "client": "Self-initiated concept",
-    "duration": "2 weeks",
-    "technologies": [
-      "Figma",
-      "Adobe XD",
-      "Principle"
-    ],
-    "platform": [
-      "Mobile"
-    ],
-    "links": [
-      {
-        "label": "View on Figma",
-        "url": "https://figma.com",
-        "kind": "design-file"
-      }
-    ],
-    "problem": "Coffee-shop discovery apps default to generic food-delivery chrome — grids of thumbnails, no atmosphere, nothing that feels like the thing it's selling.",
-    "solution": "A warmer visual language built around close-up product photography, a terracotta accent, and typography with room to breathe, so the interface itself feels like a place you'd want to sit down in.",
-    "highlights": [
-      "Designed a full discovery-to-checkout flow across 14 screens",
-      "Built a loyalty rewards system with progress states and redemption flow",
-      "Established a reusable component library for the rest of the concept"
-    ]
-  },
-  {
-    "slug": "nature-inspired-vector-art-collection",
-    "title": "Nature-Inspired Vector Art Collection",
-    "label": "Nature vectors",
-    "kind": "design",
-    "category": "design",
-    "year": "2024",
-    "status": "completed",
-    "tagline": "Clean lines from the natural world",
-    "summary": "Creative vector art collection inspired by nature",
-    "description": "A collection of vector art inspired by natural landscapes and wildlife — clean lines, vibrant colors, and scalable designs for web, print, and branding. Each piece tells a story of environmental beauty and conservation.",
-    "role": "Graphic designer",
-    "client": "Self-initiated",
-    "duration": "",
-    "technologies": [
-      "Inkscape",
-      "Adobe Illustrator",
-      "Vector Graphics"
-    ],
-    "platform": [
-      "Print",
-      "Web"
-    ],
-    "links": [],
-    "highlights": []
-  },
-  {
-    "slug": "food-restaurant-flyer-design",
-    "title": "Food Restaurant Flyer Design",
-    "label": "Restaurant flyer",
-    "kind": "design",
-    "category": "design",
-    "year": "2024",
-    "status": "completed",
-    "tagline": "Appetite by typography",
-    "summary": "Vibrant flyer design for food restaurant promotion",
-    "description": "A vibrant and enticing flyer design for a food restaurant — menu highlights, special offers, and an inviting atmosphere, carried by mouth-watering imagery, bold typography, and the restaurant's color palette.",
-    "role": "Graphic designer",
-    "client": "Restaurant client",
-    "duration": "",
-    "technologies": [
-      "Adobe Photoshop",
-      "Adobe Illustrator",
-      "Canva"
-    ],
-    "platform": [
-      "Print"
-    ],
-    "links": [],
-    "highlights": []
-  },
-  {
-    "slug": "music-festival-poster-design",
-    "title": "Music Festival Poster Design",
-    "label": "Festival poster",
-    "kind": "design",
-    "category": "design",
-    "year": "2024",
-    "status": "completed",
-    "tagline": "Bold type, big sound",
-    "summary": "Bold and vibrant music festival promotional poster",
-    "description": "An eye-catching poster for a major music festival — bold typography, vibrant color, and dynamic layouts that capture live-music energy while keeping readability and brand consistency across print and digital sizes.",
-    "role": "Graphic designer",
-    "client": "Festival client",
-    "duration": "",
-    "technologies": [
-      "Adobe Photoshop",
-      "Adobe Illustrator",
-      "Typography"
-    ],
-    "platform": [
-      "Print",
-      "Digital"
-    ],
-    "links": [],
-    "highlights": []
-  },
-  {
-    "slug": "digital-art-composition",
-    "title": "Digital Art Composition",
-    "label": "Digital art",
-    "kind": "design",
-    "category": "design",
-    "year": "2024",
-    "status": "completed",
-    "tagline": "Technology and nature, composited",
-    "summary": "Advanced Photoshop composition blending technology and nature",
-    "description": "A complex Photoshop composition combining photographic elements, digital painting, and advanced compositing. Explores the fusion of technology and nature through intricate layer work and custom brushes.",
-    "role": "Digital artist",
-    "client": "Self-initiated",
-    "duration": "",
-    "technologies": [
-      "Adobe Photoshop",
-      "Digital Painting",
-      "Photo Manipulation"
-    ],
-    "platform": [
-      "Digital"
-    ],
-    "links": [],
-    "highlights": []
-  },
-  {
-    "slug": "restaurant-brand-identity",
-    "title": "Restaurant Brand Identity",
-    "label": "Brand identity",
-    "kind": "design",
-    "category": "design",
-    "year": "2024",
-    "status": "completed",
-    "tagline": "A cohesive identity, course by course",
-    "summary": "Complete brand identity for a restaurant chain",
-    "description": "Complete brand identity for a modern restaurant chain — logo, brand guidelines, menu design, packaging, and marketing materials, all built as one cohesive visual system that reflects the restaurant's values and audience.",
-    "role": "Brand designer",
-    "client": "Restaurant chain",
-    "duration": "",
-    "technologies": [
-      "Adobe Illustrator",
-      "Adobe Photoshop",
-      "InDesign"
-    ],
-    "platform": [
-      "Print",
-      "Digital"
-    ],
-    "links": [],
-    "highlights": []
-  },
-  {
-    "slug": "social-media-campaign",
-    "title": "Social Media Campaign",
-    "label": "Social campaign",
-    "kind": "design",
-    "category": "design",
-    "year": "2024",
-    "status": "completed",
-    "tagline": "One voice, every platform",
-    "summary": "Social media campaign design assets",
-    "description": "Design assets for a comprehensive social media campaign — Instagram posts, Stories, Facebook covers, and promotional materials — held together by one consistent visual language across every platform.",
-    "role": "Graphic designer",
-    "client": "Campaign client",
-    "duration": "",
-    "technologies": [
-      "Adobe Creative Suite",
-      "Canva"
-    ],
-    "platform": [
-      "Social"
-    ],
-    "links": [],
-    "highlights": []
-  },
-  {
-    "slug": "analytics-dashboard-ui-design",
-    "title": "Analytics Dashboard UI Design",
-    "label": "Analytics UI",
-    "kind": "design",
-    "category": "design",
-    "year": "2024",
-    "status": "completed",
-    "tagline": "Data, made legible",
-    "summary": "Clean and modern analytics dashboard interface",
-    "description": "A modern dashboard interface for a business analytics platform — clean layouts, intuitive data visualization, responsive design, and user-friendly navigation that makes complex data understandable through clear visual hierarchy.",
-    "role": "UI/UX designer",
-    "client": "Self-initiated concept",
-    "duration": "",
-    "technologies": [
-      "Figma",
-      "Sketch",
-      "Adobe XD"
-    ],
-    "platform": [
-      "Web"
-    ],
-    "links": [],
-    "highlights": []
-  },
-  {
-    "slug": "mobile-app-icon-design-collection",
-    "title": "Mobile App Icon Design Collection",
-    "label": "App icons",
-    "kind": "design",
-    "category": "design",
-    "year": "2024",
-    "status": "completed",
-    "tagline": "Recognizable at a glance",
-    "summary": "Professional mobile app icon design collection",
-    "description": "A collection of mobile app icons for productivity, entertainment, lifestyle, and business categories — each following platform guidelines while keeping its own unique visual identity and brand recognition.",
-    "role": "Icon designer",
-    "client": "Self-initiated",
-    "duration": "",
-    "technologies": [
-      "Adobe Illustrator",
-      "Sketch",
-      "Icon Design"
-    ],
-    "platform": [
-      "Mobile"
-    ],
-    "links": [],
-    "highlights": []
-  },
+  // {
+  //   "slug": "mobile-coffee-shop-ui-design",
+  //   "title": "Mobile Coffee Shop UI Design",
+  //   "label": "Coffee shop UI",
+  //   "kind": "design",
+  //   "category": "design",
+  //   "year": "2024",
+  //   "status": "completed",
+  //   "tagline": "Warm, inviting, built for coffee people",
+  //   "summary": "A warm UI for finding the next great coffee shop",
+  //   "description": "A UI/UX design for a coffee shop discovery app. Location-based discovery, menu browsing, ordering, loyalty rewards, and social features — warm, inviting, and built for coffee people.",
+  //   "role": "UI/UX designer",
+  //   "client": "Self-initiated concept",
+  //   "duration": "2 weeks",
+  //   "technologies": [
+  //     "Figma",
+  //     "Adobe XD",
+  //     "Principle"
+  //   ],
+  //   "platform": [
+  //     "Mobile"
+  //   ],
+  //   "links": [
+  //     {
+  //       "label": "View on Figma",
+  //       "url": "https://figma.com",
+  //       "kind": "design-file"
+  //     }
+  //   ],
+  //   "problem": "Coffee-shop discovery apps default to generic food-delivery chrome — grids of thumbnails, no atmosphere, nothing that feels like the thing it's selling.",
+  //   "solution": "A warmer visual language built around close-up product photography, a terracotta accent, and typography with room to breathe, so the interface itself feels like a place you'd want to sit down in.",
+  //   "highlights": [
+  //     "Designed a full discovery-to-checkout flow across 14 screens",
+  //     "Built a loyalty rewards system with progress states and redemption flow",
+  //     "Established a reusable component library for the rest of the concept"
+  //   ]
+  // },
+  // {
+  //   "slug": "nature-inspired-vector-art-collection",
+  //   "title": "Nature-Inspired Vector Art Collection",
+  //   "label": "Nature vectors",
+  //   "kind": "design",
+  //   "category": "design",
+  //   "year": "2024",
+  //   "status": "completed",
+  //   "tagline": "Clean lines from the natural world",
+  //   "summary": "Creative vector art collection inspired by nature",
+  //   "description": "A collection of vector art inspired by natural landscapes and wildlife — clean lines, vibrant colors, and scalable designs for web, print, and branding. Each piece tells a story of environmental beauty and conservation.",
+  //   "role": "Graphic designer",
+  //   "client": "Self-initiated",
+  //   "duration": "",
+  //   "technologies": [
+  //     "Inkscape",
+  //     "Adobe Illustrator",
+  //     "Vector Graphics"
+  //   ],
+  //   "platform": [
+  //     "Print",
+  //     "Web"
+  //   ],
+  //   "links": [],
+  //   "highlights": []
+  // },
+  // {
+  //   "slug": "food-restaurant-flyer-design",
+  //   "title": "Food Restaurant Flyer Design",
+  //   "label": "Restaurant flyer",
+  //   "kind": "design",
+  //   "category": "design",
+  //   "year": "2024",
+  //   "status": "completed",
+  //   "tagline": "Appetite by typography",
+  //   "summary": "Vibrant flyer design for food restaurant promotion",
+  //   "description": "A vibrant and enticing flyer design for a food restaurant — menu highlights, special offers, and an inviting atmosphere, carried by mouth-watering imagery, bold typography, and the restaurant's color palette.",
+  //   "role": "Graphic designer",
+  //   "client": "Restaurant client",
+  //   "duration": "",
+  //   "technologies": [
+  //     "Adobe Photoshop",
+  //     "Adobe Illustrator",
+  //     "Canva"
+  //   ],
+  //   "platform": [
+  //     "Print"
+  //   ],
+  //   "links": [],
+  //   "highlights": []
+  // },
+  // {
+  //   "slug": "music-festival-poster-design",
+  //   "title": "Music Festival Poster Design",
+  //   "label": "Festival poster",
+  //   "kind": "design",
+  //   "category": "design",
+  //   "year": "2024",
+  //   "status": "completed",
+  //   "tagline": "Bold type, big sound",
+  //   "summary": "Bold and vibrant music festival promotional poster",
+  //   "description": "An eye-catching poster for a major music festival — bold typography, vibrant color, and dynamic layouts that capture live-music energy while keeping readability and brand consistency across print and digital sizes.",
+  //   "role": "Graphic designer",
+  //   "client": "Festival client",
+  //   "duration": "",
+  //   "technologies": [
+  //     "Adobe Photoshop",
+  //     "Adobe Illustrator",
+  //     "Typography"
+  //   ],
+  //   "platform": [
+  //     "Print",
+  //     "Digital"
+  //   ],
+  //   "links": [],
+  //   "highlights": []
+  // },
+  // {
+  //   "slug": "digital-art-composition",
+  //   "title": "Digital Art Composition",
+  //   "label": "Digital art",
+  //   "kind": "design",
+  //   "category": "design",
+  //   "year": "2024",
+  //   "status": "completed",
+  //   "tagline": "Technology and nature, composited",
+  //   "summary": "Advanced Photoshop composition blending technology and nature",
+  //   "description": "A complex Photoshop composition combining photographic elements, digital painting, and advanced compositing. Explores the fusion of technology and nature through intricate layer work and custom brushes.",
+  //   "role": "Digital artist",
+  //   "client": "Self-initiated",
+  //   "duration": "",
+  //   "technologies": [
+  //     "Adobe Photoshop",
+  //     "Digital Painting",
+  //     "Photo Manipulation"
+  //   ],
+  //   "platform": [
+  //     "Digital"
+  //   ],
+  //   "links": [],
+  //   "highlights": []
+  // },
+  // {
+  //   "slug": "restaurant-brand-identity",
+  //   "title": "Restaurant Brand Identity",
+  //   "label": "Brand identity",
+  //   "kind": "design",
+  //   "category": "design",
+  //   "year": "2024",
+  //   "status": "completed",
+  //   "tagline": "A cohesive identity, course by course",
+  //   "summary": "Complete brand identity for a restaurant chain",
+  //   "description": "Complete brand identity for a modern restaurant chain — logo, brand guidelines, menu design, packaging, and marketing materials, all built as one cohesive visual system that reflects the restaurant's values and audience.",
+  //   "role": "Brand designer",
+  //   "client": "Restaurant chain",
+  //   "duration": "",
+  //   "technologies": [
+  //     "Adobe Illustrator",
+  //     "Adobe Photoshop",
+  //     "InDesign"
+  //   ],
+  //   "platform": [
+  //     "Print",
+  //     "Digital"
+  //   ],
+  //   "links": [],
+  //   "highlights": []
+  // },
+  // {
+  //   "slug": "social-media-campaign",
+  //   "title": "Social Media Campaign",
+  //   "label": "Social campaign",
+  //   "kind": "design",
+  //   "category": "design",
+  //   "year": "2024",
+  //   "status": "completed",
+  //   "tagline": "One voice, every platform",
+  //   "summary": "Social media campaign design assets",
+  //   "description": "Design assets for a comprehensive social media campaign — Instagram posts, Stories, Facebook covers, and promotional materials — held together by one consistent visual language across every platform.",
+  //   "role": "Graphic designer",
+  //   "client": "Campaign client",
+  //   "duration": "",
+  //   "technologies": [
+  //     "Adobe Creative Suite",
+  //     "Canva"
+  //   ],
+  //   "platform": [
+  //     "Social"
+  //   ],
+  //   "links": [],
+  //   "highlights": []
+  // },
+  // {
+  //   "slug": "analytics-dashboard-ui-design",
+  //   "title": "Analytics Dashboard UI Design",
+  //   "label": "Analytics UI",
+  //   "kind": "design",
+  //   "category": "design",
+  //   "year": "2024",
+  //   "status": "completed",
+  //   "tagline": "Data, made legible",
+  //   "summary": "Clean and modern analytics dashboard interface",
+  //   "description": "A modern dashboard interface for a business analytics platform — clean layouts, intuitive data visualization, responsive design, and user-friendly navigation that makes complex data understandable through clear visual hierarchy.",
+  //   "role": "UI/UX designer",
+  //   "client": "Self-initiated concept",
+  //   "duration": "",
+  //   "technologies": [
+  //     "Figma",
+  //     "Sketch",
+  //     "Adobe XD"
+  //   ],
+  //   "platform": [
+  //     "Web"
+  //   ],
+  //   "links": [],
+  //   "highlights": []
+  // },
+  // {
+  //   "slug": "mobile-app-icon-design-collection",
+  //   "title": "Mobile App Icon Design Collection",
+  //   "label": "App icons",
+  //   "kind": "design",
+  //   "category": "design",
+  //   "year": "2024",
+  //   "status": "completed",
+  //   "tagline": "Recognizable at a glance",
+  //   "summary": "Professional mobile app icon design collection",
+  //   "description": "A collection of mobile app icons for productivity, entertainment, lifestyle, and business categories — each following platform guidelines while keeping its own unique visual identity and brand recognition.",
+  //   "role": "Icon designer",
+  //   "client": "Self-initiated",
+  //   "duration": "",
+  //   "technologies": [
+  //     "Adobe Illustrator",
+  //     "Sketch",
+  //     "Icon Design"
+  //   ],
+  //   "platform": [
+  //     "Mobile"
+  //   ],
+  //   "links": [],
+  //   "highlights": []
+  // },
   {
     "slug": "irregular",
     "title": "IRREGULAR",
@@ -737,92 +631,92 @@ export const WORK_PROJECTS: WorkProject[] = [
     ],
     "shot": "/shots/irregular.jpg"
   },
-  {
-    "slug": "abode",
-    "title": "Abɔde",
-    "label": "Abɔde",
-    "kind": "game",
-    "category": "game",
-    "year": "2025",
-    "status": "concept",
-    "tagline": "A Ghanaian zombie survival story",
-    "summary": "Survival narrative through a collapsed Ghana, told as a military dossier",
-    "description": "Survival · action · narrative. A retired colonel, a collapsed country, and two children somewhere in the wreckage. As Col. Kwame Mensah you cross Tema, Accra, Cape Coast, and Kumasi toward the Northern Interior, while a parallel timeline slowly reveals what his daughter Ama was doing the whole time. Survival was never the mission — family was.",
-    "role": "Solo game designer & developer",
-    "client": "Self-initiated",
-    "duration": "In design phase",
-    "technologies": [
-      "Game Design",
-      "Narrative Design",
-      "Systems Design",
-      "Art Direction",
-      "Audio Direction",
-      "Worldbuilding"
-    ],
-    "platform": [
-      "PC / Console (TBD)"
-    ],
-    "live": "https://dna-playground.vercel.app/games/abode",
-    "links": [
-      {
-        "label": "Read the design doc",
-        "url": "https://dna-playground.vercel.app/games/abode",
-        "kind": "live"
-      }
-    ],
-    "problem": "Survival horror almost never treats an African city as the subject rather than the backdrop. There is no genre game grounded in Ghana — its real streets, markets, highlife music, and the quiet discipline of a retired soldier.",
-    "solution": "Set in a near-future Ghana after the collapse, Abɔde is presented as a classified military dossier — typewriter type, redacted documents, field reports. Kwame's health is his body, not a bar: he breathes heavier, limps, and the world remembers what he did. Zombies look like neighbors; the horror is recognition, not creature design.",
-    "highlights": [
-      "Dual-track timeline: Kwame's journey and Ama's unseen story, converging on a reunion that reframes the game",
-      "Military-dossier presentation — field reports, stamps, capability assessment forms, an annotated operational map of Ghana",
-      "Health as a physical state, and silence as a designed element after every encounter",
-      "Audio rooted in Ghana: highlife decays into something haunted as the world falls apart"
-    ],
-    "shot": "/shots/abode.jpg"
-  },
-  {
-    "slug": "gold-and-iron",
-    "title": "Gold & Iron",
-    "label": "Gold & Iron",
-    "kind": "game",
-    "category": "game",
-    "year": "2025",
-    "status": "concept",
-    "tagline": "Colonial Gold Coast. A warrior. A legacy.",
-    "summary": "Three-part historical action-mythology saga on the colonial Gold Coast",
-    "description": "Historical · action · mythology. He was betrayed, enslaved, and broken — and still came back with fire in his hands. A three-part saga on the colonial Gold Coast, where the power doesn't die with the man: Part One — The Warrior, Part Two — The Inheritance, Part Three — The Seed.",
-    "role": "Solo game designer & developer",
-    "client": "Self-initiated",
-    "duration": "In design phase",
-    "technologies": [
-      "Game Design",
-      "Narrative Design",
-      "Level Design",
-      "Historical Research",
-      "Art Direction",
-      "Audio Direction"
-    ],
-    "platform": [
-      "PC / Console (TBD)"
-    ],
-    "live": "https://dna-playground.vercel.app/games/gold-and-iron",
-    "links": [
-      {
-        "label": "Read the chronicle",
-        "url": "https://dna-playground.vercel.app/games/gold-and-iron",
-        "kind": "live"
-      }
-    ],
-    "problem": "Colonial-era West African history is either absent from games or flattened into one-note villain roles. The Ashanti Confederacy, the coastal forts, and the slave trade deserve the weight of a real story told from the inside — complexity included.",
-    "solution": "An illuminated-codex presentation of a three-part saga: Kofi's betrayal and the storming of a coastal fort; the inheritance passing to Abena and Elias in the New World, where ancestral power and colonial faith collide; and a third part seeded by both. Two visual languages — warm Ashanti gold against cold colonial iron — carry the whole story.",
-    "highlights": [
-      "Three-part structure — The Warrior, The Inheritance, The Seed — a saga across two continents",
-      "Two visual languages as the narrative: organic Ashanti gold vs. ordered colonial iron",
-      "Kente weave geometry as the UI language, from health bars to section borders",
-      "Research-grounded worldbuilding — compound houses, the akrafena forge, Elmina and Cape Coast, and the moral complexity of the trade itself"
-    ],
-    "shot": "/shots/gold-and-iron.jpg"
-  },
+  // {
+  //   "slug": "abode",
+  //   "title": "Abɔde",
+  //   "label": "Abɔde",
+  //   "kind": "game",
+  //   "category": "game",
+  //   "year": "2025",
+  //   "status": "concept",
+  //   "tagline": "A Ghanaian zombie survival story",
+  //   "summary": "Survival narrative through a collapsed Ghana, told as a military dossier",
+  //   "description": "Survival · action · narrative. A retired colonel, a collapsed country, and two children somewhere in the wreckage. As Col. Kwame Mensah you cross Tema, Accra, Cape Coast, and Kumasi toward the Northern Interior, while a parallel timeline slowly reveals what his daughter Ama was doing the whole time. Survival was never the mission — family was.",
+  //   "role": "Solo game designer & developer",
+  //   "client": "Self-initiated",
+  //   "duration": "In design phase",
+  //   "technologies": [
+  //     "Game Design",
+  //     "Narrative Design",
+  //     "Systems Design",
+  //     "Art Direction",
+  //     "Audio Direction",
+  //     "Worldbuilding"
+  //   ],
+  //   "platform": [
+  //     "PC / Console (TBD)"
+  //   ],
+  //   "live": "https://dna-playground.vercel.app/games/abode",
+  //   "links": [
+  //     {
+  //       "label": "Read the design doc",
+  //       "url": "https://dna-playground.vercel.app/games/abode",
+  //       "kind": "live"
+  //     }
+  //   ],
+  //   "problem": "Survival horror almost never treats an African city as the subject rather than the backdrop. There is no genre game grounded in Ghana — its real streets, markets, highlife music, and the quiet discipline of a retired soldier.",
+  //   "solution": "Set in a near-future Ghana after the collapse, Abɔde is presented as a classified military dossier — typewriter type, redacted documents, field reports. Kwame's health is his body, not a bar: he breathes heavier, limps, and the world remembers what he did. Zombies look like neighbors; the horror is recognition, not creature design.",
+  //   "highlights": [
+  //     "Dual-track timeline: Kwame's journey and Ama's unseen story, converging on a reunion that reframes the game",
+  //     "Military-dossier presentation — field reports, stamps, capability assessment forms, an annotated operational map of Ghana",
+  //     "Health as a physical state, and silence as a designed element after every encounter",
+  //     "Audio rooted in Ghana: highlife decays into something haunted as the world falls apart"
+  //   ],
+  //   "shot": "/shots/abode.jpg"
+  // },
+  // {
+  //   "slug": "gold-and-iron",
+  //   "title": "Gold & Iron",
+  //   "label": "Gold & Iron",
+  //   "kind": "game",
+  //   "category": "game",
+  //   "year": "2025",
+  //   "status": "concept",
+  //   "tagline": "Colonial Gold Coast. A warrior. A legacy.",
+  //   "summary": "Three-part historical action-mythology saga on the colonial Gold Coast",
+  //   "description": "Historical · action · mythology. He was betrayed, enslaved, and broken — and still came back with fire in his hands. A three-part saga on the colonial Gold Coast, where the power doesn't die with the man: Part One — The Warrior, Part Two — The Inheritance, Part Three — The Seed.",
+  //   "role": "Solo game designer & developer",
+  //   "client": "Self-initiated",
+  //   "duration": "In design phase",
+  //   "technologies": [
+  //     "Game Design",
+  //     "Narrative Design",
+  //     "Level Design",
+  //     "Historical Research",
+  //     "Art Direction",
+  //     "Audio Direction"
+  //   ],
+  //   "platform": [
+  //     "PC / Console (TBD)"
+  //   ],
+  //   "live": "https://dna-playground.vercel.app/games/gold-and-iron",
+  //   "links": [
+  //     {
+  //       "label": "Read the chronicle",
+  //       "url": "https://dna-playground.vercel.app/games/gold-and-iron",
+  //       "kind": "live"
+  //     }
+  //   ],
+  //   "problem": "Colonial-era West African history is either absent from games or flattened into one-note villain roles. The Ashanti Confederacy, the coastal forts, and the slave trade deserve the weight of a real story told from the inside — complexity included.",
+  //   "solution": "An illuminated-codex presentation of a three-part saga: Kofi's betrayal and the storming of a coastal fort; the inheritance passing to Abena and Elias in the New World, where ancestral power and colonial faith collide; and a third part seeded by both. Two visual languages — warm Ashanti gold against cold colonial iron — carry the whole story.",
+  //   "highlights": [
+  //     "Three-part structure — The Warrior, The Inheritance, The Seed — a saga across two continents",
+  //     "Two visual languages as the narrative: organic Ashanti gold vs. ordered colonial iron",
+  //     "Kente weave geometry as the UI language, from health bars to section borders",
+  //     "Research-grounded worldbuilding — compound houses, the akrafena forge, Elmina and Cape Coast, and the moral complexity of the trade itself"
+  //   ],
+  //   "shot": "/shots/gold-and-iron.jpg"
+  // },
   {
     "slug": "game-ui-showcase",
     "title": "Game UI Showcase",
