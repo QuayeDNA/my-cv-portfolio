@@ -262,6 +262,12 @@ button {
   animation: up 0.8s var(--e) backwards;
 }
 
+.dave {
+  font-family: "Segoe Script", "Bradley Hand", cursive;
+  font-size: 1.25em;
+  line-height: 1.2;
+}
+
 .dv {
   position: relative;
   display: inline-block;

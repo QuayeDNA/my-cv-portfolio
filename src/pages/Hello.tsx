@@ -1,138 +1,27 @@
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
-import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
-import { HERO_VARIANTS } from '../data'
-import { useNav } from '../lib/nav'
-
-const SWAP_MS = 6400
-const EXIT_MS = 360
-
-function Letters({ text }: { text: string }) {
-  return (
-    <>
-      {Array.from(text).map((char, index) =>
-        char === ' ' ? (
-          <Fragment key={index}> </Fragment>
-        ) : (
-          <span
-            key={index}
-            className="l"
-            style={{ '--i': index, '--r': text.length - 1 - index } as CSSProperties}
-          >
-            {char}
-          </span>
-        ),
-      )}
-    </>
-  )
-}
-
 export function Hello() {
-  const { navigateTo } = useNav()
-  const [active, setActive] = useState(0)
-  const [leaving, setLeaving] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
-  const lampRef = useRef<HTMLDivElement>(null)
-  const intervalRef = useRef<number | null>(null)
-  const timeoutRef = useRef<number | null>(null)
-  const busyRef = useRef(false)
-  const variant = HERO_VARIANTS[active]
-
-  const swap = useCallback(() => {
-    if (busyRef.current) return
-    busyRef.current = true
-    setLeaving(true)
-    timeoutRef.current = window.setTimeout(() => {
-      setActive((current) => (current + 1) % HERO_VARIANTS.length)
-      setLeaving(false)
-      busyRef.current = false
-    }, EXIT_MS)
-  }, [])
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!reduced) {
-      intervalRef.current = window.setInterval(swap, SWAP_MS)
-    }
-    return () => {
-      if (intervalRef.current !== null) window.clearInterval(intervalRef.current)
-      if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current)
-    }
-  }, [swap])
-
-  const advance = () => {
-    if (intervalRef.current !== null) {
-      window.clearInterval(intervalRef.current)
-      intervalRef.current = null
-    }
-    swap()
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!reduced) {
-      intervalRef.current = window.setInterval(swap, SWAP_MS)
-    }
-  }
-
-  const moveLamp = (event: ReactPointerEvent<HTMLElement>) => {
-    const section = sectionRef.current
-    const lamp = lampRef.current
-    if (!section || !lamp) return
-    const box = section.getBoundingClientRect()
-    lamp.style.setProperty('--mx', `${event.clientX - box.left}px`)
-    lamp.style.setProperty('--my', `${event.clientY - box.top}px`)
-  }
-
   return (
-    <section
-      ref={sectionRef}
-      id="hello"
-      className="pg on"
-      onPointerMove={moveLamp}
-    >
-      <div ref={lampRef} className="lamp" aria-hidden="true" />
+    <section id="hello" className="pg on relative flex flex-col" aria-label="Hello">
+      <div className="relative z-1 grid w-full flex-1 grid-cols-1 gap-6 lg:min-h-0 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
+        <p className="hi relative flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-2 sm:pt-4 lg:col-start-1 lg:row-start-1">
+          <span>Hi, I&rsquo;m</span>
+          <span className="dave">Dave</span>
+        </p>
 
-      <p className="hi">
-        Hello, I’m{' '}
-        <span className="dv">
-          Dave.
-          <svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M3 8 C 40 2, 95 12, 197 4" />
-          </svg>
-        </span>
-      </p>
+        <figure className="relative m-0 mx-auto w-full max-w-[320px] -rotate-2 self-start bg-[#f8f4ea] p-3 shadow-[0_18px_40px_rgba(0,0,0,0.35)] sm:max-w-87.5 lg:col-start-2 lg:row-span-2 lg:mx-0 lg:justify-self-center lg:max-w-90">
+          <span aria-hidden="true" className="absolute -top-3 left-1/2 z-1 h-7 w-28 -translate-x-1/2 -rotate-3 bg-amber-100/70 shadow-sm" />
+          <div className="relative aspect-4/5 overflow-hidden ring-1 ring-black/10">
+            <img
+              src="/shots/dave.jpg"
+              alt="Portrait of David Quaye"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_18%] grayscale contrast-[1.06]"
+              draggable="false"
+            />
+          </div>
+          <figcaption className="dave pt-2 text-center text-[1.4rem] text-[#2b2118]">David Quaye</figcaption>
+        </figure>
 
-      <h1
-        id="hero"
-        className={`hero t${variant.style}${leaving ? ' go' : ''}`}
-        title="Click to see the next one"
-        onClick={advance}
-      >
-        <span className="sr-only">I build software, design interfaces, and make games.</span>
-        <span key={`verb-${active}`} className="vb" aria-hidden="true">
-          <Letters text={variant.verb} />
-        </span>
-        <span key={`noun-${active}`} className="nn" aria-hidden="true">
-          {variant.style === 1 ? (
-            <span className="pw">
-              <Letters text={variant.noun} />
-            </span>
-          ) : (
-            <Letters text={variant.noun} />
-          )}
-          {variant.style === 2 && <span className="ps">Press start</span>}
-        </span>
-      </h1>
-
-      <p className="sub">
-        Software developer, interface designer, and game maker in Accra, Ghana. Open to remote,
-        hybrid, and on-site work.
-      </p>
-      <p className="cta">
-        <button type="button" className="pill" onClick={() => navigateTo('work')}>
-          See my work
-        </button>
-        <button type="button" className="lk" onClick={() => navigateTo('contact')}>
-          Say hello
-        </button>
-      </p>
+        <div className="relative min-h-0 lg:col-start-1 lg:row-start-2" aria-hidden="true" />
+      </div>
     </section>
   )
 }
