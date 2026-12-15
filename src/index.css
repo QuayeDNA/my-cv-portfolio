@@ -12,6 +12,7 @@
 
   --font-sans: "Funnel Sans", system-ui, sans-serif;
   --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-hand: "Segoe Script", "Bradley Hand", cursive;
 
   --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -254,18 +255,6 @@ button {
   content: "";
   -webkit-mask: radial-gradient(circle 340px at var(--mx, 72%) var(--my, 34%), #000, #0000 78%);
   mask: radial-gradient(circle 340px at var(--mx, 72%) var(--my, 34%), #000, #0000 78%);
-}
-
-.hi {
-  font: 600 clamp(1.7rem, 3.8vw, 3.2rem) / 1.1 "Funnel Display";
-  letter-spacing: -0.01em;
-  animation: up 0.8s var(--e) backwards;
-}
-
-.dave {
-  font-family: "Segoe Script", "Bradley Hand", cursive;
-  font-size: 1.25em;
-  line-height: 1.2;
 }
 
 .dv {
@@ -2254,5 +2243,17 @@ button {
 
   .ab-underline {
     background-size: 100% 0.07em;
+  }
+}
+
+@keyframes arrow-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes arrow-fade {
+  to {
+    opacity: 1;
   }
 }
