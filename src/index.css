@@ -874,7 +874,7 @@ button {
   align-self: center;
   padding: 0.05rem 0.6rem;
   border: 2px solid;
-  border-radius: 99px;
+  border-radius: 0;
   font: 600 0.9rem "Funnel Sans";
   letter-spacing: 0;
   white-space: nowrap;
@@ -931,7 +931,7 @@ button {
   display: flex;
   max-height: min(88dvh, 960px);
   flex-direction: column;
-  border-radius: 8px 20px 20px 20px;
+  border-radius: 0;
   background: #fbf7e8;
   box-shadow:
     0 28px 80px #0006,
@@ -944,7 +944,7 @@ button {
   left: 0;
   width: 11rem;
   height: 18px;
-  border-radius: 8px 12px 0 0;
+  border-radius: 0;
   background: #e9dcbc;
   content: "";
   box-shadow: 0 -1px 0 #0002 inset;
@@ -957,7 +957,7 @@ button {
   gap: 0.75rem;
   padding: 0.65rem 1rem 0.65rem 1.3rem;
   border-bottom: 1px solid #1b172229;
-  border-radius: 8px 20px 0 0;
+  border-radius: 0;
   background: #e9dcbc;
   font: 700 0.7rem/1 "Funnel Sans";
   letter-spacing: 0.12em;
@@ -985,7 +985,7 @@ button {
   margin-left: auto;
   padding: 0.25rem 0.4rem;
   border: 0;
-  border-radius: 6px;
+  border-radius: 0;
   background: none;
   font: 700 0.72rem/1 "Funnel Sans";
   letter-spacing: 0.08em;
@@ -1003,12 +1003,22 @@ button {
   background: #1b172214;
 }
 
+/*
+ * Ruled-paper baseline grid: every text line below sits in its own
+ * --rule-step row, with the printed rule in the leading gap *below* the
+ * baseline (never through the glyphs). All line-heights, margins, gaps
+ * and paddings in the sheet are multiples of --rule-step, so successive
+ * blocks stay on the same rows instead of drifting across the rules.
+ */
 .work-file-scroll {
   --rule: clamp(3.6rem, 7vw, 5.2rem);
+  --rule-step: 32px;
   position: relative;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3.5rem) 1rem var(--rule);
+  /* Top/bottom padding are whole rows so the first baseline is a fixed
+     distance above the first rule (rules fall at 31px, 63px, ...). */
+  padding: var(--rule-step) clamp(1.5rem, 4vw, 3.5rem) var(--rule-step) var(--rule);
   background-color: #fbf7e8;
   background-image:
     linear-gradient(
@@ -1017,18 +1027,28 @@ button {
       #b3301f73 calc(var(--rule) - 1px) var(--rule),
       transparent var(--rule)
     ),
-    repeating-linear-gradient(to bottom, transparent 0 31px, #365f7c2e 31px 32px);
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--rule-step) - 1px),
+      #365f7c2e calc(var(--rule-step) - 1px) var(--rule-step)
+    );
+  /* Nudge only the horizontal rules down 4px: descenders (title/tagline)
+     clear the line below the baseline instead of nearly touching it. */
+  background-position: 0 0, 0 4px;
   background-attachment: local;
   scrollbar-color: #b3301f66 transparent;
   scrollbar-width: thin;
 }
 
 .work-head {
-  padding-bottom: 1.5rem;
+  padding-bottom: var(--rule-step);
 }
 
 .work-kicker {
-  font: 700 0.7rem/1.3 "Funnel Sans";
+  position: relative;
+  top: 12px;
+  margin: 0;
+  font: 700 0.7rem / var(--rule-step) "Funnel Sans";
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #8a7562;
@@ -1036,34 +1056,39 @@ button {
 
 .work-head h2 {
   max-width: 15ch;
-  margin: 0.65rem 0 0.5rem;
-  font: 300 clamp(2.5rem, 6vw, 5.4rem) / 0.92 "Funnel Display";
+  /* No top margin: the snapped line box's own leading separates the title. */
+  margin: 0 0 var(--rule-step);
+  font: 300 clamp(2.5rem, 6vw, 5.4rem) / 1.12 "Funnel Display";
+  /* Snap each heading line to a whole number of ruled rows (fallback above). */
+  line-height: round(up, 1.12em, var(--rule-step));
   letter-spacing: -0.035em;
 }
 
 .work-tagline {
+  position: relative;
+  top: 9px;
   max-width: 46rem;
-  font: 500 clamp(1.1rem, 1.6vw, 1.4rem) / 1.4 "Funnel Sans";
+  margin: 0;
+  font: 500 clamp(1.1rem, 1.6vw, 1.4rem) / var(--rule-step) "Funnel Sans";
 }
 
 .work-stamps {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.2rem;
+  gap: calc(var(--rule-step) / 4);
+  margin-top: var(--rule-step);
 }
 
 .work-stamps span {
-  padding: 0.28rem 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  height: var(--rule-step);
+  padding: 0 0.65rem;
   border: 2px solid currentColor;
-  border-radius: 99px;
+  border-radius: 0;
   font: 700 0.68rem/1 "Funnel Sans";
   letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-
-.work-stamps span:nth-child(2) {
-  transform: rotate(-2deg);
 }
 
 .work-layout {
@@ -1071,21 +1096,21 @@ button {
   grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
   align-items: start;
   gap: clamp(1.5rem, 4vw, 3rem);
-  padding-top: 1rem;
+  padding-top: 0;
 }
 
 .work-main {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 1.7rem;
+  gap: var(--rule-step);
 }
 
 .work-window {
   overflow: hidden;
   margin: 0;
   border: 2px solid var(--ink);
-  border-radius: 10px;
+  border-radius: 0;
   background: #fffdf6;
   box-shadow: 6px 6px 0 #1b17221f;
 }
@@ -1126,7 +1151,7 @@ button {
   overflow: hidden;
   padding: 0.25rem 0.55rem;
   border: 1px solid #1b172226;
-  border-radius: 99px;
+  border-radius: 0;
   background: #fbf7e8;
   color: #6e5b4a;
   font: 600 0.7rem/1 "Funnel Sans";
@@ -1195,7 +1220,7 @@ button {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0;
   color: inherit;
   text-decoration: none;
 }
@@ -1203,9 +1228,9 @@ button {
 .work-site-shot {
   display: block;
   overflow: hidden;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: 0;
   background: #f7efd9;
   box-shadow: 4px 4px 0 #1b17221f;
 }
@@ -1228,13 +1253,14 @@ button {
 }
 
 .work-site strong {
-  font: 700 0.85rem/1.2 "Funnel Sans";
+  margin-top: calc(var(--rule-step) / 4);
+  font: 700 0.85rem / var(--rule-step) "Funnel Sans";
 }
 
 .work-site small {
   color: #6e5b4a;
   font-size: 0.76rem;
-  line-height: 1.3;
+  line-height: var(--rule-step);
 }
 
 .work-site:hover strong {
@@ -1242,89 +1268,114 @@ button {
   text-underline-offset: 2px;
 }
 
+/*
+ * Small text below drops via relative `top` so its baseline rests on the
+ * rule at the foot of its row instead of hanging from the rule above.
+ * Relative offsets paint-shift only — layout/row rhythm is unchanged.
+ * (The display title is exempt: its snapped line box already lands its
+ * baseline just above a rule.)
+ */
 .work-note h3,
 .work-tech h3 {
-  margin: 0 0 0.5rem;
+  position: relative;
+  top: 12px;
+  margin: 0;
   color: #8a7562;
-  font: 700 0.7rem/1 "Funnel Sans";
+  font: 700 0.7rem / var(--rule-step) "Funnel Sans";
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .work-note p {
+  position: relative;
+  top: 11px;
   max-width: 45rem;
+  margin: 0;
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: var(--rule-step);
 }
 
 .work-note ul {
   display: grid;
   max-width: 45rem;
-  gap: 0.5rem;
-  margin: 0.2rem 0 0;
+  gap: 0;
+  margin: 0;
   padding-left: 1.2rem;
+  /* Tailwind preflight strips markers; restore them so notes read as a list. */
+  list-style: disc;
 }
 
 .work-note li {
+  position: relative;
+  top: 11px;
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: var(--rule-step);
 }
 
 .work-aside {
-  padding-top: 1rem;
-  border-top: 3px double #1b172240;
+  padding-top: 0;
+  border-top: 1px solid #1b172240;
 }
 
 .work-aside dl {
+  /* One blank ruled row between entries: label + value stay on-grid. */
   display: grid;
-  gap: 0.8rem;
+  gap: var(--rule-step);
   margin: 0;
 }
 
 .work-aside dl div {
   display: grid;
-  gap: 0.15rem;
+  gap: 0;
 }
 
 .work-aside dt {
+  position: relative;
+  top: 12px;
   color: #8a7562;
-  font: 700 0.64rem/1 "Funnel Sans";
+  font: 700 0.64rem / var(--rule-step) "Funnel Sans";
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
 .work-aside dd {
+  position: relative;
+  top: 12px;
   margin: 0;
   font-size: 0.9rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: var(--rule-step);
 }
 
 .work-tech {
-  margin-top: 1.5rem;
+  margin-top: var(--rule-step);
 }
 
 .work-tech ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: calc(var(--rule-step) / 4);
   margin: 0;
-  padding: 0;
+  /* 24px chips + 8px row-gap = one ruled row per chip row. */
+  padding: 0 0 calc(var(--rule-step) / 4);
   list-style: none;
 }
 
 .work-tech li {
-  padding: 0.25rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--rule-step) - var(--rule-step) / 4);
+  padding: 0 0.5rem;
   border: 1px solid #1b172240;
-  border-radius: 5px;
+  border-radius: 0;
   background: #ffffff73;
-  font: 600 0.68rem/1.2 "Funnel Sans";
+  font: 600 0.68rem/1 "Funnel Sans";
 }
 
 .work-links {
   display: grid;
-  gap: 0.55rem;
-  margin-top: 1.5rem;
+  gap: calc(var(--rule-step) / 4);
+  margin-top: var(--rule-step);
 }
 
 .work-link {
@@ -1332,9 +1383,10 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.7rem 0.8rem;
+  height: 48px;
+  padding: 0 0.8rem;
   border: 2px solid currentColor;
-  border-radius: 8px;
+  border-radius: 0;
   color: inherit;
   font: 700 0.74rem/1 "Funnel Sans";
   letter-spacing: 0.06em;
@@ -1360,24 +1412,33 @@ button {
 .work-link-live:hover {
   border-color: var(--carbon);
   background: var(--carbon);
+  color: var(--ink);
   box-shadow: 3px 3px 0 #1b1722;
 }
 
 .work-nolink {
+  position: relative;
+  top: 12px;
   margin: 0;
   color: #8a7562;
   font-size: 0.85rem;
+  line-height: var(--rule-step);
+}
+
+.work-foot span {
+  position: relative;
+  top: 12px;
 }
 
 .work-foot {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 2.5rem;
-  padding-top: 1rem;
+  margin-top: var(--rule-step);
+  padding-top: 0;
   border-top: 1px solid #1b172226;
   color: #8a7562;
-  font: 600 0.66rem/1.3 "Funnel Sans";
+  font: 600 0.66rem / var(--rule-step) "Funnel Sans";
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1390,7 +1451,7 @@ button {
 
   .work-file {
     max-height: calc(100dvh - 1rem);
-    border-radius: 6px 14px 14px 14px;
+    border-radius: 0;
   }
 
   .work-file::before {
@@ -1410,7 +1471,8 @@ button {
 
   .work-file-scroll {
     --rule: 2.6rem;
-    padding: 1.5rem 1.1rem 1rem var(--rule);
+    /* Same 32px rows on mobile: one whole row of leading, not 1.5rem. */
+    padding: var(--rule-step) 1.1rem var(--rule-step) var(--rule);
   }
 
   .work-head h2 {
