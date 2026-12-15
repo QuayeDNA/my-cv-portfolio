@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/what.css";
 
 @theme {
   --color-ink: #1b1722;

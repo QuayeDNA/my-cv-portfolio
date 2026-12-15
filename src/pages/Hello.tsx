@@ -1,4 +1,5 @@
 import { ThatsMeArrow } from '../components/ThatsMeArrow'
+import { WhatIDo } from '../components/WhatIDo'
 
 export function Hello() {
   return (
@@ -29,6 +30,8 @@ export function Hello() {
           <figcaption className="pt-2 text-center font-hand text-[1.25em] leading-[1.2] text-[#2b2118]">David Quaye</figcaption>
         </figure>
       </div>
+
+      <WhatIDo />
     </section>
   )
 }
