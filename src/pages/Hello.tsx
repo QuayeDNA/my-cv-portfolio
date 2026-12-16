@@ -4,7 +4,7 @@ import { WhatIDo } from '../components/WhatIDo'
 export function Hello() {
   return (
     <section id="hello" className="pg on relative flex flex-col" aria-label="Hello">
-      <div className="relative z-1 mx-auto grid w-full max-w-360 grid-cols-[auto_4.8em] items-start justify-center text-[clamp(1.4rem,7vw,2.4rem)] lg:grid-cols-[auto_6.4em_minmax(0,22.5rem)] lg:text-[clamp(1.7rem,3.8vw,3.2rem)]">
+      <div className="relative z-1 mx-auto grid w-full max-w-360 grid-cols-[auto_4.8em] items-start justify-center text-[clamp(1.4rem,7vw,2.4rem)] lg:min-h-[calc(100dvh-8.5rem)] lg:grid-cols-[auto_6.4em_minmax(0,22.5rem)] lg:grid-rows-[auto_auto] lg:content-center lg:text-[clamp(1.7rem,3.8vw,3.2rem)]">
         <p className="col-start-1 row-start-1 m-0 flex flex-wrap items-baseline gap-x-3 p-0 font-display font-semibold leading-[1.1] tracking-[-0.01em] animate-[up_0.8s_var(--e)_backwards]">
           <span>Hi, I&rsquo;m</span>
           <span className="font-hand text-[1.25em] leading-[1.2]">Dave</span>
@@ -17,7 +17,7 @@ export function Hello() {
           </span>
         </div>
 
-        <figure className="relative col-span-2 row-start-2 m-0 mx-auto w-full max-w-[320px] -rotate-2 self-start bg-[#f8f4ea] p-3 text-[17px] shadow-[0_18px_40px_rgba(0,0,0,0.35)] sm:max-w-87.5 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:mx-0 lg:max-w-90">
+        <figure className="relative col-span-2 row-start-2 m-0 mx-auto w-full max-w-[320px] -rotate-2 self-start bg-[#f8f4ea] p-3 text-[17px] shadow-[0_18px_40px_rgba(0,0,0,0.35)] sm:max-w-87.5 lg:col-span-1 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:max-w-90">
           <span aria-hidden="true" className="absolute -top-3 left-1/2 z-1 h-7 w-28 -translate-x-1/2 -rotate-3 bg-amber-100/70 shadow-sm" />
           <div className="relative aspect-4/5 overflow-hidden ring-1 ring-black/10">
             <img
@@ -29,6 +29,15 @@ export function Hello() {
           </div>
           <figcaption className="pt-2 text-center font-hand text-[1.25em] leading-[1.2] text-[#2b2118]">David Quaye</figcaption>
         </figure>
+
+        <div className="col-span-2 row-start-3 mt-6 animate-[up_0.8s_var(--e)_0.2s_backwards] lg:col-span-2 lg:col-start-1 lg:row-span-1 lg:row-start-2 lg:mt-8">
+          <p className="m-0 font-display text-[clamp(1.5rem,2.3vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
+            Code it. Draw it. Play it.
+          </p>
+          <p className="mt-2 max-w-[36ch] text-[clamp(0.95rem,1.15vw,1.1rem)] font-medium leading-[1.5] text-bone/80">
+            Software, graphics, and games &mdash; designed and built end to end.
+          </p>
+        </div>
       </div>
 
       <WhatIDo />

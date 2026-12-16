@@ -135,9 +135,9 @@ export function WhatIDo() {
     activeRef.current = -1
 
     const slabs = Array.from(root.querySelectorAll<HTMLElement>('.wi-slab'))
-    const words = root.querySelectorAll<HTMLElement>('.wi-w > span')
-    const kicker = root.querySelectorAll<HTMLElement>('.wi-kicker')
-    const underline = root.querySelectorAll<SVGElement>('.wi-dd-u')
+    const words = root.querySelectorAll<HTMLElement>('[data-wi="word"] > span')
+    const kicker = root.querySelectorAll<HTMLElement>('[data-wi="kicker"]')
+    const underline = root.querySelectorAll<SVGElement>('[data-wi="underline"]')
     const sparks = root.querySelectorAll<SVGPathElement>('.wi-h-spark path')
 
     gsap.set(slabs[0], { flexGrow: window.matchMedia(MOBILE_QUERY).matches ? 5.2 : 3.4 })
@@ -251,22 +251,33 @@ export function WhatIDo() {
   return (
     <section
       ref={sectionRef}
-      className="wi mx-auto mt-[clamp(4.5rem,16vh,10rem)] w-full max-w-360 pb-[clamp(2rem,6vh,4rem)]"
+      className="mx-auto mt-[clamp(3rem,12vh,7rem)] w-full max-w-360 pb-[clamp(2rem,6vh,4rem)] font-display text-[clamp(1rem,1.2vw,1.1rem)]"
       aria-labelledby="wi-title"
     >
-      <span className="wi-kicker">what I do</span>
-      <h2 id="wi-title" className="wi-h2">
-        <span className="wi-w">
-          <span>Three</span>
+      <span data-wi="kicker" className="inline-block -rotate-2 font-hand text-[1.35em] opacity-95">
+        what I do
+      </span>
+      <h2
+        id="wi-title"
+        className="relative mt-[0.15em] mb-[0.55em] pr-[1.2em] text-[clamp(2.1rem,5.4vw,4.4rem)] leading-[1.02] font-semibold tracking-[-0.02em]"
+      >
+        <span data-wi="word" className="inline-block overflow-hidden pb-[0.08em] align-top">
+          <span className="inline-block">Three</span>
         </span>{' '}
-        <span className="wi-w">
-          <span>workbenches,</span>
+        <span data-wi="word" className="inline-block overflow-hidden pb-[0.08em] align-top">
+          <span className="inline-block">workbenches,</span>
         </span>{' '}
-        <span className="wi-uw">
-          <span className="wi-w">
-            <span className="wi-hand">one maker.</span>
+        <span className="relative inline-block">
+          <span data-wi="word" className="inline-block overflow-hidden pb-[0.08em] align-top">
+            <span className="inline-block font-hand text-[0.92em] font-normal">one maker.</span>
           </span>
-          <svg className="wi-dd-u" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
+          <svg
+            data-wi="underline"
+            className="absolute -bottom-[0.06em] left-0 h-[0.22em] w-full overflow-visible"
+            viewBox="0 0 200 14"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
             <path
               d="M3 9 C30 3 55 12 85 7 C115 2 150 12 197 6"
               fill="none"
@@ -291,7 +302,7 @@ export function WhatIDo() {
         />
       </h2>
 
-      <div className="wi-slabs" onKeyDown={onKeyDown}>
+      <div className="flex h-[clamp(30rem,66vh,38rem)] gap-[clamp(0.5rem,1vw,0.9rem)] max-md:h-[42rem] max-md:flex-col" onKeyDown={onKeyDown}>
         {SLABS.map((slab, index) => {
           const on = active === index
           const Art = slab.Art
@@ -305,10 +316,12 @@ export function WhatIDo() {
               onPointerMove={(event) => onPointerMove(event, index)}
               onPointerLeave={onPointerLeave}
             >
-              <span className="wi-num">{slab.num}</span>
+              <span className="wi-num absolute top-[5cqh] right-0 left-0 z-[3] text-center text-[clamp(1rem,3.2cqh,1.4rem)] font-semibold max-md:top-[1.1rem] max-md:left-[1.2rem] max-md:text-left max-md:[text-shadow:0_0_.45em_var(--bg),0_0_.9em_var(--bg)]">
+                {slab.num}
+              </span>
               <button
                 type="button"
-                className="wi-t-v"
+                className="wi-t-v absolute top-[14cqh] left-1/2 z-[3] -translate-x-1/2 cursor-pointer border-0 bg-transparent p-[0.2em] text-[clamp(1.4rem,5cqh,2.1rem)] font-semibold tracking-[-0.01em] whitespace-nowrap text-inherit [font-family:inherit] [writing-mode:vertical-rl] max-md:top-4 max-md:left-[3.2rem] max-md:translate-x-0 max-md:text-[1.35rem] max-md:[writing-mode:horizontal-tb] max-md:[text-shadow:0_0_.45em_var(--bg),0_0_.9em_var(--bg)]"
                 aria-expanded={on}
                 aria-controls={`wi-body-${slab.key}`}
                 onClick={(event) => {
@@ -320,12 +333,22 @@ export function WhatIDo() {
                 {slab.title}
               </button>
               <Art live={on} />
-              <div className="wi-body" id={`wi-body-${slab.key}`}>
-                <h3>{slab.title}</h3>
-                <p>{slab.blurb}</p>
-                <ul className="wi-chips">
+              <div
+                className="wi-body absolute right-0 bottom-0 left-0 z-[2] min-w-[min(26rem,100cqw)] px-[clamp(1.1rem,2.4cqw,2rem)] pt-0 pb-[clamp(1.1rem,3cqh,1.8rem)]"
+                id={`wi-body-${slab.key}`}
+              >
+                <h3 className="mt-0 mb-[0.25em] text-[clamp(1.9rem,5.6cqh,2.9rem)] leading-none font-semibold tracking-[-0.02em] max-md:hidden">
+                  {slab.title}
+                </h3>
+                <p className="mt-0 mb-[0.9em] max-w-[34ch] leading-[1.4] opacity-[0.92]">{slab.blurb}</p>
+                <ul className="wi-chips m-0 flex flex-wrap gap-[0.4rem] p-0">
                   {slab.chips.map((chip) => (
-                    <li key={chip}>{chip}</li>
+                    <li
+                      key={chip}
+                      className="rounded-full border-[1.5px] border-current px-[0.8em] py-[0.32em] text-[0.8em]"
+                    >
+                      {chip}
+                    </li>
                   ))}
                 </ul>
               </div>
