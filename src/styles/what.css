@@ -1,34 +1,62 @@
-/* "What I do" section: layout/typography now live in Tailwind utilities in WhatIDo.tsx.
-   What stays here is what utilities can't express well: container-query scene art in cqh
-   (each scene is a fixed-size drawing the slab reveals more or less of), slab flex/visibility
-   behavior, doodle strokes, and the focus override that must beat GSAP's inline opacity. */
-/* Beats the inline opacity GSAP sets on the slab trigger while it is hidden. */
+/* "What I do" section. All classes are prefixed wi- so nothing collides with the rest of the site.
+   Sizes inside a slab are in cqh (1% of the slab's height) so each scene is a fixed-size drawing
+   that the slab just reveals more or less of. Fonts come from the site's own theme vars. */
+.wi{--hand:var(--font-hand,"Segoe Script","Bradley Hand",cursive);font-family:var(--font-display,"Funnel Display",system-ui,sans-serif);color:#fff}
 .wi-t-v:focus-visible{opacity:1!important;outline:2px solid currentColor;outline-offset:2px;border-radius:6px}
+.wi{font-size:clamp(1rem,1.2vw,1.1rem)}
+.wi-kicker{font-family:var(--hand);font-size:1.35em;display:inline-block;transform:rotate(-2deg);opacity:.95}
+.wi-h2{font-size:clamp(2.1rem,5.4vw,4.4rem);line-height:1.02;letter-spacing:-.02em;font-weight:600;margin:.15em 0 .55em}
+.wi-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.wi-w>span{display:inline-block}
+
+.wi-slabs{display:flex;gap:clamp(.5rem,1vw,.9rem);height:clamp(30rem,66vh,38rem)}
 .wi-slab{position:relative;flex:1 1 0;min-width:0;border-radius:24px;overflow:hidden;background:var(--bg);color:var(--ink);cursor:pointer;container-type:size;isolation:isolate;transition:filter .3s}
 .wi-slab:not(.is-on):hover{filter:brightness(1.07)}
 .wi-slab--game{--bg:#1f5d3a;--ink:#eaf6df;--ac:#f2c94c}
 .wi-slab--design{--bg:#d9958e;--ink:#2a1620;--ac:#2a3ca8}
 .wi-slab--software{--bg:#d4a017;--ink:#1d1500;--ac:#1d1500}
 
+.wi-num{position:absolute;top:5cqh;left:0;right:0;text-align:center;font-weight:600;font-size:clamp(1rem,3.2cqh,1.4rem);z-index:3}
+.wi-t-v{position:absolute;left:50%;top:14cqh;transform:translateX(-50%);writing-mode:vertical-rl;font-weight:600;font-size:clamp(1.4rem,5cqh,2.1rem);letter-spacing:-.01em;white-space:nowrap;z-index:3;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;padding:.2em}
+
 /* artwork: fixed size in cqh, centred, so the slab just "reveals" more of it */
 .wi-art{position:absolute;left:50%;top:5cqh;width:110cqh;height:58cqh;margin-left:-55cqh;opacity:.45;z-index:1}
 .wi-art>*{position:absolute}
 
+.wi-body{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(1.1rem,2.4cqw,2rem) clamp(1.1rem,3cqh,1.8rem);z-index:2;min-width:min(26rem,100cqw)}
+.wi-body h3{margin:0 0 .25em;font-size:clamp(1.9rem,5.6cqh,2.9rem);line-height:1;font-weight:600;letter-spacing:-.02em}
+.wi-body p{margin:0 0 .9em;max-width:34ch;line-height:1.4;opacity:.92}
+.wi-chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0;list-style:none}
+.wi-chips li{font-size:.8em;padding:.32em .8em;border-radius:999px;border:1.5px solid currentColor}
 .wi-slab .wi-body{visibility:hidden}.wi-slab.is-on .wi-body{visibility:visible}
 .wi-slab.is-on{flex-grow:3.4}
 @media (max-width:767px){.wi-slab.is-on{flex-grow:5.2}}
 
-/* game */
-.wi-g-hill{border-radius:50%;background:#18492d}
-.wi-g-cloud{height:5cqh;border-radius:99px;background:#cfe8c8;opacity:.85}
-.wi-g-ground{left:0;right:0;bottom:0;height:11cqh;background:repeating-linear-gradient(90deg,#184a2d 0 7cqh,#1d5736 7cqh 14cqh);border-top:1.2cqh solid #5fae5a}
-.wi-g-plat{height:2.6cqh;width:20cqh;border-radius:2cqh;background:#5fae5a}
-.wi-g-coin{width:3.6cqh;height:3.6cqh;border-radius:50%;background:var(--ac)}
-.wi-g-shadow{width:9cqh;height:2cqh;border-radius:50%;background:rgba(0,0,0,.3)}
-.wi-g-hero{width:10cqh;height:10cqh;border-radius:2cqh;background:var(--ac);transform-origin:50% 100%}
-.wi-g-hero i{position:absolute;top:30%;width:15%;height:20%;border-radius:50%;background:#1b2a12}
-.wi-g-hero i:nth-child(1){left:28%}.wi-g-hero i:nth-child(2){right:28%}
-.wi-g-hud{right:3cqh;top:2cqh;font-weight:600;font-size:2.6cqh;letter-spacing:.06em;background:rgba(0,0,0,.25);padding:.6cqh 1.6cqh;border-radius:99px}
+/* game: arcade screen. --u is the unit everything in this card is sized in (1% of slab height on desktop) */
+.wi-art--game{--u:1cqh;height:calc(64*var(--u))}
+.wi-g-screen{left:50%;margin-left:calc(-48*var(--u));top:0;width:calc(96*var(--u));padding:calc(1.5*var(--u));border-radius:calc(3*var(--u));background:#0f3a24;box-shadow:inset 0 0 0 calc(.35*var(--u)) rgba(255,255,255,.14),0 calc(2*var(--u)) calc(5*var(--u)) rgba(0,0,0,.35)}
+.wi-g-view{position:relative;aspect-ratio:16/9;width:100%;border-radius:calc(1.6*var(--u));overflow:hidden;background:#0b1030;isolation:isolate}
+.wi-g-scene{position:absolute;inset:0;display:none}
+.wi-g-scene.is-on{display:block}
+.wi-g-canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.wi-g-scan{position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 calc(8*var(--u)) rgba(0,0,0,.45)}
+.wi-g-flash{position:absolute;inset:0;z-index:5;pointer-events:none;background:#fff;opacity:0}
+.wi-g-wipe{position:absolute;inset:0;z-index:4;pointer-events:none;display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(9,1fr)}
+.wi-g-wipe i{background:var(--ac);transform:scale(0)}
+.wi-g-card{position:absolute;left:calc(2*var(--u));bottom:calc(2*var(--u));z-index:3;display:flex;flex-direction:column;gap:calc(.3*var(--u));padding:calc(1*var(--u)) calc(1.8*var(--u));border-radius:calc(1*var(--u));background:rgba(5,7,26,.72);color:#fff;opacity:0;pointer-events:none}
+.wi-g-card small{font-size:calc(1.9*var(--u));letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.wi-g-card b{font-size:calc(3.4*var(--u));line-height:1.1;letter-spacing:-.01em}
+.wi-p-box,.wi-p-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wi-g-ph{position:absolute;inset:0;display:grid;place-content:center;gap:.3em;text-align:center;font-size:calc(2.6*var(--u))}
+.wi-g-ph b{font-size:calc(6*var(--u));letter-spacing:-.02em}
+.wi-g-ph--race{background:#f2a54a;color:#4a1f0a}
+.wi-g-nav{left:0;right:0;top:calc(57.5*var(--u));display:flex;justify-content:center;gap:calc(1.6*var(--u))}
+.wi-g-dot{width:calc(7*var(--u));height:calc(4.6*var(--u));min-width:34px;min-height:24px;padding:calc(.8*var(--u)) calc(1*var(--u));border-radius:calc(1.2*var(--u));border:2px solid currentColor;background:transparent;color:inherit;opacity:.55;cursor:pointer;transition:opacity .2s,background .2s}
+.wi-g-dot svg{display:block;width:100%;height:100%}
+.wi-g-dot:hover{opacity:.9}
+.wi-g-dot[aria-pressed="true"]{opacity:1;background:rgba(255,255,255,.14)}
+.wi-g-dot:focus-visible{outline:2px solid currentColor;outline-offset:2px;opacity:1}
+@media (max-width:767px){.wi-art--game{--u:.9375cqw;top:3.2rem}}
 
 /* design */
 .wi-d-circle{border-radius:50%;background:var(--ac)}
@@ -51,14 +79,20 @@
 .wi-s-tile{background:#f6e7b5;color:#1d1500;border-radius:1.6cqh;padding:1.6cqh 2.2cqh;font-weight:600;font-size:2.7cqh;box-shadow:0 1.6cqh 4cqh rgba(0,0,0,.25)}
 
 @media (max-width:767px){
-  .wi-art{width:110cqw;margin-left:-55cqw;height:58cqh}
-  .wi-g-hud{display:none}
+  .wi-slabs{flex-direction:column;height:42rem}
+  .wi-t-v{writing-mode:horizontal-tb;left:3.2rem;top:1rem;transform:none;font-size:1.35rem}
+  .wi-body h3{display:none}
+  .wi-num{text-align:left;left:1.2rem;top:1.1rem}
+    .wi-art{width:110cqw;margin-left:-55cqw;height:50cqw}
 }
 /* doodles */
+.wi-h2{position:relative;padding-right:1.2em}
+.wi-uw{position:relative;display:inline-block}
+.wi-dd-u{position:absolute;left:0;bottom:-.06em;width:100%;height:.22em;overflow:visible}
 .wi-dd{position:absolute;overflow:visible;pointer-events:none;color:var(--ac)}
 .wi-dd--ink{color:var(--ink)}
 .wi-h-spark{color:#f2c94c}
 .wi-dd path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:0}
-.wi-dd-note{position:absolute;font-family:var(--font-hand,"Segoe Script","Bradley Hand",cursive);font-size:3.6cqh;line-height:1;color:var(--ink);white-space:nowrap;pointer-events:none}
+.wi-dd-note{position:absolute;font-family:var(--hand);font-size:3.6cqh;line-height:1;color:var(--ink);white-space:nowrap;pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){.wi-s-caret{animation:none!important}}
