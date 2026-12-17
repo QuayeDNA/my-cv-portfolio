@@ -1,6 +1,6 @@
 import gsap from 'gsap'
 import { Doodle, Note, PATHS } from './doodle'
-import { useIdle, type Units } from '../../hooks/useIdle'
+import { useIdle, type Units } from '@/hooks/useIdle'
 
 // Code lines "type" in with stepped clip-path, caret blinks, tiles float.
 function build(U: Units) {

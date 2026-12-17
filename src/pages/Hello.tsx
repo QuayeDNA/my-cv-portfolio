@@ -1,5 +1,5 @@
-import { ThatsMeArrow } from '../components/ThatsMeArrow'
-import { WhatIDo } from '../components/WhatIDo'
+import { ThatsMeArrow } from '@/components/ThatsMeArrow'
+import { WhatIDo } from '@/components/WhatIDo'
 
 export function Hello() {
   return (

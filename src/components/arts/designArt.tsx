@@ -1,6 +1,6 @@
 import gsap from 'gsap'
 import { Doodle, Note, PATHS } from './doodle'
-import { useIdle, type Units } from '../../hooks/useIdle'
+import { useIdle, type Units } from '@/hooks/useIdle'
 
 // Circle drifts, ring turns, the glyph breathes, swatches bob.
 function build(U: Units) {

@@ -1,9 +1,9 @@
 import { useCallback, useMemo } from 'react'
 import type { ReactNode } from 'react'
-import { NavContext } from '../lib/nav'
-import { replaceHash, useHash } from '../lib/router'
-import { DEFAULT_SECTION, isSectionId } from '../lib/sections'
-import type { SectionId } from '../lib/sections'
+import { NavContext } from '@/lib/nav'
+import { replaceHash, useHash } from '@/lib/router'
+import { DEFAULT_SECTION, isSectionId } from '@/lib/sections'
+import type { SectionId } from '@/lib/sections'
 
 export function NavProvider({ children }: { children: ReactNode }) {
   const hash = useHash()

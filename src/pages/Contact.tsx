@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
-import { CONTACT_ROUTES, EMAIL } from '../data'
+import { CONTACT_ROUTES, EMAIL } from '@/data'
 
 const LOCAL = 'quayedavid245'
 const DOMAIN = '@gmail.com'

@@ -1,9 +1,9 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import type { CSSProperties, KeyboardEvent } from 'react'
-import { Marquee } from '../components/Marquee'
-import { useNav } from '../lib/nav'
-import { SECTIONS, nextSection, sectionIndex } from '../lib/sections'
-import type { SectionContent } from '../lib/sections'
+import { Marquee } from '@/components/Marquee'
+import { useNav } from '@/lib/nav'
+import { SECTIONS, nextSection, sectionIndex } from '@/lib/sections'
+import type { SectionContent } from '@/lib/sections'
 
 export function CabinetLayout({ content }: { content: SectionContent }) {
   const { active, navigateTo } = useNav()

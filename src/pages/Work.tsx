@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { WORK_PROJECTS, WORK_STATUS } from '../work-data'
-import type { WorkProject } from '../work-data'
+import { WORK_PROJECTS, WORK_STATUS } from '@/work-data'
+import type { WorkProject } from '@/work-data'
 
 const OFFSETS = [
   '0',

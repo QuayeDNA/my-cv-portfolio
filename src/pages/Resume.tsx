@@ -3,7 +3,7 @@ import {
   RESUME_ROLES,
   RESUME_SKILLS,
   RESUME_SUMMARY,
-} from '../data'
+} from '@/data'
 
 export function Resume() {
   return (
