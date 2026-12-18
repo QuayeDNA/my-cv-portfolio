@@ -118,6 +118,34 @@
   .mobile-frame .proof{font-size:.64rem}
   .mobile-frame .sel{padding:8px 11px;font-size:.66rem}
 
+  /* ---------- what I do: copy directions ---------- */
+  .copygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:14px}
+  .copycard{background:#fffdf6;border:2px solid var(--ink);box-shadow:5px 5px 0 #1b17221f;display:flex;flex-direction:column;min-width:0}
+  .copyhead{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:2px solid var(--ink)}
+  .copyhead h3{margin:0;font-size:.92rem}
+  .cnum{font:700 .68rem/1 "Funnel Sans";letter-spacing:.12em;background:var(--ink);color:var(--bone);padding:5px 7px}
+  .pick-tag{margin-left:auto;font:700 .62rem/1 "Funnel Sans";letter-spacing:.12em;text-transform:uppercase;background:#e9b949;color:var(--ink);padding:5px 8px;border:1px solid var(--ink)}
+  .csheet{position:relative;background-color:var(--sheet);background-image:var(--tex);background-attachment:scroll;color:var(--bone);padding:22px 22px 24px;flex:1;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+  .csheet .chi{font:600 1.22rem/1.1 "Funnel Display";letter-spacing:-.01em;margin:0;opacity:.92}
+  .csheet .chi .hand{font-family:"Segoe Script","Bradley Hand",cursive;font-size:1.25em;line-height:1.2}
+  .csheet .ckicker{font:700 .62rem/1 "Funnel Sans";letter-spacing:.18em;text-transform:uppercase;opacity:.68;margin:8px 0 -2px}
+  .csheet .chead{font:600 clamp(1.55rem,2.4vw,2.15rem)/1.04 "Funnel Display";letter-spacing:-.03em;margin:0}
+  .csheet .csub{font:500 .92rem/1.45 "Funnel Sans";margin:0;opacity:.93;max-width:36ch}
+  .calt{border-top:1px solid #1b172233;padding:10px 14px 12px;font-size:.82rem;line-height:1.45;color:#5b5344}
+  .calt b{color:var(--ink)}
+  .pickhead span{display:block}
+  .pickhead .ph-code{font:700 .82em/1.05 "Courier New",monospace;letter-spacing:-.04em}
+  .pickhead .ph-draw{font:300 1em/1.05 "Funnel Display";letter-spacing:-.02em}
+  .pickhead .ph-play{font:700 .8em/1.08 "Courier New",monospace;text-transform:uppercase;letter-spacing:-.01em;text-shadow:.035em .035em 0 #e9b949,.07em .07em 0 #d9701b,.1em .1em 0 #b3301f;padding-bottom:.12em}
+  .crafts{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+  .craft{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1.5px solid #1b1722}
+  .craft b{display:block;font:700 .86rem/1.15 "Funnel Sans"}
+  .craft small{display:block;font-size:.74rem;opacity:.82}
+  .craft .cn{font:700 .68rem/1 "Funnel Sans";letter-spacing:.1em;padding:5px 6px;border:1px solid currentColor}
+  .craft.c1{background:#d9a21b;color:var(--ink)}
+  .craft.c2{background:#e3a6a0;color:var(--ink)}
+  .craft.c3{background:#2e6b4f;color:var(--bone);border-color:#f1ede266}
+
   /* spec panel */
   .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}
   .spec{background:#fffdf6;border:2px solid var(--ink);padding:16px 18px;box-shadow:5px 5px 0 #1b17221f}
@@ -219,6 +247,75 @@
     </div>
   </div>
 
+  <h2 class="sec">What I do — copy directions</h2>
+  <p class="hint">Five ways to say “I build software, design graphics and build games”, each shown on the Hello sheet. Option <b>03</b> is the pick. Tick your favourite at the bottom.</p>
+  <div class="copygrid">
+
+    <article class="copycard">
+      <div class="copyhead"><span class="cnum">01</span><h3>Cabinet metaphor</h3></div>
+      <div class="csheet">
+        <p class="chi">Hi, I&rsquo;m <span class="hand">Dave</span></p>
+        <p class="ckicker">What I do</p>
+        <p class="chead">Three drawers.<br />Code, design, play.</p>
+        <p class="csub">I build software, draw the face it wears, and make the games inside it.</p>
+      </div>
+      <p class="calt"><b>Also:</b> &ldquo;Software, graphics, games &mdash; all filed under one name.&rdquo;</p>
+    </article>
+
+    <article class="copycard">
+      <div class="copyhead"><span class="cnum">02</span><h3>Maker&rsquo;s loop</h3></div>
+      <div class="csheet">
+        <p class="chi">Hi, I&rsquo;m <span class="hand">Dave</span></p>
+        <p class="ckicker">What I do</p>
+        <p class="chead">I write the logic, draw the look, and playtest the result.</p>
+        <p class="csub">From the first sketch to the shipped build &mdash; code, graphics, games.</p>
+      </div>
+      <p class="calt"><b>Also:</b> &ldquo;I think in interfaces, draw in pixels, ship in code.&rdquo;</p>
+    </article>
+
+    <article class="copycard">
+      <div class="copyhead"><span class="cnum">03</span><h3>Rhythmic short</h3><span class="pick-tag">My pick</span></div>
+      <div class="csheet">
+        <p class="chi">Hi, I&rsquo;m <span class="hand">Dave</span></p>
+        <p class="ckicker">What I do</p>
+        <p class="chead pickhead">
+          <span class="ph-code">Code it.</span>
+          <span class="ph-draw">Draw it.</span>
+          <span class="ph-play">Play it.</span>
+        </p>
+        <p class="csub">Software, graphics, and games &mdash; designed and built end to end.</p>
+      </div>
+      <p class="calt"><b>Why this is the pick:</b> reads out loud in three beats, stays short in the left column, and each line can wear its own craft&rsquo;s type (code / display / stamp).</p>
+    </article>
+
+    <article class="copycard">
+      <div class="copyhead"><span class="cnum">04</span><h3>Quiet craft</h3></div>
+      <div class="csheet">
+        <p class="chi">Hi, I&rsquo;m <span class="hand">Dave</span></p>
+        <p class="ckicker">What I do</p>
+        <p class="chead">I make software you can use, graphics you can feel, and games you can&rsquo;t put down.</p>
+        <p class="csub">A developer who sketches, a designer who ships, a game maker who tests their own fun.</p>
+      </div>
+      <p class="calt"><b>Also:</b> the supporting line works alone if the headline feels too long.</p>
+    </article>
+
+    <article class="copycard">
+      <div class="copyhead"><span class="cnum">05</span><h3>Artifact tabs</h3></div>
+      <div class="csheet">
+        <p class="chi">Hi, I&rsquo;m <span class="hand">Dave</span></p>
+        <p class="ckicker">What I do</p>
+        <p class="chead">One person,<br />three crafts.</p>
+        <div class="crafts">
+          <div class="craft c1"><span class="cn">01</span><div><b>Software</b><small>shipped products</small></div></div>
+          <div class="craft c2"><span class="cn">02</span><div><b>Graphics</b><small>brand &amp; visual work</small></div></div>
+          <div class="craft c3"><span class="cn">03</span><div><b>Games</b><small>playable builds</small></div></div>
+        </div>
+      </div>
+      <p class="calt"><b>Use:</b> headline above three entry cards, each linking to that craft&rsquo;s section.</p>
+    </article>
+
+  </div>
+
   <h2 class="sec">Specification notes</h2>
   <div class="specs">
     <div class="spec"><h3><span class="callout">1</span> Photo card</h3>
@@ -265,6 +362,15 @@
     <label><input type="checkbox" /> Sub-copy sentence approved as written</label>
     <label><input type="checkbox" /> Proof ledger line approved as written</label>
     <label><input type="checkbox" /> Lamp glow removal / parallax replacement approved</label>
+  </div>
+
+  <div class="checklist">
+    <h3 style="margin:0 0 6px">What I do — pick a copy direction</h3>
+    <label><input type="radio" name="copydir" checked /> 03 — Rhythmic short (my pick): &ldquo;Code it. Draw it. Play it.&rdquo;</label>
+    <label><input type="radio" name="copydir" /> 01 — Cabinet metaphor: &ldquo;Three drawers. Code, design, play.&rdquo;</label>
+    <label><input type="radio" name="copydir" /> 02 — Maker&rsquo;s loop: &ldquo;I write the logic, draw the look, and playtest the result.&rdquo;</label>
+    <label><input type="radio" name="copydir" /> 04 — Quiet craft: &ldquo;I make software you can use, graphics you can feel, and games you can&rsquo;t put down.&rdquo;</label>
+    <label><input type="radio" name="copydir" /> 05 — Artifact tabs: &ldquo;One person, three crafts.&rdquo;</label>
   </div>
 
   <p class="foot-note">Draft showcase only — this file is not production code and should not be committed as-is. The photo is served from <code>/shots/dave.jpg</code> (optimized crop of <code>hero.png</code>). Open via the dev server: <code>http://localhost:5173/hello-showcase.html</code></p>
