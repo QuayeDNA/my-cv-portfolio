@@ -1,0 +1,259 @@
+/* Hello hero. All classes are prefixed hr-. One grid, no JS layout. Everything is sized in em from --hf,
+   so the greeting, your arrow and the photo gap scale together. Your existing .arrow* CSS and the
+   arrow-draw / arrow-fade keyframes (from the earlier lockup) are reused unchanged. */
+.hr {
+    --hr-pad: clamp(1.25rem, 5vw, 5rem);
+    --hr-ph: clamp(18rem, 26vw, 30rem);
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - var(--hr-chrome, 3.75rem));
+    padding: clamp(1.25rem, 3.5vh, 2.5rem) var(--hr-pad) clamp(3rem, 7vh, 5rem);
+    color: #fff;
+    font-family: var(--font-display, "Funnel Display", system-ui, sans-serif);
+}
+/* quiet dot grid so the blue is not a flat field; fades out toward the edges */
+.hr-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.09) 1.1px,
+        transparent 1.4px
+    );
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(
+        ellipse 75% 70% at 50% 45%,
+        #000 25%,
+        transparent 100%
+    );
+    mask-image: radial-gradient(
+        ellipse 75% 70% at 50% 45%,
+        #000 25%,
+        transparent 100%
+    );
+}
+
+/* mobile / tablet: greeting + arrow, photo, manifesto, subline */
+.hr-lock {
+    --hf: clamp(1.4rem, 7vw, 2.3rem);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    margin-inline: auto;
+    font-size: var(--hf);
+    display: grid;
+    grid-template-columns: auto minmax(4.5rem, 4.8em);
+    grid-template-areas: "greet arrow" "photo photo" "mani mani" "sub sub";
+    justify-content: center;
+    align-items: start;
+}
+.hr-greet {
+    grid-area: greet;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.25em;
+    min-width: 0;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+.hr-hand {
+    font-family: var(--font-hand, "Segoe Script", "Bradley Hand", cursive);
+    font-weight: 400;
+    font-size: 1.25em;
+    line-height: 1.2;
+}
+
+.hr-arrow {
+    grid-area: arrow;
+    position: relative;
+    height: 5em;
+    color: rgb(255 255 255/0.92);
+    --arrow-delay: 0.9s;
+}
+.hr-note {
+    position: absolute;
+    left: 0.25em;
+    bottom: 2em;
+    font-family: var(--font-hand, "Segoe Script", "Bradley Hand", cursive);
+    font-size: clamp(1rem, 0.36em, 1.5rem);
+    line-height: 1;
+    white-space: nowrap;
+    transform: rotate(-3deg);
+    transform-origin: left bottom;
+    opacity: 0;
+    animation: arrow-fade 0.4s ease-out calc(var(--arrow-delay, 0.4s) + 1.1s)
+        forwards;
+}
+
+.hr-photo-wrap {
+    grid-area: photo;
+    position: relative;
+    width: 100%;
+    max-width: 20rem;
+    margin: 0.5rem auto 0;
+}
+.hr-ghost {
+    position: absolute;
+    inset: 0;
+    background: #e9e2cf;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    transform: rotate(3deg) translate(0.5rem, 0.35rem);
+}
+.hr-photo {
+    position: relative;
+    margin: 0;
+    padding: 12px;
+    background: #f8f4ea;
+    color: #2b2118;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    rotate: -2deg;
+    transition: rotate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hr-photo-wrap:hover .hr-photo {
+    rotate: 0deg;
+}
+.hr-tape {
+    position: absolute;
+    z-index: 1;
+    top: -12px;
+    left: 50%;
+    width: 7rem;
+    height: 28px;
+    margin-left: -3.5rem;
+    transform: rotate(-3deg);
+    background: rgba(254, 243, 199, 0.72);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+.hr-frame {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+    background: #777;
+}
+.hr-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+    filter: grayscale(1) contrast(1.06);
+}
+.hr-photo figcaption {
+    padding-top: 0.5rem;
+    text-align: center;
+    font-family: var(--font-hand, "Segoe Script", "Bradley Hand", cursive);
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+/* manifesto: the tagline as large display lines that double as slab links */
+.hr-mani {
+    grid-area: mani;
+    list-style: none;
+    margin: clamp(1.25rem, 3vh, 2.5rem) 0 0;
+    padding: 0;
+    font-size: calc(var(--hf) * 1.9);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+}
+.hr-line {
+    transition: opacity 0.25s;
+}
+.hr-mani:hover .hr-line:not(:hover) {
+    opacity: 0.38;
+}
+.hr-line a {
+    display: flex;
+    align-items: center;
+    gap: 0.28em;
+    width: fit-content;
+    color: inherit;
+    text-decoration: none;
+    transition:
+        transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        color 0.25s;
+}
+.hr-line a:hover,
+.hr-line a:focus-visible {
+    transform: translateX(0.16em);
+}
+.hr-line a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 0.1em;
+    border-radius: 0.1em;
+}
+.hr-line[data-tone="amber"] a:hover,
+.hr-line[data-tone="amber"] a:focus-visible {
+    color: #f2c94c;
+}
+.hr-line[data-tone="pink"] a:hover,
+.hr-line[data-tone="pink"] a:focus-visible {
+    color: #f0a8a0;
+}
+.hr-line[data-tone="green"] a:hover,
+.hr-line[data-tone="green"] a:focus-visible {
+    color: #8fe09a;
+}
+.hr-mask {
+    display: block;
+    overflow: hidden;
+    padding: 0.06em 0.04em 0.1em;
+}
+.hr-mask > span {
+    display: block;
+}
+
+.hr-sub {
+    grid-area: sub;
+    margin: 1rem 0 0;
+    max-width: 36ch;
+    font-size: max(1rem, calc(var(--hf) * 0.3));
+    font-weight: 500;
+    line-height: 1.5;
+    color: rgb(244 241 234/0.82);
+}
+/* desktop: [greeting + arrow | photo] on the first row, manifesto and subline under the greeting */
+@media (min-width: 1024px) {
+    .hr-lock {
+        /* the greeting + arrow (13.4em) fill whatever width the photo column leaves, so the whole thing spans the sheet; also capped by viewport height so short laptops still fit the hero */
+        --hf: min(
+            clamp(
+                1.9rem,
+                calc((100vw - 2 * var(--hr-pad) - var(--hr-ph) - 3rem) / 13.8),
+                4.6rem
+            ),
+            6.9vh
+        );
+        grid-template-columns: auto 6.4em var(--hr-ph);
+        grid-template-areas: "greet arrow photo" "mani mani photo" "sub sub photo";
+        grid-template-rows: auto auto 1fr;
+    }
+    .hr-arrow {
+        height: 2.5em;
+    }
+    .hr-note {
+        left: auto;
+        right: 1.75em;
+        bottom: auto;
+        top: 84%;
+        transform-origin: right top;
+    }
+    .hr-photo-wrap {
+        max-width: none;
+        margin: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hr-note {
+        animation: none;
+        opacity: 1;
+    }
+}

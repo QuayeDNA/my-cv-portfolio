@@ -3,7 +3,7 @@
    that the slab just reveals more or less of. Fonts come from the site's own theme vars. */
 .wi{--hand:var(--font-hand,"Segoe Script","Bradley Hand",cursive);font-family:var(--font-display,"Funnel Display",system-ui,sans-serif);color:#fff}
 .wi-t-v:focus-visible{opacity:1!important;outline:2px solid currentColor;outline-offset:2px;border-radius:6px}
-.wi{font-size:clamp(1rem,1.2vw,1.1rem)}
+.wi{font-size:clamp(1rem,1.2vw,1.1rem);scroll-margin-top:clamp(1rem,3vh,2rem)}
 .wi-kicker{font-family:var(--hand);font-size:1.35em;display:inline-block;transform:rotate(-2deg);opacity:.95}
 .wi-h2{font-size:clamp(2.1rem,5.4vw,4.4rem);line-height:1.02;letter-spacing:-.02em;font-weight:600;margin:.15em 0 .55em}
 .wi-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}

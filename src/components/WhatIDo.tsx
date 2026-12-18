@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '@/styles/what.css'
@@ -98,8 +98,20 @@ export function WhatIDo({ scroller }: { scroller?: string | Element }) {
     requestAnimationFrame(() => btns[next]?.focus())
   }
 
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail
+      const i = SLABS.findIndex((s) => s.id === id)
+      if (i >= 0) setActive(i)
+      if (i < 0 && id !== 'top') return
+      root.current?.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' })
+    }
+    window.addEventListener('wi:open', onOpen)
+    return () => window.removeEventListener('wi:open', onOpen)
+  }, [])
+
   return (
-    <section ref={root} className="wi" aria-labelledby="wi-heading">
+    <section ref={root} id="what" className="wi" aria-labelledby="wi-heading">
       <span className="wi-kicker">what I do</span>
       <h2 id="wi-heading" className="wi-h2">
         <span className="wi-w"><span>Three</span></span>{' '}
