@@ -48,6 +48,9 @@ export function WhatIDo({ scroller }: { scroller?: string | Element }) {
   useLayoutEffect(() => {
     if (prefersReduced()) return
     gsap.registerPlugin(ScrollTrigger)
+    // Resolve the scroller outside gsap.context: context selector strings are scoped to `root`,
+    // which is inside the sheet, so an ancestor selector like "#sheet" would not match there.
+    const scrollerEl = typeof scroller === 'string' ? document.querySelector(scroller) : scroller
     const ctx = gsap.context(() => {
       const slabs = gsap.utils.toArray<HTMLElement>('.wi-slab')
       gsap.set(slabs, { autoAlpha: 0, y: 70, clipPath: 'inset(16% 0% 0% 0% round 24px)' })
@@ -58,7 +61,7 @@ export function WhatIDo({ scroller }: { scroller?: string | Element }) {
 
       ScrollTrigger.create({
         trigger: root.current,
-        scroller,
+        scroller: scrollerEl,
         start: 'top 82%',
         once: true,
         onEnter: () => {
@@ -76,7 +79,7 @@ export function WhatIDo({ scroller }: { scroller?: string | Element }) {
       gsap.to('.wi-h2', {
         yPercent: -12,
         ease: 'none',
-        scrollTrigger: { trigger: root.current, scroller, start: 'top bottom', end: 'bottom top', scrub: true },
+        scrollTrigger: { trigger: root.current, scroller: scrollerEl, start: 'top bottom', end: 'bottom top', scrub: true },
       })
       gsap.to('.wi-dd-wig', { rotation: 10, transformOrigin: '50% 50%', yoyo: true, repeat: -1, duration: 1.4, ease: 'sine.inOut', stagger: 0.25 })
     }, root)
