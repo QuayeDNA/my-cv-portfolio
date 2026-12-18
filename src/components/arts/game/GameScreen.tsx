@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { prefersReduced } from '@/hooks/motion'
+import { SceneDoodles } from './SceneDoodles'
 import { PlatformerScene } from './scenes/PlatformerScene'
 import { RacerScene } from './scenes/RacerScene'
 import { ShooterScene } from './scenes/ShooterScene'
@@ -103,6 +104,21 @@ export function GameScreen({ live }: { live: boolean }) {
     }
   }, [scene, live, reduce])
 
+  // redraw this scene's doodles each time the scene changes (the slab itself handles the first draw on open)
+  useEffect(() => {
+    const art = screen.current?.parentElement
+    if (!art || !live || reduce) return
+    const paths = art.querySelectorAll('.wi-g-sd path')
+    const notes = art.querySelectorAll('.wi-g-sd.wi-dd-note')
+    const tl = gsap
+      .timeline({ delay: 0.55 })
+      .fromTo(paths, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out' })
+      .fromTo(notes, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.12, ease: 'power3.out' }, 0.15)
+    return () => {
+      tl.kill()
+    }
+  }, [scene, live, reduce])
+
   // stop a half-finished wipe if the component goes away
   useEffect(() => () => void wipe.current?.kill(), [])
 
@@ -134,6 +150,8 @@ export function GameScreen({ live }: { live: boolean }) {
           </div>
         </div>
       </div>
+
+      <SceneDoodles key={scene} scene={scene} />
 
       <div className="wi-g-nav" role="group" aria-label="Game demos">
         {SCENES.map((s, i) => (

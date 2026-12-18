@@ -10,6 +10,7 @@ const C = {
   hero: '#f2c94c', heroShade: '#d9a82e', ink: '#14402a',
   blob: '#e46a8a', blobDark: '#a83e5e', flag: '#d9534f', pole: '#f4f1ea',
 }
+const PIT_FLOOR = 90
 
 function Repeat({ id, P, children }: { id: string; P: number; children: React.ReactNode }) {
   const copies: number[] = []
@@ -84,7 +85,7 @@ export function PlatformerView({ initial }: { initial: Frame }) {
         {/* ground, with a pit */}
         <rect x="-80" y={GROUND} width={PIT.from + 80} height="20" fill={C.dirt} />
         <rect x={PIT.to} y={GROUND} width="620" height="20" fill={C.dirt} />
-        <rect x={PIT.from} y={GROUND + 3} width={PIT.to - PIT.from} height="20" fill={C.pit} />
+        <rect x={PIT.from} y={GROUND + 3} width={PIT.to - PIT.from} height={PIT_FLOOR - (GROUND + 3)} fill={C.pit} />
         <rect x="-80" y={GROUND + 9} width={PIT.from + 80} height="3" fill={C.dirt2} />
         <rect x={PIT.to} y={GROUND + 9} width="620" height="3" fill={C.dirt2} />
         <rect x="-80" y={GROUND} width={PIT.from + 80} height="3.5" fill={C.grass} />
@@ -93,9 +94,10 @@ export function PlatformerView({ initial }: { initial: Frame }) {
           const x = i * 22 + 8
           return x > PIT.from - 4 && x < PIT.to + 2 ? null : <path key={i} d={`M${x} ${GROUND} l2 -4 l2 4z`} fill={C.grass} />
         })}
-        {[196, 204, 211].map((x) => (
-          <path key={x} d={`M${x - 2} ${GROUND + 13} l2 -5 l2 5z`} fill="#e9eefc" />
-        ))}
+        {[-1, 0, 1].map((i) => {
+          const x = (PIT.from + PIT.to) / 2 + i * 7
+          return <path key={i} d={`M${x - 2} ${PIT_FLOOR} l2 -5 l2 5z`} fill="#e9eefc" />
+        })}
 
         {/* flag */}
         <rect x={FLAG_X - 0.75} y={GROUND - 28} width="1.5" height="28" fill={C.pole} />

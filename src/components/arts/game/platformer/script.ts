@@ -118,6 +118,9 @@ export function frameAt(tIn: number) {
     return { cx: FLAG_X + 1 + Math.cos(a) * d * 40, cy: GROUND - 28 + Math.sin(a) * d * 40, opacity: 1 - d / 0.5 }
   })
   const bannerK = backOut((t - BANNER_T) / 0.25)
+  const flagLift = (1 - raise) * 17
+  const flagWave = Math.sin(t * 10) * 4 * raise
+  const flagAnchor = FLAG_X + 0.75
 
   return {
     far: `translate(${-mod(0.12 * X, 160)} 0)`,
@@ -134,7 +137,7 @@ export function frameAt(tIn: number) {
     counter: `translate(14 10.5) scale(${pop.toFixed(3)})`,
     blob,
     puff,
-    flagCloth: `translate(0 ${((1 - raise) * 17).toFixed(2)}) skewY(${(Math.sin(t * 10) * 4 * raise).toFixed(2)})`,
+    flagCloth: `translate(0 ${flagLift.toFixed(2)}) translate(${flagAnchor} 0) skewY(${flagWave.toFixed(2)}) translate(${-flagAnchor} 0)`,
     burst,
     banner: t >= BANNER_T ? { transform: `translate(80 40) scale(${bannerK.toFixed(3)})`, opacity: 1 } : { transform: 'translate(80 40) scale(0)', opacity: 0 },
   }

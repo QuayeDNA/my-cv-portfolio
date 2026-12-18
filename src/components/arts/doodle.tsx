@@ -14,6 +14,12 @@ export const PATHS = {
   arrowToType: 'M34 30 C28 10 14 4 4 10 M4 10 L11 9 M4 10 L7 17', // 0 0 40 40
   arrowToCode: 'M36 8 C26 6 14 14 6 30 M6 30 L7 22 M6 30 L13 27', // 0 0 40 40
   underline: 'M3 9 C30 3 55 12 85 7 C115 2 150 12 197 6', // 0 0 200 14
+  zap: 'M24 2 L10 22 L20 22 L14 38 L32 16 L21 16 Z', // 0 0 40 40
+  rays: 'M20 4 L20 12 M20 28 L20 36 M4 20 L12 20 M28 20 L36 20 M9 9 L14 14 M26 26 L31 31 M31 9 L26 14 M14 26 L9 31', // 0 0 40 40
+  heart: 'M20 34 C4 22 4 8 14 8 C18 8 20 11 20 14 C20 11 22 8 26 8 C36 8 36 22 20 34 Z', // 0 0 40 40
+  flame: 'M20 36 C8 34 6 22 14 14 C14 20 18 20 18 14 C18 8 22 6 24 2 C28 10 34 16 32 26 C31 32 26 36 20 36', // 0 0 40 40
+  hopArrow: 'M4 34 C10 6 30 6 36 30 M30 26 L36 31 L38 22', // 0 0 40 40
+  dashes: 'M2 8 H26 M8 20 H34 M2 32 H22', // 0 0 40 40
 } as const
 
 type DoodleProps = {
@@ -51,9 +57,9 @@ export function Doodle({ d, vb = '0 0 40 40', style, depth, tone = 'ac', wiggle,
 }
 
 /** Handwritten margin note. Fades in after the doodles start drawing. */
-export function Note({ children, style, depth }: { children: ReactNode; style: CSSProperties; depth?: number }) {
+export function Note({ children, style, depth, className }: { children: ReactNode; style: CSSProperties; depth?: number; className?: string }) {
   return (
-    <span className="wi-dd-note" data-d={depth} style={style}>
+    <span className={['wi-dd-note', className].filter(Boolean).join(' ')} data-d={depth} style={style}>
       {children}
     </span>
   )

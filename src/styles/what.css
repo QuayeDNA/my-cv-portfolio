@@ -46,10 +46,9 @@
 .wi-g-card{position:absolute;left:calc(2*var(--u));bottom:calc(2*var(--u));z-index:3;display:flex;flex-direction:column;gap:calc(.3*var(--u));padding:calc(1*var(--u)) calc(1.8*var(--u));border-radius:calc(1*var(--u));background:rgba(5,7,26,.72);color:#fff;opacity:0;pointer-events:none}
 .wi-g-card small{font-size:calc(1.9*var(--u));letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .wi-g-card b{font-size:calc(3.4*var(--u));line-height:1.1;letter-spacing:-.01em}
-.wi-p-box,.wi-p-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wi-p-box,.wi-p-svg,.wi-r-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wi-g-ph{position:absolute;inset:0;display:grid;place-content:center;gap:.3em;text-align:center;font-size:calc(2.6*var(--u))}
 .wi-g-ph b{font-size:calc(6*var(--u));letter-spacing:-.02em}
-.wi-g-ph--race{background:#f2a54a;color:#4a1f0a}
 .wi-g-nav{left:0;right:0;top:calc(57.5*var(--u));display:flex;justify-content:center;gap:calc(1.6*var(--u))}
 .wi-g-dot{width:calc(7*var(--u));height:calc(4.6*var(--u));min-width:34px;min-height:24px;padding:calc(.8*var(--u)) calc(1*var(--u));border-radius:calc(1.2*var(--u));border:2px solid currentColor;background:transparent;color:inherit;opacity:.55;cursor:pointer;transition:opacity .2s,background .2s}
 .wi-g-dot svg{display:block;width:100%;height:100%}
