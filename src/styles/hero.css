@@ -34,6 +34,20 @@
     );
 }
 
+/* DNA-Studios lockup, top-left of the hero */
+.hr-brand {
+    position: absolute;
+    top: clamp(1rem, 3vh, 1.75rem);
+    left: var(--hr-pad);
+    z-index: 2;
+    color: rgb(255 255 255/0.94);
+    pointer-events: none;
+}
+.hr-brand .wordmark {
+    color: currentColor;
+    --brand: currentColor;
+}
+
 /* mobile / tablet: greeting + arrow, photo, manifesto, subline */
 .hr-lock {
     --hf: clamp(1.4rem, 7vw, 2.3rem);
@@ -219,6 +233,13 @@
     line-height: 1.5;
     color: rgb(244 241 234/0.82);
 }
+/* below desktop the content sits at the top of the hero, so clear the lockup above it */
+@media (max-width: 1023px) {
+    .hr {
+        padding-top: calc(clamp(1.25rem, 3.5vh, 2.5rem) + 2.4rem);
+    }
+}
+
 /* desktop: [greeting + arrow | photo] on the first row, manifesto and subline under the greeting */
 @media (min-width: 1024px) {
     .hr-lock {

@@ -273,5 +273,13 @@
 .wi-h-spark{color:#f2c94c}
 .wi-dd path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:0}
 .wi-dd-note{position:absolute;font-family:var(--hand);font-size:3.6cqh;line-height:1;color:var(--ink);white-space:nowrap;pointer-events:none}
+.wi-d-doodles,.wi-s-doodles{position:absolute;inset:0;z-index:5;pointer-events:none}
+
+/* identity scene: base SVG, real DNA-Studios lockup, then cursor/file overlay */
+.wi-id-base,.wi-id-over{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wi-id-over{pointer-events:none}
+.wi-id-lock{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding-top:calc(10 * var(--u));pointer-events:none;color:#2a1620}
+.wi-id-lock-in{display:inline-flex;will-change:transform}
+.wi-id-lock .wordmark{--brand:#2a3ca8;--weight-display:700}
 
 @media (prefers-reduced-motion:reduce){.wi-picto{animation:none!important}.wi-prog{animation:none;transform:scaleX(1)}}
