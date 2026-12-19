@@ -9,7 +9,7 @@ import { DesignArt } from './arts/designArt'
 import { GameArt } from './arts/gameArt'
 import { SoftwareArt } from './arts/softwareArt'
 
-type SlabData = Pick<SlabProps, 'id' | 'title' | 'blurb' | 'chips' | 'art'>
+type SlabData = Pick<SlabProps, 'id' | 'title' | 'blurb' | 'art'>
 
 // Copy is placeholder. Edit here; each scene is its own component under ./arts.
 const SLABS: SlabData[] = [
@@ -17,22 +17,19 @@ const SLABS: SlabData[] = [
     id: 'game',
     title: 'Game development',
     blurb: '2D worlds with real game feel: movement, systems and the little squash-and-stretch that makes it fun.',
-    chips: ['2D vector art', 'Game feel', 'Level design'],
     art: (live) => <GameArt live={live} />,
   },
   {
     id: 'design',
     title: 'Graphic design',
     blurb: 'Identities, layouts and type that hold together, from logo marks to the posters and rate cards around them.',
-    chips: ['Brand identity', 'Layout & type', 'Print & social'],
-    art: (live) => <DesignArt live={live} />,
+    art: (live, scene) => <DesignArt live={live} scene={scene} />,
   },
   {
     id: 'software',
     title: 'Software development',
     blurb: 'Interfaces and tools built end to end, with motion treated as part of the design rather than an afterthought.',
-    chips: ['React & TypeScript', 'GSAP', 'Webflow'],
-    art: (live) => <SoftwareArt live={live} />,
+    art: (live, scene) => <SoftwareArt live={live} scene={scene} />,
   },
 ]
 

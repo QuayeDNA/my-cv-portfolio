@@ -1,19 +1,22 @@
 import { useEffect, useLayoutEffect, useRef, type PointerEvent, type ReactNode } from 'react'
 import gsap from 'gsap'
+import type { SlabId } from './stage/config'
 import { MOBILE_QUERY, prefersReduced, useMedia } from '@/hooks/motion'
+import { SceneIcon } from './stage/icons'
+import { SceneTabs } from './SceneTabs'
+import { useStage } from '@/hooks/useStage'
 
 export type SlabProps = {
-  id: 'game' | 'design' | 'software'
+  id: SlabId
   index: number
   title: string
   blurb: string
-  chips: string[]
   active: boolean
   /** false until the entrance animation has revealed the section */
   ready: boolean
   onSelect: () => void
-  /** receives `live` (open and revealed) so the scene can run its loops only then */
-  art: (live: boolean) => ReactNode
+  /** receives `live` (open and revealed) and the current scene index; the Slab owns the scene player */
+  art: (live: boolean, scene: number) => ReactNode
 }
 
 /**
@@ -21,10 +24,12 @@ export type SlabProps = {
  * redraws its doodles, and shifts its layers with the pointer (parallax, see data-d).
  * The artwork itself lives in `art` and is fully independent of this shell.
  */
-export function Slab({ id, index, title, blurb, chips, active, ready, onSelect, art }: SlabProps) {
+export function Slab({ id, index, title, blurb, active, ready, onSelect, art }: SlabProps) {
   const ref = useRef<HTMLElement>(null)
   const ctx = useRef<gsap.Context | null>(null)
   const mobile = useMedia(MOBILE_QUERY)
+  const live = active && ready
+  const { scene, goTo, scenes, seconds } = useStage(id, live, ref)
 
   useLayoutEffect(() => {
     ctx.current = gsap.context(() => {}, ref)
@@ -42,7 +47,7 @@ export function Slab({ id, index, title, blurb, chips, active, ready, onSelect, 
       gsap.to(el, { flexGrow: active ? (mobile ? 5.2 : 3.4) : 1, duration: t, ease: 'power3.inOut', overwrite: 'auto' })
       gsap.to(q('.wi-art'), { opacity: active ? 1 : 0.45, duration: t ? 0.6 : 0, overwrite: 'auto' })
       // opacity (not autoAlpha) so the vertical title button stays keyboard-focusable while faded out
-      gsap.to(q('.wi-t-v, .wi-num'), {
+      gsap.to(q('.wi-t-v, .wi-num, .wi-picto'), {
         opacity: active && !mobile ? 0 : 1,
         duration: t ? 0.3 : 0,
         delay: active ? 0 : t * 0.45,
@@ -50,7 +55,7 @@ export function Slab({ id, index, title, blurb, chips, active, ready, onSelect, 
       })
       if (!active) return
       gsap.fromTo(
-        q('.wi-body h3, .wi-body p, .wi-chips li'),
+        q('.wi-body h3, .wi-body p, .wi-tab'),
         { y: 26, autoAlpha: 0 },
         { y: 0, autoAlpha: 1, duration: reduce ? 0 : 0.6, stagger: reduce ? 0 : 0.07, delay: t * 0.45, ease: 'power3.out', overwrite: 'auto' },
       )
@@ -108,16 +113,16 @@ export function Slab({ id, index, title, blurb, chips, active, ready, onSelect, 
         {title}
       </button>
 
-      {art(active && ready)}
+      <span className="wi-picto" aria-hidden="true">
+        <SceneIcon id={scenes[0].id} />
+      </span>
+
+      {art(live, scene)}
 
       <div className="wi-body" id={`wi-body-${id}`}>
         <h3>{title}</h3>
         <p>{blurb}</p>
-        <ul className="wi-chips">
-          {chips.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
+        <SceneTabs title={title} scenes={scenes} scene={scene} goTo={goTo} seconds={seconds} live={live} />
       </div>
     </article>
   )
