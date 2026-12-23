@@ -1,5 +1,9 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import type { CSSProperties, KeyboardEvent } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import { prefersReduced } from '@/hooks/motion'
 import { useNav } from '@/lib/nav'
 import { SECTIONS, sectionIndex } from '@/lib/sections'
 import type { SectionContent } from '@/lib/sections'
@@ -11,9 +15,43 @@ export function CabinetLayout({ content }: { content: SectionContent }) {
   const sheetRef = useRef<HTMLElement>(null)
   const tabListRef = useRef<HTMLDivElement>(null)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const lenisRef = useRef<Lenis | null>(null)
 
   useLayoutEffect(() => {
-    if (sheetRef.current) sheetRef.current.scrollTop = 0
+    const sheet = sheetRef.current
+    if (!sheet || prefersReduced()) return
+    gsap.registerPlugin(ScrollTrigger)
+    const lenis = new Lenis({
+      wrapper: sheet,
+      content: sheet,
+      lerp: 0.09,
+      smoothWheel: true,
+      allowNestedScroll: true,
+      naiveDimensions: true,
+    })
+    lenisRef.current = lenis
+    const onScroll = () => ScrollTrigger.update()
+    lenis.on('scroll', onScroll)
+    const raf = (time: number) => lenis.raf(time * 1000)
+    gsap.ticker.add(raf)
+    return () => {
+      gsap.ticker.remove(raf)
+      lenis.off('scroll', onScroll)
+      lenis.destroy()
+      lenisRef.current = null
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    const sheet = sheetRef.current
+    if (!sheet) return
+    const lenis = lenisRef.current
+    if (lenis) {
+      lenis.resize()
+      lenis.scrollTo(0, { immediate: true })
+    } else {
+      sheet.scrollTop = 0
+    }
     tabRefs.current[activeIndex]?.scrollIntoView({ inline: 'center', block: 'nearest' })
   }, [activeIndex])
 

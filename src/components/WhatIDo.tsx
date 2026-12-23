@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
 import '@/styles/what.css'
 import { Doodle, PATHS } from './arts/doodle'
 import { prefersReduced } from '@/hooks/motion'
@@ -101,7 +102,12 @@ export function WhatIDo({ scroller }: { scroller?: string | Element }) {
       const i = SLABS.findIndex((s) => s.id === id)
       if (i >= 0) setActive(i)
       if (i < 0 && id !== 'top') return
-      root.current?.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' })
+      const target = root.current
+      if (!target) return
+      const sheet = target.closest('.sheet')
+      const lenis = sheet ? Lenis.get(sheet) : null
+      if (lenis) lenis.scrollTo(target)
+      else target.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' })
     }
     window.addEventListener('wi:open', onOpen)
     return () => window.removeEventListener('wi:open', onOpen)
