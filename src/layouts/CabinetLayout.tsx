@@ -1,15 +1,13 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import type { CSSProperties, KeyboardEvent } from 'react'
-import { Marquee } from '@/components/Marquee'
 import { useNav } from '@/lib/nav'
-import { SECTIONS, nextSection, sectionIndex } from '@/lib/sections'
+import { SECTIONS, sectionIndex } from '@/lib/sections'
 import type { SectionContent } from '@/lib/sections'
 
 export function CabinetLayout({ content }: { content: SectionContent }) {
   const { active, navigateTo } = useNav()
   const activeIndex = sectionIndex(active)
   const section = SECTIONS[activeIndex]
-  const upcoming = nextSection(active)
   const sheetRef = useRef<HTMLElement>(null)
   const tabListRef = useRef<HTMLDivElement>(null)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -77,7 +75,6 @@ export function CabinetLayout({ content }: { content: SectionContent }) {
           style={{ '--s': section.stock, '--c': section.ink } as CSSProperties}
         >
           {content[active]}
-          <Marquee stock={upcoming.stock} ink={upcoming.ink} text={section.marquee} />
         </main>
       </div>
     </div>

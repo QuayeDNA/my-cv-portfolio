@@ -1,0 +1,65 @@
+/* The 20 text effects. Defaults are the FINAL state; GSAP sets the start state. */
+.fx{display:inline-block}
+.fx-ch{display:inline-block;white-space:pre}
+
+/* 1 typewriter */
+.fx-type{white-space:nowrap}
+.fx-caret{display:inline-block;width:.07em;height:.95em;margin-left:.08em;vertical-align:-.1em;background:currentColor;animation:fx-blink 1s steps(1) infinite}
+@keyframes fx-blink{50%{opacity:0}}
+/* 2 simple underline */
+.fx-simple{--u:100;padding-bottom:.06em;background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/calc(var(--u) * 1%) .09em}
+/* 4 space */
+.fx-space{letter-spacing:.16em;margin-left:.1em}
+/* 5 highlight */
+.fx-hl{--p:100;padding:0 .12em;margin:0 -.12em;background:linear-gradient(transparent 58%,rgba(242,201,76,.95) 58%,rgba(242,201,76,.95) 92%,transparent 92%) no-repeat 0 0/calc(var(--p) * 1%) 100%}
+/* 6 pop box */
+.fx-pop{--s:1;position:relative;isolation:isolate;padding:0 .1em}
+.fx-pop::before{content:"";position:absolute;inset:.02em -.04em;z-index:-1;background:var(--ax-amber,#f2c94c);border-radius:.14em;transform:scale(var(--s)) rotate(-2deg)}
+/* 7 counter */
+.fx-count{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;line-height:.95;margin-right:.18em}
+.fx-count b{font-weight:700;font-size:1.25em;letter-spacing:-.04em;color:var(--ax-blue,#2a3ca8)}
+.fx-count small{font-size:.4em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:.1em}
+/* 8 decode */
+.fx-decode{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 9 glitch */
+.fx-glitch{position:relative}
+.fx-glitch::before,.fx-glitch::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none}
+.fx-glitch::before{color:#ff2f6d;mix-blend-mode:multiply}
+.fx-glitch::after{color:#2a6cff;mix-blend-mode:multiply}
+.fx-glitch.is-on::before{animation:fx-gl1 2.4s steps(1) infinite}
+.fx-glitch.is-on::after{animation:fx-gl2 2.4s steps(1) infinite}
+.fx-glitch.is-on{animation:fx-gl0 2.4s steps(1) infinite}
+@keyframes fx-gl0{0%,86%,100%{transform:none}88%{transform:translate(.03em,0) skewX(-6deg)}92%{transform:translate(-.03em,0)}}
+@keyframes fx-gl1{0%,85%,100%{opacity:0}86%{opacity:1;transform:translate(-.06em,0);clip-path:inset(10% 0 55% 0)}90%{opacity:1;transform:translate(.05em,0);clip-path:inset(60% 0 8% 0)}94%{opacity:0}}
+@keyframes fx-gl2{0%,87%,100%{opacity:0}88%{opacity:1;transform:translate(.06em,0);clip-path:inset(45% 0 20% 0)}92%{opacity:1;transform:translate(-.05em,0);clip-path:inset(5% 0 70% 0)}95%{opacity:0}}
+/* 10 flip */
+.fx-flip{vertical-align:bottom;transition:width .3s ease;perspective:600px;color:var(--ax-blue,#2a3ca8)}
+.fx-stack{display:inline-grid}
+.fx-fl{grid-area:1/1;display:block;width:max-content;font-weight:inherit;transform-origin:50% 50%}
+/* 11 wavy */
+.fx-wavy .fx-ch{will-change:transform}
+/* 12 split reveal */
+.fx-split{position:relative;display:inline-grid}
+.fx-a,.fx-b{grid-area:1/1}
+.fx-a{clip-path:inset(-20% 50% -20% 0)}
+.fx-b{clip-path:inset(-20% 0 -20% 50%)}
+.fx-split::after{content:"";position:absolute;top:8%;bottom:4%;left:50%;border-left:.06em dashed var(--ax-blue,#2a3ca8)}
+/* 13 depth */
+.fx-depth{color:var(--ax-ink,#2a1620);font-weight:700}
+/* 14 fill */
+.fx-fill{--p:100;color:transparent;-webkit-text-stroke:.03em var(--ax-ink,#2a1620);background:linear-gradient(90deg,var(--ax-ink,#2a1620) calc(var(--p) * 1%),transparent 0);-webkit-background-clip:text;background-clip:text}
+/* 15 code */
+.fx-code{white-space:nowrap}
+.fx-br{font-style:normal;font-weight:500;color:var(--ax-blue,#2a3ca8);font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.05em;margin-inline:.04em}
+/* 17 boom */
+.fx-boom{position:relative}
+.fx-burst{position:absolute;left:50%;top:50%;width:1.6em;height:1.6em;margin:-.8em 0 0 -.8em;pointer-events:none;overflow:visible}
+.fx-ray{fill:none;stroke:var(--ax-amber,#f2c94c);stroke-width:5;stroke-linecap:round;opacity:0;transform-box:fill-box;transform-origin:center}
+/* 18 cheap */
+.fx-cheap{--s:100;opacity:.38;background:linear-gradient(currentColor,currentColor) no-repeat 0 56%/calc(var(--s) * 1%) .07em}
+/* 19 create */
+.fx-create{position:relative}
+.fx-create svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.3em;overflow:visible;pointer-events:none}
+.fx-create path{fill:none;stroke:var(--ax-red,#a82a2a);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+/* 20 level up */
+.fx-level .fx-ch{translate:0 calc(var(--i) * -.05em)}

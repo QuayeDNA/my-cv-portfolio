@@ -1,0 +1,15 @@
+/* Bands are absolutely positioned inside the nearest positioned ancestor and ignore the pointer.
+   Give that ancestor overflow:hidden if the bands should be clipped to it. Prefixed mqx- so it can sit beside the old .mq / .mt rules. */
+.mqx{position:absolute;pointer-events:none;z-index:var(--z,1);color:var(--mc)}
+.mqx-track,.mqx-text,.mqx-probe{font-family:var(--font-display,"Funnel Display",system-ui,sans-serif);font-weight:700;letter-spacing:.04em}
+
+/* line: a band of any angle, long enough that its rotated ends always run past the container */
+.mqx--line{left:50%;top:var(--at,50%);width:calc(100% + 60vmax);height:var(--h,3.2rem);margin:calc(var(--h,3.2rem) / -2) 0 0 calc((100% + 60vmax) / -2);transform:rotate(var(--a,0deg));background:var(--ms);overflow:hidden;box-shadow:0 .4rem 1.2rem rgba(0,0,0,.16)}
+.mqx-track{display:flex;align-items:center;height:100%;width:max-content;white-space:nowrap;will-change:transform;text-transform:uppercase;font-size:calc(var(--h,3.2rem) * .46)}
+.mqx-t{padding-inline:.9em}
+.mqx-sep{opacity:.75}
+
+/* frame / path: an SVG that fills the container; the stroke is the band, the text rides on its centre line */
+.mqx--path{inset:0}
+.mqx-svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .3rem .8rem rgba(0,0,0,.16))}
+.mqx-probe{visibility:hidden}

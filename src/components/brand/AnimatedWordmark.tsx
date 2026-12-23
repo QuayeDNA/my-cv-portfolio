@@ -31,12 +31,28 @@ export function AnimatedWordmark({
     const fontSize = Number.parseFloat(getComputedStyle(labelEl).fontSize);
     if (!fontSize) return;
 
+    // Ancestor transforms (the slab art scales from 0.5) shrink the measured rect.
+    const scaleOf = (el: Element) => {
+      let scale = 1;
+      for (let n: Element | null = el; n; n = n.parentElement) {
+        const transform = getComputedStyle(n).transform;
+        if (transform && transform !== "none") {
+          const m = new DOMMatrixReadOnly(transform);
+          const s = Math.hypot(m.a, m.b);
+          if (s) scale *= s;
+        }
+      }
+      return scale || 1;
+    };
+    const scale = scaleOf(labelEl);
+
     labelEl
       .querySelectorAll<HTMLElement>("[data-char-inner]")
       .forEach((inner) => {
         const outer = inner.parentElement;
         if (!outer) return;
-        const width = inner.getBoundingClientRect().width / fontSize;
+        const width =
+          inner.getBoundingClientRect().width / scale / fontSize;
         outer.style.width = `${width}em`;
       });
   }, [label]);

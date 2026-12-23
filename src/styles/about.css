@@ -1,0 +1,113 @@
+/* About page. All classes are prefixed ax-. Colours come from the sheet (pink) and the site's palette;
+   change --ax-ink / --ax-blue etc. here. Fonts come from the site's theme vars (Funnel Display + hand font). */
+.ax{--ax-ink:#2a1620;--ax-blue:#2a3ca8;--ax-amber:#f2c94c;--ax-green:#1f5d3a;--ax-red:#a82a2a;--ax-pad:clamp(1.25rem,6vw,6rem);
+  position:relative;overflow:hidden;color:var(--ax-ink);font-family:var(--font-display,"Funnel Display",system-ui,sans-serif);
+  padding:clamp(2rem,8vh,5rem) var(--ax-pad) clamp(5rem,14vh,9rem)}
+.ax-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ax-hand{font-family:var(--font-hand,"Segoe Script","Bradley Hand",cursive);font-weight:400}
+
+/* beats: each one is a screen of its own, offset differently so it never reads as one vertical column */
+.ax-beat{position:relative;min-height:min(72vh,42rem);display:flex;flex-direction:column;justify-content:center;margin-block:clamp(2rem,8vh,6rem)}
+.ax-b2{padding-left:clamp(0rem,12vw,14rem)}
+.ax-b4{padding-left:clamp(0rem,6vw,8rem)}
+.ax-b5{padding-right:clamp(0rem,8vw,10rem)}
+.ax-b7{align-items:center;text-align:center}
+.ax-b8{min-height:auto;margin-bottom:0}
+
+/* type scale */
+.ax-big{margin:0;font-size:clamp(2.1rem,6.2vw,5.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:600;max-width:17em}
+.ax-mid{margin:0;font-size:clamp(1.25rem,2.6vw,2.2rem);line-height:1.25;letter-spacing:-.02em;font-weight:500;max-width:30em}
+.ax-w{display:inline-block}
+
+/* rolling word */
+.ax-roll{height:1.02em;overflow:hidden;vertical-align:bottom;color:var(--ax-blue);transition:width .25s ease}
+.ax-roll-list{display:flex;flex-direction:column;align-items:flex-start}
+.ax-roll-list b{display:block;width:max-content;height:1.02em;line-height:1.02;font-weight:600}
+
+/* hand-drawn marks (revealed with clip-path, so they stretch to any word) */
+.ax-sc{position:relative}
+.ax-sc svg{position:absolute;overflow:visible;pointer-events:none}
+.ax-sc path{fill:none;stroke:var(--ax-red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ax-sc--underline svg{left:-3%;bottom:-.12em;width:106%;height:.32em}
+.ax-sc--strike svg{left:-4%;top:38%;width:108%;height:.3em}
+.ax-sc--circle svg{left:-8%;top:-20%;width:116%;height:140%}
+.ax-sc--box svg{left:-6%;top:-12%;width:112%;height:124%}
+.ax-sc--stitch svg{left:0;bottom:-.1em;width:100%;height:.16em}
+.ax-sc--stitch path{stroke:var(--ax-blue);stroke-dasharray:6 7;stroke-width:3}
+.ax-sc--circle path{stroke:var(--ax-blue)}
+.ax-sc--box path{stroke:var(--ax-green)}
+
+/* beat 2: a racetrack ribbon (the "lane") around the headline; the second line drops out of it */
+.ax-b2{padding:clamp(4.5rem,11vh,7rem) clamp(3rem,8vw,8rem)}
+.ax-lane{position:relative;z-index:3}
+.ax-pop{display:inline-block;margin-top:.12em;font-size:clamp(2.1rem,6.2vw,5.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:600;color:var(--ax-blue);transform-origin:left bottom;-webkit-text-stroke:1px rgba(255,250,240,.6)}
+
+/* crossing bands between the quote and the closing line */
+.ax-cross{position:relative;height:clamp(12rem,30vh,18rem);margin:clamp(1rem,4vh,3rem) calc(var(--ax-pad) * -1);overflow:hidden}
+
+/* beat 1 kicker: the typed hello */
+.ax-hello{margin-bottom:.4rem;font-size:clamp(1.3rem,2.2vw,1.9rem)}
+
+/* beat 3: practices as a staircase of outlined words that fill in as they pass the middle of the screen */
+.ax-practices{list-style:none;margin:clamp(2rem,6vh,4rem) 0 0;padding:0;display:grid;gap:clamp(1.5rem,4vh,3rem)}
+.ax-prac{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-items:end}
+.ax-prac:nth-child(2){padding-left:clamp(0rem,9vw,12rem)}.ax-prac:nth-child(3){padding-left:clamp(0rem,18vw,24rem)}
+.ax-idx{font-family:var(--font-hand,"Segoe Script","Bradley Hand",cursive);font-size:clamp(1rem,1.6vw,1.4rem);align-self:start;padding-top:.6em}
+.ax-pbig{font-size:clamp(3rem,11.5vw,9.5rem);line-height:.95;font-weight:700;letter-spacing:-.05em}
+.ax-pnote{grid-column:2;margin:.4rem 0 0;max-width:28ch;font-size:clamp(.95rem,1.25vw,1.1rem);line-height:1.45;font-weight:500}
+
+/* beat 5: creed, big lines with a handwritten gloss */
+.ax-creed{list-style:none;margin:0;padding:0;display:grid;gap:clamp(1.2rem,4vh,2.6rem)}
+.ax-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem}
+.ax-line .ax-big{font-size:clamp(2rem,5.4vw,4.6rem);max-width:none}
+.ax-gloss{font-family:var(--font-hand,"Segoe Script","Bradley Hand",cursive);font-size:clamp(1rem,1.7vw,1.4rem);line-height:1.3;max-width:16rem;transform:rotate(-2deg);color:var(--ax-blue)}
+.ax-ch{display:inline-block;white-space:pre}
+
+/* beat 6: the short version, a path with three stops (stacked list on small screens) */
+.ax-b6{min-height:auto}
+.ax-kicker{font-family:var(--font-hand,"Segoe Script","Bradley Hand",cursive);font-size:clamp(1.2rem,2vw,1.7rem);margin:0 0 1rem;color:var(--ax-blue)}
+.ax-trail{position:relative;width:100%;aspect-ratio:5/1;margin:1rem 0 4rem}
+.ax-trail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ax-trail path{fill:none;stroke:var(--ax-ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.ax-stop{position:absolute;translate:-50% -50%}
+.ax-stop i{display:block;width:clamp(.8rem,1.4vw,1.1rem);height:clamp(.8rem,1.4vw,1.1rem);border-radius:50%;background:var(--ax-blue);box-shadow:0 0 0 4px var(--ax-bg,#d9958e),0 0 0 6px var(--ax-ink)}
+.ax-stop div{position:absolute;top:1.6rem;left:50%;translate:-50% 0;width:max-content;max-width:16rem;text-align:center;font-size:clamp(.9rem,1.2vw,1.05rem);line-height:1.3}
+.ax-stop b{display:block;font-size:1.15em;letter-spacing:-.01em}
+.ax-stop:first-of-type div{left:0;translate:0 0;text-align:left}
+.ax-stop:last-of-type div{left:auto;right:0;translate:0 0;text-align:right}
+
+/* beat 7: the size of the words is the joke */
+.ax-quote .ax-big{max-width:15em}
+.ax-little{font-size:.5em;vertical-align:.18em}
+.ax-lot{font-size:1.5em;color:var(--ax-blue);letter-spacing:-.05em}
+
+/* decoration that drifts at its own speed */
+.ax-deco{position:absolute;pointer-events:none;color:var(--ax-ink);opacity:.4;z-index:0}
+.ax-deco svg{display:block;width:100%;height:auto;overflow:visible}
+.ax-deco path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-width:767px){
+  .ax-deco{display:none}
+  .ax-beat{min-height:min(58vh,34rem)}
+  .ax-b4,.ax-b5{padding-inline:0}
+  .ax-b2{padding:4.6rem 3.5rem}
+  .ax-lane .ax-big,.ax-pop{font-size:clamp(1.7rem,8vw,3rem)}
+  .ax-prac:nth-child(n){padding-left:0}
+  .ax-prac{grid-template-columns:1fr}.ax-idx{padding:0}.ax-pnote{grid-column:1}
+  .ax-line{flex-direction:column;gap:.2rem}
+  .ax-trail{aspect-ratio:auto;margin:1rem 0}
+  .ax-trail svg{display:none}
+  .ax-stop{position:relative;left:auto!important;top:auto!important;translate:none;display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.4rem}
+  .ax-stop i{flex:none;margin-top:.35rem}
+  .ax-stop div{position:static;translate:none!important;text-align:left!important;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.ax-deco{display:none}}
+
+.ax-mid .fx-count b{font-size:1.9em}
+.fx-space,.fx-wavy,.fx-bounce,.fx-level{white-space:nowrap}
+
+/* effect-driven words */
+.ax-word{font-size:clamp(3rem,11.5vw,9.5rem);line-height:.95;font-weight:700;letter-spacing:-.05em}
+.ax-kicker .fx-type{font-family:var(--font-hand,"Segoe Script","Bradley Hand",cursive);font-weight:400}
+.ax-quote .fx-pop{color:var(--ax-ink)}
+.ax-creed .ax-big{overflow:visible}

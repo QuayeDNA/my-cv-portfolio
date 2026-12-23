@@ -45,10 +45,11 @@ export function Slab({ id, index, title, blurb, active, ready, onSelect, art }: 
     ctx.current.add(() => {
       const q = gsap.utils.selector(el)
       gsap.to(el, { flexGrow: active ? (mobile ? 5.2 : 3.4) : 1, duration: t, ease: 'power3.inOut', overwrite: 'auto' })
-      gsap.to(q('.wi-art'), { opacity: active ? 1 : 0.45, duration: t ? 0.6 : 0, overwrite: 'auto' })
+      // --open (0..1) drives the whole stage: porthole clip, art scale, scrim, rail (see the v2 block in what.css)
+      gsap.to(el, { '--open': active ? 1 : 0, duration: t, ease: 'power3.inOut', overwrite: 'auto' })
       // opacity (not autoAlpha) so the vertical title button stays keyboard-focusable while faded out
       gsap.to(q('.wi-t-v, .wi-num, .wi-picto'), {
-        opacity: active && !mobile ? 0 : 1,
+        opacity: active ? 0 : 1,
         duration: t ? 0.3 : 0,
         delay: active ? 0 : t * 0.45,
         overwrite: 'auto',
@@ -98,6 +99,21 @@ export function Slab({ id, index, title, blurb, active, ready, onSelect, art }: 
       onPointerMove={onMove}
       onPointerLeave={onLeave}
     >
+      <div className="wi-stage">{art(live, scene)}</div>
+      <div className="wi-scrim" aria-hidden="true" />
+
+      {/* stories rail: one segment per scene, the current one fills over the scene's duration */}
+      <div className="wi-rail" aria-hidden="true">
+        {scenes.map((m, i) => (
+          <i key={m.id} className={i < scene ? 'is-done' : i === scene ? 'is-cur' : ''}>
+            {i === scene && <b key={scene} className="wi-prog" style={{ animationDuration: `${seconds}s`, animationPlayState: live ? 'running' : 'paused' }} />}
+          </i>
+        ))}
+      </div>
+      {/* tap the left / right edge of an open slab to step through the scenes */}
+      <button type="button" tabIndex={-1} className="wi-tap wi-tap--prev" aria-label="Previous demo" onClick={(e) => { e.stopPropagation(); goTo((scene + scenes.length - 1) % scenes.length) }} />
+      <button type="button" tabIndex={-1} className="wi-tap wi-tap--next" aria-label="Next demo" onClick={(e) => { e.stopPropagation(); goTo((scene + 1) % scenes.length) }} />
+
       <span className="wi-num">{String(index + 1).padStart(2, '0')}</span>
       <button
         type="button"
@@ -112,12 +128,9 @@ export function Slab({ id, index, title, blurb, active, ready, onSelect, art }: 
       >
         {title}
       </button>
-
       <span className="wi-picto" aria-hidden="true">
         <SceneIcon id={scenes[0].id} />
       </span>
-
-      {art(live, scene)}
 
       <div className="wi-body" id={`wi-body-${id}`}>
         <h3>{title}</h3>

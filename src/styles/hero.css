@@ -34,20 +34,6 @@
     );
 }
 
-/* DNA-Studios lockup, top-left of the hero */
-.hr-brand {
-    position: absolute;
-    top: clamp(1rem, 3vh, 1.75rem);
-    left: var(--hr-pad);
-    z-index: 2;
-    color: rgb(255 255 255/0.94);
-    pointer-events: none;
-}
-.hr-brand .wordmark {
-    color: currentColor;
-    --brand: currentColor;
-}
-
 /* mobile / tablet: greeting + arrow, photo, manifesto, subline */
 .hr-lock {
     --hf: clamp(1.4rem, 7vw, 2.3rem);

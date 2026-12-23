@@ -33,7 +33,7 @@
 @media (max-width:767px){.wi-slab.is-on{flex-grow:5.2}}
 
 /* game: arcade screen. --u is the unit everything in this card is sized in (1% of slab height on desktop) */
-.wi-art--game,.wi-art--design,.wi-art--software{--u:min(1cqh,.9cqw);height:calc(64*var(--u))}
+.wi-art--game,.wi-art--design,.wi-art--software{--u:1cqh;height:calc(64*var(--u))}
 .wi-g-screen{left:50%;margin-left:calc(-48*var(--u));top:0;width:calc(96*var(--u));padding:calc(1.5*var(--u));border-radius:calc(3*var(--u));background:#0f3a24;box-shadow:inset 0 0 0 calc(.35*var(--u)) rgba(255,255,255,.14),0 calc(2*var(--u)) calc(5*var(--u)) rgba(0,0,0,.35)}
 .wi-g-view{position:relative;aspect-ratio:16/9;width:100%;border-radius:calc(1.6*var(--u));overflow:hidden;background:#0b1030;isolation:isolate}
 .wi-g-scene{position:absolute;inset:0;display:none}
@@ -283,3 +283,57 @@
 .wi-id-lock .wordmark{--brand:#2a3ca8;--weight-display:700}
 
 @media (prefers-reduced-motion:reduce){.wi-picto{animation:none!important}.wi-prog{animation:none;transform:scaleX(1)}}
+
+/* ============================================================================================
+   v2 "porthole to full-bleed": the art is the whole slab. Everything below is driven by --open
+   (0 = collapsed, 1 = open), which Slab.tsx tweens together with flex-grow. This block overrides the
+   older frame rules above; merge it last. Each card's die-cut window shape is its clip-path below.
+   ============================================================================================ */
+.wi-slab{--open:0}
+.wi-slab.is-on{--open:1}
+.wi-stage{position:absolute;inset:0;z-index:1;overflow:hidden;background:var(--bg)}
+/* cover-sized 16:9 art box, centred. Collapsed: scaled to half and lifted so the scene's centre sits in the window. */
+.wi-stage .wi-art{left:50%;top:50%;margin:0;opacity:1;width:max(100cqw,177.78cqh);height:max(56.25cqw,100cqh);transform:translate(-50%,calc(-50% + (var(--open) - 1) * 23cqh)) scale(calc(.5 + .5 * var(--open)))}
+.wi-slab--game .wi-stage{clip-path:inset(calc(8% * (1 - var(--open))) calc(10% * (1 - var(--open))) calc(54% * (1 - var(--open))) calc(10% * (1 - var(--open))) round calc(14px + 10px * var(--open)))}
+.wi-slab--design .wi-stage{clip-path:circle(calc(36cqw + (150cqh - 36cqw) * var(--open)) at 50% calc(27% + 23% * var(--open)));background:#c9807a}
+/* the design scene's hand-written notes sit just above the art box, so nudge the art down when open */
+.wi-slab--design .wi-stage .wi-art{transform:translate(-50%,calc(-50% + (var(--open) - 1) * 23cqh + var(--open) * 3.2cqh)) scale(calc(.5 + .5 * var(--open)))}
+.wi-slab--software .wi-stage{clip-path:inset(calc(11% * (1 - var(--open))) calc(8% * (1 - var(--open))) calc(57% * (1 - var(--open))) calc(8% * (1 - var(--open))) round calc(999px - 975px * var(--open)))}
+
+/* game scene fills the stage: drop the bezel and the 16:9 frame */
+.wi-stage .wi-g-screen{left:0;margin:0;top:0;width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none}
+.wi-stage .wi-g-view{aspect-ratio:auto;height:100%;border-radius:0}
+.wi-stage .wi-g-canvas{object-fit:cover}
+.wi-stage .wi-g-card{left:4%;top:12%;bottom:auto}
+.wi-stage .wi-g-sd{display:none} /* scene doodles are repositioned in a later pass */
+
+/* frame cards now fill the cover art box (the real scenes sit inside .wi-view) */
+.wi-stage .wi-d-board,.wi-stage .wi-s-win{left:7%;top:11%;margin:0;width:86%;height:70%}
+/* collapsed porthole shows the current software scene even while inactive */
+.wi-art--software[data-scene="0"] .wi-web,.wi-art--software[data-scene="1"] .wi-mob-scene,.wi-art--software[data-scene="2"] .wi-desk-scene{display:block}
+
+/* gradient that carries the text, the stories rail, tap zones */
+.wi-scrim{position:absolute;left:0;right:0;bottom:0;height:64%;z-index:2;pointer-events:none;opacity:var(--open);background:linear-gradient(to top,var(--bg) 0%,var(--bg) 24%,color-mix(in srgb,var(--bg) 72%,transparent) 56%,transparent 100%)}
+.wi-rail{position:absolute;left:clamp(14px,3cqh,22px);right:clamp(14px,3cqh,22px);top:clamp(12px,2.6cqh,18px);z-index:4;display:flex;gap:6px;opacity:var(--open);pointer-events:none}
+.wi-rail i{position:relative;flex:1;height:3px;border-radius:2px;overflow:hidden;background:rgba(255,255,255,.32)}
+.wi-rail i.is-done{background:rgba(255,255,255,.95)}
+.wi-rail .wi-prog{position:absolute;inset:0;width:auto;height:auto;background:rgba(255,255,255,.95)}
+.wi-tap{position:absolute;top:0;bottom:36%;width:30%;z-index:3;border:0;padding:0;background:none;cursor:pointer;opacity:0;pointer-events:none}
+.wi-tap--prev{left:0}.wi-tap--next{right:0}
+.wi-slab.is-on .wi-tap{pointer-events:auto}
+.wi-tab .wi-prog{display:none} /* the rail shows progress now */
+
+/* collapsed spine: number on top, then the window, then the vertical title, then the pictogram */
+.wi-num{top:2.6cqh;z-index:4}
+.wi-t-v{top:51cqh;font-size:clamp(1.05rem,3.6cqh,1.4rem);z-index:4}
+.wi-picto{bottom:3.5cqh;z-index:4}
+.wi-body{z-index:5}
+
+/* mobile: collapsed = just the spine strip; open = the 16:9 scene on top, bleeding into the text gradient */
+@media (max-width:767px){
+  .wi-stage{clip-path:none!important;opacity:var(--open)}
+  .wi-stage .wi-art{left:0;top:0;width:100cqw;height:56.25cqw;transform:none}
+  .wi-slab--design .wi-stage .wi-art{top:3.2cqh;transform:none}
+  .wi-body h3{display:block}
+  .wi-tap{bottom:44%}
+}

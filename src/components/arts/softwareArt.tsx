@@ -17,7 +17,7 @@ export function SoftwareArt({ live, scene }: { live: boolean; scene: number }) {
   useSceneDoodles(ref, scene, live, 'wi-s-sd')
 
   return (
-    <div ref={ref} className="wi-art wi-art--software">
+    <div ref={ref} className="wi-art wi-art--software" data-scene={scene}>
       <div className="wi-s-win" data-d="6" aria-hidden="true">
         <div className="wi-s-bar">
           <span className="wi-s-dots"><b /><b /><b /></span>

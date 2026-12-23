@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '@/styles/hero.css'
-import { BrandReveal } from '@/components/brand/BrandReveal'
 
 const prefersReduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -65,9 +64,6 @@ export function HelloHero({ arrow, scroller, photoSrc = '/shots/dave.jpg' }: { a
   return (
     <div ref={root} className="hr">
       <div className="hr-bg" aria-hidden="true" />
-      <div className="hr-brand">
-        <BrandReveal markHeight="clamp(1.5rem, 2vw, 2rem)" />
-      </div>
       <div className="hr-lock">
         <p className="hr-greet">
           <span className="hr-rise">Hi, I&rsquo;m</span>
