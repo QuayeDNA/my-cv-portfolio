@@ -191,19 +191,19 @@ export function About() {
             <li className="flex w-full flex-col gap-2.5 odd:items-start odd:text-left even:items-end even:text-right">
               <p className="m-0 w-full min-w-0 text-[clamp(2rem,5.4vw,4.6rem)] leading-[1.02] font-semibold tracking-[-.035em]"><Cheap>Subtract</Cheap> first.</p>
               <span className="w-full font-hand text-[clamp(1rem,1.7vw,1.4rem)] leading-[1.3] text-(--ax-blue)">
-                <span className="inline-block rotate-[-2deg]">Cut before you add.</span>
+                <span className="inline-block -rotate-2">Cut before you add.</span>
               </span>
             </li>
             <li className="flex w-full flex-col gap-2.5 odd:items-start odd:text-left even:items-end even:text-right">
               <p className="m-0 w-full min-w-0 text-[clamp(2rem,5.4vw,4.6rem)] leading-[1.02] font-semibold tracking-[-.035em]">Make the moment <Highlight>trustworthy</Highlight>.</p>
               <span className="w-full font-hand text-[clamp(1rem,1.7vw,1.4rem)] leading-[1.3] text-(--ax-blue)">
-                <span className="inline-block rotate-[-2deg]">A button should do what it says.</span>
+                <span className="inline-block -rotate-2">A button should do what it says.</span>
               </span>
             </li>
             <li className="flex w-full flex-col gap-2.5 odd:items-start odd:text-left even:items-end even:text-right">
               <p className="m-0 w-full min-w-0 text-[clamp(2rem,5.4vw,4.6rem)] leading-[1.02] font-semibold tracking-[-.035em]">Own the <Split text="seam." /></p>
               <span className="w-full font-hand text-[clamp(1rem,1.7vw,1.4rem)] leading-[1.3] text-(--ax-blue)">
-                <span className="inline-block rotate-[-2deg]">The gap between design and code is mine to close.</span>
+                <span className="inline-block -rotate-2">The gap between design and code is mine to close.</span>
               </span>
             </li>
           </ul>

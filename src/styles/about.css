@@ -2,7 +2,8 @@
    change --ax-ink / --ax-blue etc. here. Fonts come from the site's theme vars (Funnel Display + hand font). */
 .ax{--ax-ink:#2a1620;--ax-blue:#2a3ca8;--ax-amber:#f2c94c;--ax-green:#1f5d3a;--ax-red:#a82a2a;--ax-pad:clamp(1.25rem,6vw,6rem);
   position:relative;overflow:hidden;color:var(--ax-ink);font-family:var(--font-display,"Funnel Display",system-ui,sans-serif);
-  padding:clamp(2rem,8vh,5rem) var(--ax-pad) clamp(5rem,14vh,9rem)}
+  margin-inline:calc(var(--p) * -1);
+  padding:clamp(2rem,8vh,5rem) calc(var(--ax-pad) + var(--p)) clamp(5rem,14vh,9rem)}
 .ax-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ax-hand{font-family:var(--font-hand,"Segoe Script","Bradley Hand",cursive);font-weight:400}
 
@@ -35,7 +36,7 @@
 .ax-pop{display:inline-block;margin-top:.12em;font-size:clamp(2.1rem,6.2vw,5.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:600;color:var(--ax-blue);transform-origin:left bottom;-webkit-text-stroke:1px rgba(255,250,240,.6)}
 
 /* crossing bands between the quote and the closing line */
-.ax-cross{position:relative;height:clamp(12rem,30vh,18rem);margin:clamp(1rem,4vh,3rem) calc(var(--ax-pad) * -1);overflow:hidden}
+.ax-cross{position:relative;height:clamp(12rem,30vh,18rem);margin:clamp(1rem,4vh,3rem) calc((var(--ax-pad) + var(--p)) * -1);overflow:hidden}
 
 /* beat 3: practices as a staircase of outlined words that fill in as they pass the middle of the screen */
 .ax-practices{list-style:none;margin:clamp(2rem,6vh,4rem) 0 0;padding:0;display:grid;gap:clamp(1.5rem,4vh,3rem)}
