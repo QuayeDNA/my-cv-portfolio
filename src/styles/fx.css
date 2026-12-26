@@ -11,7 +11,7 @@
 /* 4 space */
 .fx-space{letter-spacing:.16em;margin-left:.1em}
 /* 5 highlight */
-.fx-hl{--p:100;padding:0 .12em;margin:0 -.12em;background:linear-gradient(transparent 58%,rgba(242,201,76,.95) 58%,rgba(242,201,76,.95) 92%,transparent 92%) no-repeat 0 0/calc(var(--p) * 1%) 100%}
+.fx-hl{--p:100;padding:0 .12em;margin:0 -.12em;background:linear-gradient(rgba(242,201,76,.95),rgba(242,201,76,.95)) no-repeat 0 0/calc(var(--p) * 1%) 100%}
 /* 6 pop box */
 .fx-pop{--s:1;position:relative;isolation:isolate;padding:0 .1em}
 .fx-pop::before{content:"";position:absolute;inset:.02em -.04em;z-index:-1;background:var(--ax-amber,#f2c94c);border-radius:.14em;transform:scale(var(--s)) rotate(-2deg)}

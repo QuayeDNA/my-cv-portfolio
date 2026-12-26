@@ -2,14 +2,17 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '@/styles/about.css'
-import { Roll, Scribble, Words } from '@/components/about/Kinetic'
+import { Scribble, Words } from '@/components/about/Kinetic'
 import { Bounce, Boom, Cheap, CodeTag, Counter, Create, Decode, Depth, FillWord, Flip, Focus, Glitch, Highlight, LevelUp, Pop, Simple, Space, Split, Typewriter, Wavy } from '@/components/about/Fx'
 import { Marquee } from '@/components/Marquee'
 
 const prefersReduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** wraps an effect so the paragraph's reading fade and the effect's own animation never fight over one element */
-const W = ({ children }: { children: ReactNode }) => <span className="ax-w">{children}</span>
+const W = ({ children }: { children: ReactNode }) => <span className="inline-block">{children}</span>
+
+const BEAT = 'relative flex min-h-[min(72vh,42rem)] flex-col justify-center my-[clamp(2rem,8vh,6rem)] max-[767px]:min-h-[min(58vh,34rem)]'
+const PRACTICE_WORD = 'text-[clamp(3rem,11.5vw,9.5rem)] leading-[.95] font-bold tracking-[-.05em]'
 
 const STOPS = [
   { x: 2, y: 75, title: 'Studied IT', where: 'Takoradi Technical University' },
@@ -29,7 +32,7 @@ const aster = 'M15 3 L15 27 M4 9 L26 21 M26 9 L4 21'
  *   trustworthy -> Highlight   seam -> Split reveal  the short version -> Level up
  *   works -> Pop            doesn't -> Glitch        DNA-Studios -> Create
  *   anywhere -> Space       remote / hybrid / on-site -> Flip      hello, world -> Typewriter
- * Plus the rolling word, the racetrack ribbon and the crossing bands.
+ * Plus the opening wipe, the racetrack ribbon and the crossing bands.
  */
 export function About() {
   const root = useRef<HTMLDivElement>(null)
@@ -52,14 +55,13 @@ export function About() {
         }),
       )
 
-      // the rolling word steps through its list while beat 1 scrolls away; its box width follows the current word
-      const roll = el.querySelector<HTMLElement>('.ax-roll')
-      const list = el.querySelector<HTMLElement>('.ax-roll-list')
-      if (roll && list) {
-        const items = [...list.children] as HTMLElement[]
-        const step = (p: number) => Math.min(3, Math.floor(p * 4)) // GSAP's steps(3) makes 4 jumps
-        const fit = (p: number) => { const w = items[step(p)].getBoundingClientRect().width; if (w > 0) roll.style.width = `${w}px` }
-        gsap.to(list, { yPercent: -75, ease: 'steps(3)', scrollTrigger: { trigger: '.ax-b1', scroller, start: 'top 12%', end: 'bottom 25%', scrub: 0.3, onRefresh: (s) => fit(s.progress), onUpdate: (s) => fit(s.progress) } })
+      // beat 1 is the first thing on screen: wipe the headline in and lift the subline on mount
+      const headline = el.querySelector<HTMLElement>('[data-intro="headline"]')
+      const sub = el.querySelector<HTMLElement>('[data-intro="sub"]')
+      if (headline && sub) {
+        gsap.timeline({ defaults: { ease: 'power3.out' } })
+          .fromTo(headline, { clipPath: 'inset(0% 0% 100% 0%)', y: '0.14em' }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 0.95, ease: 'power4.out', onComplete: () => gsap.set(headline, { clearProps: 'clipPath,y' }) }, 0.15)
+          .fromTo(sub, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.65 }, 0.6)
       }
 
       // hand-drawn rings (Accra)
@@ -118,19 +120,20 @@ export function About() {
         ))}
 
         {/* 1. who, in one sentence */}
-        <div className="ax-beat ax-b1">
-          <p className="ax-kicker"><Typewriter text="hello, world." /></p>
-          <p className="ax-big" data-ax="words">
-            <Words text="I make" />{' '}
-            <Roll items={['software', 'interfaces', 'worlds']} />{' '}
-            <Words text="for people who have to" />{' '}
-            <W><Wavy text="live" /></W>{' '}
-            <Words text="with the result." />
+        <div className="relative flex flex-col my-[clamp(2rem,8vh,6rem)]">
+          <p className="m-0 mb-3 font-hand text-[clamp(1.3rem,2.2vw,1.9rem)] font-normal text-(--ax-blue)">
+            <Typewriter text="hello, world." />
+          </p>
+          <p data-intro="headline" className="m-0 max-w-[16em] text-[clamp(2.1rem,6vw,5.4rem)] font-semibold leading-[1.02] tracking-[-.035em]">
+            I’m Dave — I build <W><CodeTag>software</CodeTag></W>, <W><Pop>design</Pop></W> identities, and make <W><Bounce text="games" /></W>.
+          </p>
+          <p data-intro="sub" className="mt-6 mb-0 max-w-[30em] text-[clamp(1.25rem,2.3vw,2rem)] font-medium leading-tight tracking-[-.02em]">
+            For people who have to <W><Wavy text="live" /></W> with the result.
           </p>
         </div>
 
         {/* 2. the lane: a racetrack ribbon, and the second line leaves it */}
-        <div className="ax-beat ax-b2">
+        <div className={`${BEAT} ax-b2`}>
           <Marquee shape="frame" stock="#f2c94c" ink="#2a1620" text="Code + Design + Games" sep="+" thickness={44} inset={0} radius={64} speed={55} />
           <div className="ax-lane">
             <p className="ax-big" data-ax="words">
@@ -143,7 +146,7 @@ export function About() {
         </div>
 
         {/* 3. what I do, and for how long */}
-        <div className="ax-beat ax-b3">
+        <div className={BEAT}>
           <p className="ax-mid" data-ax="words">
             <W><Counter to={3} label="years" /></W>{' '}
             <Words text="of" />{' '}
@@ -155,24 +158,24 @@ export function About() {
           <ul className="ax-practices">
             <li className="ax-prac">
               <span className="ax-idx">01</span>
-              <span className="ax-word"><CodeTag>Software</CodeTag></span>
+              <span className={PRACTICE_WORD}><CodeTag>Software</CodeTag></span>
               <p className="ax-pnote">Full-stack apps, tidy APIs, and screens people can use without thinking about them.</p>
             </li>
             <li className="ax-prac">
               <span className="ax-idx">02</span>
-              <span className="ax-word"><FillWord>Design</FillWord></span>
+              <span className={PRACTICE_WORD}><FillWord>Design</FillWord></span>
               <p className="ax-pnote">Logos and brand identities that look right on paper and on a phone.</p>
             </li>
             <li className="ax-prac">
               <span className="ax-idx">03</span>
-              <span className="ax-word"><Bounce text="Games" /></span>
+              <span className={PRACTICE_WORD}><Bounce text="Games" /></span>
               <p className="ax-pnote">Small worlds built in Godot. More fun than profitable, and I’m fine with that.</p>
             </li>
           </ul>
         </div>
 
         {/* 4. how I start */}
-        <div className="ax-beat ax-b4">
+        <div className={`${BEAT} ax-b4`}>
           <p className="ax-big" data-ax="words">
             <Words text="I start with the" />{' '}
             <W><Focus>person</Focus></W>{' '}
@@ -183,26 +186,32 @@ export function About() {
         </div>
 
         {/* 5. the rules I work by */}
-        <div className="ax-beat ax-b5">
-          <ul className="ax-creed">
-            <li className="ax-line">
-              <p className="ax-big"><Cheap>Subtract</Cheap> first.</p>
-              <span className="ax-gloss">Cut before you add.</span>
+        <div className={BEAT}>
+          <ul className="m-0 grid w-full list-none gap-[clamp(1.2rem,4vh,2.6rem)] p-0">
+            <li className="flex w-full flex-col gap-2.5 odd:items-start odd:text-left even:items-end even:text-right">
+              <p className="m-0 w-full min-w-0 text-[clamp(2rem,5.4vw,4.6rem)] leading-[1.02] font-semibold tracking-[-.035em]"><Cheap>Subtract</Cheap> first.</p>
+              <span className="w-full font-hand text-[clamp(1rem,1.7vw,1.4rem)] leading-[1.3] text-(--ax-blue)">
+                <span className="inline-block rotate-[-2deg]">Cut before you add.</span>
+              </span>
             </li>
-            <li className="ax-line">
-              <p className="ax-big">Make the moment <Highlight>trustworthy</Highlight>.</p>
-              <span className="ax-gloss">A button should do what it says.</span>
+            <li className="flex w-full flex-col gap-2.5 odd:items-start odd:text-left even:items-end even:text-right">
+              <p className="m-0 w-full min-w-0 text-[clamp(2rem,5.4vw,4.6rem)] leading-[1.02] font-semibold tracking-[-.035em]">Make the moment <Highlight>trustworthy</Highlight>.</p>
+              <span className="w-full font-hand text-[clamp(1rem,1.7vw,1.4rem)] leading-[1.3] text-(--ax-blue)">
+                <span className="inline-block rotate-[-2deg]">A button should do what it says.</span>
+              </span>
             </li>
-            <li className="ax-line">
-              <p className="ax-big">Own the <Split text="seam." /></p>
-              <span className="ax-gloss">The gap between design and code is mine to close.</span>
+            <li className="flex w-full flex-col gap-2.5 odd:items-start odd:text-left even:items-end even:text-right">
+              <p className="m-0 w-full min-w-0 text-[clamp(2rem,5.4vw,4.6rem)] leading-[1.02] font-semibold tracking-[-.035em]">Own the <Split text="seam." /></p>
+              <span className="w-full font-hand text-[clamp(1rem,1.7vw,1.4rem)] leading-[1.3] text-(--ax-blue)">
+                <span className="inline-block rotate-[-2deg]">The gap between design and code is mine to close.</span>
+              </span>
             </li>
           </ul>
         </div>
 
         {/* 6. where I have been */}
-        <div className="ax-beat ax-b6">
-          <p className="ax-kicker"><LevelUp text="the short version" /></p>
+        <div className={`${BEAT} ax-b6`}>
+          <p className="m-0 mb-4 font-hand text-[clamp(1.2rem,2vw,1.7rem)] font-normal text-(--ax-blue)"><LevelUp text="the short version" /></p>
           <div className="ax-trail">
             <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <path pathLength={100} d="M20 150 C150 40 250 40 340 110 S520 190 620 110 S820 30 980 90" />
@@ -217,14 +226,14 @@ export function About() {
         </div>
 
         {/* 7. what I believe */}
-        <div className="ax-beat ax-b7 ax-quote">
+        <div className={`${BEAT} ax-b7 ax-quote`}>
           <p className="ax-big" data-ax="words">
             <Words text="I’d rather ship" />{' '}
-            <span className="ax-w ax-little">a little</span>{' '}
+            <span className="inline-block ax-little">a little</span>{' '}
             <Words text="that" />{' '}
             <W><Pop>works</Pop></W>{' '}
             <Words text="than" />{' '}
-            <span className="ax-w ax-lot">a lot</span>{' '}
+            <span className="inline-block ax-lot">a lot</span>{' '}
             <Words text="that" />{' '}
             <W><Glitch text="doesn’t.">doesn’t.</Glitch></W>
           </p>
@@ -236,7 +245,7 @@ export function About() {
         </div>
 
         {/* 8. where I am now */}
-        <div className="ax-beat ax-b8">
+        <div className={`${BEAT} ax-b8`}>
           <p className="ax-mid" data-ax="words">
             <Words text="These days I work independently through" />{' '}
             <W><Create>DNA-Studios</Create></W>

@@ -24,7 +24,7 @@ function useFx(ref: RefObject<HTMLElement | null>, setup: Setup) {
   }, [])
 }
 /** play once on enter (replays if you scroll back above it) */
-const on = (el: Element, scroller: HTMLElement | undefined, start = 'top 85%', toggle = 'play none none reverse') => ({ trigger: el, scroller, start: `clamp(${start})`, toggleActions: toggle })
+const on = (el: Element, scroller: HTMLElement | undefined, start = 'top 85%', toggle = 'play none none reverse') => ({ trigger: el, scroller, start, toggleActions: toggle })
 /** tied to scroll position */
 const scrub = (el: Element, scroller: HTMLElement | undefined, start = 'top 88%', end = 'top 52%') => ({ trigger: el, scroller, start, end: `clamp(${end})`, scrub: true })
 

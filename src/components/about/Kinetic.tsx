@@ -7,7 +7,7 @@ export function Words({ text }: { text: string }) {
       {text.split(' ').map((word, i) => (
         <Fragment key={`${word}-${i}`}>
           {i > 0 ? ' ' : null}
-          <span className="ax-w">{word}</span>
+          <span className="ax-w inline-block">{word}</span>
         </Fragment>
       ))}
     </>
@@ -17,25 +17,11 @@ export function Words({ text }: { text: string }) {
 /** Splits a word into letters so each can be animated on its own. */
 export function Chars({ text }: { text: string }) {
   return (
-    <span className="ax-w ax-chars" data-ax="chars">
+    <span className="inline-block ax-chars" data-ax="chars">
       <span className="ax-sr">{text}</span>
       <span aria-hidden="true">
         {[...text].map((c, i) => (
           <span key={i} className="ax-ch">{c}</span>
-        ))}
-      </span>
-    </span>
-  )
-}
-
-/** Slot-machine word: scrolling the paragraph steps through the items (the first is repeated at the end to loop). */
-export function Roll({ items }: { items: string[] }) {
-  return (
-    <span className="ax-w ax-roll" data-ax="roll">
-      <span className="ax-sr">{items.join(', ')}</span>
-      <span className="ax-roll-list" aria-hidden="true">
-        {[...items, items[0]].map((t, i) => (
-          <b key={i}>{t}</b>
         ))}
       </span>
     </span>
@@ -53,7 +39,7 @@ const SCRIBBLES = {
 export function Scribble({ kind, children }: { kind: keyof typeof SCRIBBLES; children: ReactNode }) {
   const { vb, d } = SCRIBBLES[kind]
   return (
-    <span className={`ax-w ax-sc ax-sc--${kind}`}>
+    <span className={`inline-block ax-sc ax-sc--${kind}`}>
       {children}
       <svg data-ax="sc" viewBox={vb} preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d={d} />
@@ -65,7 +51,7 @@ export function Scribble({ kind, children }: { kind: keyof typeof SCRIBBLES; chi
 /** A dashed stitch line, for "the seam". */
 export function Stitch({ children }: { children: ReactNode }) {
   return (
-    <span className="ax-w ax-sc ax-sc--stitch">
+    <span className="inline-block ax-sc ax-sc--stitch">
       {children}
       <svg data-ax="sc" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d="M0 6 H100" />
