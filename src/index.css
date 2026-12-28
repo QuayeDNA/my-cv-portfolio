@@ -1511,157 +1511,6 @@ button {
   }
 }
 
-/* Games ------------------------------------------------------------------ */
-
-.gm {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 2.2rem 1rem;
-  margin-top: 1rem;
-}
-
-.g {
-  align-self: end;
-  animation: up 0.8s var(--e) backwards;
-  animation-delay: calc(var(--i) * 120ms);
-}
-
-.a {
-  grid-column: 1 / 9;
-}
-
-.b {
-  grid-column: 9 / 13;
-}
-
-.c {
-  grid-column: 2 / 9;
-}
-
-.e2 {
-  grid-column: 9 / 13;
-}
-
-.h {
-  grid-column: 1 / 13;
-}
-
-.big {
-  font: 800 clamp(2.8rem, 9vw, 8.5rem) / 0.95 "Funnel Display";
-  letter-spacing: -0.03em;
-}
-
-.sm {
-  max-width: 30rem;
-  margin-top: 0.5rem;
-  font-size: 1rem;
-}
-
-.irr .l {
-  display: inline-block;
-  transition: transform 0.35s var(--e);
-}
-
-.abo {
-  font: 700 clamp(2.6rem, 6.5vw, 6rem) / 1 "Funnel Sans";
-  letter-spacing: 0.04em;
-}
-
-.rd {
-  background: var(--c);
-  color: transparent;
-  transition: 0.4s;
-}
-
-.g:hover .rd,
-.g:focus-within .rd {
-  background: transparent;
-  color: var(--c);
-}
-
-@property --sp {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 50%;
-}
-
-.gi {
-  padding-bottom: 0.08em;
-  background: linear-gradient(#e9b949 var(--sp), #12161b var(--sp));
-  background-clip: text;
-  color: transparent;
-  transition: --sp 0.7s var(--e);
-  -webkit-background-clip: text;
-  --sp: 50%;
-}
-
-.c:hover .gi {
-  --sp: 0%;
-}
-
-.ui {
-  min-height: 1.1em;
-  font-size: clamp(2rem, 4.6vw, 4.2rem);
-  transition: none;
-}
-
-.u0 {
-  font-family: "Funnel Display";
-  font-weight: 800;
-}
-
-.u1 {
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-}
-
-.u2 {
-  font-family: "Courier New", monospace;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.u3 {
-  font-family: "Funnel Display";
-  font-weight: 300;
-  letter-spacing: 0.1em;
-}
-
-.u4 {
-  font-family: Impact, "Arial Black", sans-serif;
-  transform: skewX(-9deg);
-}
-
-.u5 {
-  color: transparent;
-  font-family: "Trebuchet MS", sans-serif;
-  font-weight: 700;
-  -webkit-text-stroke: 2px var(--c);
-}
-
-.hub {
-  width: 0;
-  overflow: hidden;
-  border-right: 0.4em solid;
-  font: 700 clamp(2rem, 7.4vw, 6.6rem) / 1 "Courier New", monospace;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-  animation: ty 3.2s steps(14) infinite alternate;
-}
-
-@keyframes ty {
-  to {
-    width: 14ch;
-  }
-}
-
-@media (max-width: 720px) {
-  .gm > * {
-    grid-column: 1 / -1 !important;
-  }
-}
-
 /* About ------------------------------------------------------------------ */
 
 .lit {
@@ -2221,6 +2070,23 @@ button {
   }
 }
 
+/* games ------------------------------------------------------------------ */
+
+@theme {
+  --animate-games-float: games-float 3.2s ease-in-out infinite;
+
+  @keyframes games-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2231,11 +2097,6 @@ button {
 
   .t0 .nn .l:last-child::after {
     opacity: 1;
-  }
-
-  .hub {
-    width: auto;
-    border: 0;
   }
 
   .ab-mark {
