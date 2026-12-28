@@ -782,7 +782,13 @@ export const WORK_PROJECTS: WorkProject[] = [
       "Web (mobile-first)"
     ],
     "repo": "https://github.com/QuayeDNA/gamehub-mobile",
-    "links": [],
+    "links": [
+      {
+        "label": "Explore GameHub",
+        "url": "https://gamehub-mobile.vercel.app/",
+        "kind": "live"
+      }
+    ],
     "problem": "Game portals are built for desktop first and buried in clutter; on a phone they're a wall of thumbnails with no way to filter 400+ titles down to something you actually want to play.",
     "solution": "A mobile-first portal with bottom navigation and touch gestures — genre filters, search, and real metadata from the FreeToGame API, styled in a cyberpunk neon so the portal itself has a personality.",
     "highlights": [
