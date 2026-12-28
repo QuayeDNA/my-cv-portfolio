@@ -24,11 +24,11 @@ export function Games() {
   return (
     <section id="games" className="pg on p-0!">
       <div className="mx-auto w-full max-w-360 px-5 pb-4 pt-6 sm:px-8 sm:pt-8 lg:px-12">
-        <div className="max-w-4xl">
-          <p className="max-w-[36rem] origin-left -rotate-1 font-hand text-[clamp(1.05rem,2.1vw,1.45rem)] leading-snug text-[#f2c94c]">
+        <div className="max-w-5xl">
+          <p className="max-w-3xl origin-left -rotate-1 font-hand text-[clamp(1.05rem,2.1vw,1.45rem)] leading-snug text-[#f2c94c]">
             {GAMES_COPY.introNote}
           </p>
-          <h1 className="mt-4 max-w-[16ch] text-balance font-display text-[clamp(2.6rem,6.4vw,5.4rem)] font-bold leading-[0.94] tracking-[-0.045em] text-bone">
+          <h1 className="mt-4 max-w-[24ch] text-balance font-display text-[clamp(2.6rem,6.4vw,5.4rem)] font-bold leading-[0.94] tracking-[-0.045em] text-bone">
             {GAMES_COPY.heading}
           </h1>
         </div>
