@@ -2173,16 +2173,21 @@ button {
 
 .mail {
   display: block;
+  width: fit-content;
+  max-width: 100%;
   margin-top: 2rem;
-  padding: 0;
-  border: 0;
-  background: none;
   color: inherit;
   font: 300 clamp(1.5rem, 6.3vw, 5.6rem) / 1.05 "Funnel Display";
   letter-spacing: -0.02em;
   text-align: left;
   text-decoration: none;
-  word-break: break-all;
+}
+
+.mail:focus-visible,
+.mail-copy:focus-visible,
+.routes a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0.2em;
 }
 
 .mail .l {
@@ -2192,10 +2197,32 @@ button {
     font-weight 0.25s;
 }
 
+.mail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin-top: 0.7rem;
+}
+
+.mail-copy {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: 700 0.95rem / 1.5 "Funnel Display";
+}
+
+.mail-copy:hover {
+  border-bottom-width: 2px;
+}
+
 .hint {
   min-height: 1.6rem;
-  margin-top: 0.6rem;
-  font-weight: 600;
+  margin: 0;
+  font-weight: 500;
 }
 
 .routes {
@@ -2225,7 +2252,8 @@ button {
   top: clamp(0.5rem, 2vw, 1.5rem);
   right: clamp(1rem, 4vw, 3rem);
   width: clamp(6.5rem, 14vw, 11rem);
-  animation: sp 20s linear infinite;
+  animation: sp 32s linear infinite;
+  transform-origin: center;
 }
 
 .badge:hover {
@@ -2235,6 +2263,24 @@ button {
 @keyframes sp {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .say span {
+    animation: none;
+  }
+
+  .mail .l {
+    transition: none;
+  }
+
+  .badge {
+    animation: none;
+  }
+
+  .routes a {
+    transition: none;
   }
 }
 

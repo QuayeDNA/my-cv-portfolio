@@ -7,13 +7,15 @@ const DOMAIN = '@gmail.com'
 
 export function Contact() {
   const letterRefs = useRef<(HTMLSpanElement | null)[]>([])
-  const [hint, setHint] = useState('Click it to copy.')
+  const [hint, setHint] = useState('Prefer email? Write to me directly.')
 
   const setLetterRef = (index: number) => (node: HTMLSpanElement | null) => {
     letterRefs.current[index] = node
   }
 
-  const liftLetters = (event: ReactPointerEvent<HTMLButtonElement>) => {
+  const liftLetters = (event: ReactPointerEvent<HTMLAnchorElement>) => {
+    if (event.pointerType !== 'mouse') return
+
     letterRefs.current.forEach((letter) => {
       if (!letter) return
       const rect = letter.getBoundingClientRect()
@@ -37,7 +39,7 @@ export function Contact() {
       await navigator.clipboard.writeText(EMAIL)
       setHint('Copied. Say something good.')
     } catch {
-      setHint(EMAIL)
+      setHint(`Copy it manually: ${EMAIL}`)
     }
   }
 
@@ -67,14 +69,14 @@ export function Contact() {
         <span>hello.</span>
       </h1>
 
-      <button
-        type="button"
+      <a
         id="mail"
         className="mail"
-        aria-label="Copy email address"
+        href={`mailto:${EMAIL}`}
+        aria-label={`Email David Quaye at ${EMAIL}`}
         onPointerMove={liftLetters}
         onPointerLeave={resetLetters}
-        onClick={copyEmail}
+        onBlur={resetLetters}
       >
         <span id="m1">
           {Array.from(LOCAL).map((char, index) => (
@@ -90,20 +92,21 @@ export function Contact() {
             </span>
           ))}
         </span>
-      </button>
+      </a>
 
-      <p className="hint" role="status">
-        {hint}
-      </p>
+      <div className="mail-actions">
+        <button type="button" className="mail-copy" onClick={copyEmail}>
+          Copy email address
+        </button>
+        <p className="hint" role="status" aria-live="polite">
+          {hint}
+        </p>
+      </div>
 
       <ul className="routes">
-        {CONTACT_ROUTES.map((route) => (
+        {CONTACT_ROUTES.filter((route) => route.label !== 'Write').map((route) => (
           <li key={route.label}>
-            <a
-              href={route.href}
-              target={route.href.startsWith('mailto:') ? undefined : '_blank'}
-              rel={route.href.startsWith('mailto:') ? undefined : 'noopener'}
-            >
+            <a href={route.href} target="_blank" rel="noopener noreferrer">
               {route.label}
             </a>
           </li>
