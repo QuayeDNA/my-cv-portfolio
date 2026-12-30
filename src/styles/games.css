@@ -64,13 +64,12 @@
 .games-abode-art::after { position:absolute; inset:0; background:linear-gradient(0deg,rgba(15,13,10,.62),transparent 65%); content:""; }
 .games-abode-art img { width:100%; height:100%; object-fit:cover; object-position:center 48%; }
 .games-abode-stamp { position:absolute; z-index:1; right:1.5rem; bottom:1.25rem; color:#f0dfc0; font-family:"Funnel Display",system-ui,sans-serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:700; letter-spacing:-.05em; }
-.games-gold-art { display:flex; align-items:center; justify-content:center; background:radial-gradient(ellipse at 50% 54%,rgba(191,139,36,.22),transparent 42%),linear-gradient(145deg,#201a0d,#100e09 65%,#211806); color:#c99b42; }
-.games-gold-art::before { position:absolute; inset:1.1rem; border:1px solid rgba(201,155,66,.28); content:""; }
-.games-gold-art::after { position:absolute; inset:1.6rem; border:1px solid rgba(201,155,66,.12); content:""; }
-.games-gold-roman { color:rgba(201,155,66,.13); font-family:Georgia,serif; font-size:clamp(10rem,24vw,19rem); line-height:.8; }
-.games-gold-rule { position:absolute; top:50%; left:13%; width:74%; height:1px; background:linear-gradient(90deg,transparent,#c99b42,transparent); }
-.games-gold-seal { position:absolute; top:50%; left:50%; display:grid; width:5.4rem; height:5.4rem; place-items:center; transform:translate(-50%,-50%); border:1px solid rgba(201,155,66,.7); border-radius:50%; background:#171208; color:#e1c27c; font-family:Georgia,serif; font-size:1.25rem; }
-.games-gold-caption { position:absolute; bottom:1.4rem; left:0; width:100%; color:rgba(225,194,124,.65); font-size:.56rem; font-weight:650; letter-spacing:.24em; text-align:center; }
+.games-gold-art { isolation:isolate; background:#17140e; }
+.games-gold-city { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 52%; }
+.games-gold-art::after { position:absolute; z-index:1; inset:0; background:linear-gradient(90deg,rgba(15,12,8,.12),transparent 55%),linear-gradient(0deg,rgba(12,10,7,.62),transparent 48%); content:""; pointer-events:none; }
+.games-gold-village { position:absolute; z-index:2; right:1.6rem; bottom:1.6rem; width:34%; height:42%; object-fit:cover; border:1px solid rgba(238,211,154,.72); box-shadow:0 12px 35px rgba(0,0,0,.45); }
+.games-gold-art-label { position:absolute; z-index:3; left:1.5rem; bottom:1.5rem; max-width:48%; color:#f0dfc0; font-size:.57rem; font-weight:650; letter-spacing:.18em; text-shadow:0 2px 12px rgba(0,0,0,.6); }
+.games-gold-art::before { position:absolute; z-index:4; inset:1.1rem; border:1px solid rgba(238,211,154,.22); content:""; pointer-events:none; }
 .games-card-copy { display:flex; min-height:365px; flex:1; flex-direction:column; align-items:flex-start; padding:clamp(1.25rem,2.5vw,2.2rem); }
 .games-card-copy .games-project-meta { font-size:.52rem; }
 .games-card-kicker { margin:2rem 0 .65rem; color:var(--games-gold); font-size:.65rem; font-weight:650; letter-spacing:.16em; }
