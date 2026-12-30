@@ -1,13 +1,12 @@
-/* Editorial About page — deliberately quiet, with motion used only to pace reading. */
+/* About: typography, spacing and a small amount of motion. */
 .ax {
   --ax-ink: #2a1620;
   --ax-blue: #2f44b8;
   --ax-yellow: #f2c94c;
-  --ax-muted: color-mix(in srgb, var(--ax-ink) 62%, transparent);
+  --ax-muted: color-mix(in srgb, var(--ax-ink) 78%, transparent);
   --ax-rule: color-mix(in srgb, var(--ax-ink) 24%, transparent);
   --ax-pad: clamp(1.25rem, 6vw, 6rem);
   position: relative;
-  overflow: hidden;
   margin-inline: calc(var(--p) * -1);
   padding: clamp(2.5rem, 7vw, 6.5rem) calc(var(--ax-pad) + var(--p)) clamp(3.5rem, 9vw, 8rem);
   color: var(--ax-ink);
@@ -21,56 +20,19 @@
   margin-top: 0;
 }
 
-.ax-eyebrow,
-.ax-index,
-.ax-intro-index,
-.ax-intro-foot,
-.ax-practice-number,
-.ax-practice-detail,
-.ax-principle-number,
-.ax-milestone-date,
-.ax-closing-foot {
-  font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.ax-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: .7rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid var(--ax-rule);
-}
-
-.ax-blue-dot {
-  width: .55rem;
-  height: .55rem;
-  flex: none;
-  border-radius: 50%;
-  background: var(--ax-blue);
-}
-
-.ax-location {
-  margin-left: auto;
-  color: var(--ax-muted);
-  text-align: right;
-}
-
 .ax-intro-grid {
   display: grid;
   grid-template-columns: minmax(7rem, .34fr) minmax(0, 1.66fr);
   gap: clamp(1.5rem, 5vw, 6rem);
-  padding-block: clamp(4rem, 10vw, 9rem) clamp(3rem, 7vw, 6rem);
+  padding-block: clamp(3.5rem, 9vw, 8rem) clamp(4rem, 8vw, 7rem);
 }
 
-.ax-intro-index,
-.ax-index {
-  margin-bottom: 0;
+.ax-intro-index {
+  margin: .7rem 0 0;
   color: var(--ax-muted);
+  font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
+  font-size: .82rem;
+  line-height: 1.65;
 }
 
 .ax-intro-copy {
@@ -114,25 +76,17 @@
   text-wrap: pretty;
 }
 
-.ax-intro-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .75rem 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--ax-rule);
-}
-
 .ax-section {
   display: grid;
   grid-template-columns: minmax(11rem, .72fr) minmax(0, 1.28fr);
   column-gap: clamp(1.5rem, 5vw, 6rem);
-  padding-block: clamp(4rem, 9vw, 8rem);
+  padding-block: clamp(3.75rem, 8vw, 7rem);
   border-top: 1px solid var(--ax-rule);
 }
 
 .ax-section-head h2 {
-  margin: 1.3rem 0 0;
+  max-width: 12ch;
+  margin: 0;
   font-size: clamp(2.2rem, 4.5vw, 4.5rem);
   font-weight: 600;
   letter-spacing: -.065em;
@@ -146,57 +100,40 @@
 
 .ax-practice {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  gap: .5rem 1rem;
-  align-items: start;
-  padding: 1.35rem 0 1.5rem;
+  grid-template-columns: minmax(8rem, .7fr) minmax(0, 1.3fr);
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1.5rem 0 1.65rem;
   border-bottom: 1px solid var(--ax-rule);
 }
 
-.ax-practice-number {
-  padding-top: .55rem;
-  color: var(--ax-muted);
-}
-
-.ax-practice-main h3 {
-  margin-bottom: .45rem;
-  font-size: clamp(2.1rem, 4.3vw, 4.4rem);
+.ax-practice h3 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 4rem);
   font-weight: 600;
   letter-spacing: -.065em;
   line-height: .98;
-  transition: color .25s ease;
+  transition: color .2s ease;
 }
 
-.ax-practice:hover .ax-practice-main h3 {
+.ax-practice:hover h3 {
   color: var(--ax-blue);
 }
 
-.ax-practice-period {
-  color: var(--ax-blue);
-}
-
-.ax-practice-main p {
+.ax-practice p {
   max-width: 34rem;
-  margin-bottom: 0;
+  margin: 0;
   color: var(--ax-muted);
   font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
-  font-size: .98rem;
-  line-height: 1.55;
-}
-
-.ax-practice-detail {
-  grid-column: 2;
-  color: var(--ax-muted);
-  font-size: .62rem;
-  letter-spacing: .08em;
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 .ax-thinking-copy {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1rem, 3vw, 2.5rem);
-  align-self: end;
-  padding-bottom: 1.5rem;
+  align-self: start;
 }
 
 .ax-thinking-copy p {
@@ -216,44 +153,28 @@
 
 .ax-principles li {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) 1.5rem;
-  gap: 1rem;
-  align-items: start;
+  grid-template-columns: minmax(12rem, .7fr) minmax(0, 1.3fr);
+  gap: 1.5rem;
+  align-items: baseline;
   padding: 1.35rem 0;
   border-bottom: 1px solid var(--ax-rule);
 }
 
-.ax-principle-number {
-  padding-top: .55rem;
-  color: var(--ax-muted);
-}
-
 .ax-principles h3 {
-  margin-bottom: .35rem;
-  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 2.1rem);
   font-weight: 600;
   letter-spacing: -.045em;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .ax-principles p {
   max-width: 38rem;
-  margin-bottom: 0;
+  margin: 0;
   color: var(--ax-muted);
   font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
-  font-size: .95rem;
-  line-height: 1.55;
-}
-
-.ax-principle-mark {
-  padding-top: .35rem;
-  color: var(--ax-blue);
-  font-size: 1.2rem;
-  transition: transform .25s ease;
-}
-
-.ax-principles li:hover .ax-principle-mark {
-  transform: translate(3px, -3px);
+  font-size: .98rem;
+  line-height: 1.6;
 }
 
 .ax-history {
@@ -261,48 +182,78 @@
 }
 
 .ax-timeline {
+  position: relative;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--ax-ink);
   list-style: none;
 }
 
+.ax-timeline::before {
+  position: absolute;
+  top: .65rem;
+  bottom: .65rem;
+  left: .28rem;
+  width: 1px;
+  background: var(--ax-rule);
+  content: "";
+}
+
 .ax-milestone {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(5.5rem, .42fr) minmax(0, 1.58fr);
-  gap: 1.25rem;
-  padding: 1.35rem 0 1.5rem;
-  border-bottom: 1px solid var(--ax-rule);
+  grid-template-columns: minmax(7.5rem, .55fr) minmax(0, 1.45fr);
+  gap: 1.5rem;
+  padding: 0 0 2rem 1.7rem;
+}
+
+.ax-milestone:last-child {
+  padding-bottom: 0;
+}
+
+.ax-milestone::before {
+  position: absolute;
+  top: .38rem;
+  left: 0;
+  width: .58rem;
+  height: .58rem;
+  border: 1px solid var(--ax-blue);
+  border-radius: 50%;
+  background: var(--s, #e3a6a0);
+  content: "";
 }
 
 .ax-milestone-date {
-  padding-top: .35rem;
+  padding-top: .2rem;
   color: var(--ax-blue);
-  letter-spacing: .06em;
+  font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
+  font-size: .84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
 }
 
 .ax-milestone-copy h3 {
-  margin-bottom: .25rem;
-  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  margin: 0 0 .25rem;
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
   font-weight: 600;
   letter-spacing: -.035em;
   line-height: 1.2;
 }
 
 .ax-milestone-place {
-  margin-bottom: .45rem;
+  margin: 0 0 .45rem;
   font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
-  font-size: .9rem;
+  font-size: .94rem;
   font-weight: 650;
 }
 
 .ax-milestone-note {
   max-width: 36rem;
-  margin-bottom: 0;
+  margin: 0;
   color: var(--ax-muted);
   font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
-  font-size: .9rem;
-  line-height: 1.55;
+  font-size: .92rem;
+  line-height: 1.6;
 }
 
 .ax-closing {
@@ -312,7 +263,7 @@
 
 .ax-closing h2 {
   max-width: 16ch;
-  margin: 1.5rem 0 clamp(2.5rem, 6vw, 5rem);
+  margin: 0 0 clamp(1.75rem, 4vw, 3.5rem);
   font-size: clamp(2.8rem, 7.5vw, 7.4rem);
   font-weight: 600;
   letter-spacing: -.075em;
@@ -324,14 +275,13 @@
   color: var(--ax-blue);
 }
 
-.ax-closing-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .75rem 1.5rem;
+.ax-closing p {
+  margin: 0;
   padding-top: 1rem;
   border-top: 1px solid var(--ax-rule);
   color: var(--ax-muted);
+  font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
+  font-size: .9rem;
 }
 
 .ax [data-reveal] {
@@ -341,8 +291,8 @@
 
 .ax.ax-motion-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity .55s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+  transform: translateY(12px);
+  transition: opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1);
 }
 
 .ax.ax-motion-ready [data-reveal].is-visible {
@@ -352,11 +302,7 @@
 
 @media (max-width: 760px) {
   .ax {
-    padding-top: 2rem;
-  }
-
-  .ax-location {
-    max-width: 12rem;
+    padding-top: 1.5rem;
   }
 
   .ax-intro-grid,
@@ -366,7 +312,11 @@
   }
 
   .ax-intro-grid {
-    padding-block: 3.5rem 2.5rem;
+    padding-block: 2.5rem 3.5rem;
+  }
+
+  .ax-intro-index {
+    margin-top: 0;
   }
 
   .ax-intro-copy h1 {
@@ -374,21 +324,12 @@
     font-size: clamp(3.1rem, 13vw, 5.8rem);
   }
 
-  .ax-intro-foot {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .ax-intro-foot span:last-child {
-    grid-column: 1 / -1;
-  }
-
   .ax-section {
-    padding-block: 3.5rem;
+    padding-block: 3.25rem;
   }
 
   .ax-section-head h2 {
-    margin-top: .8rem;
+    max-width: 15ch;
   }
 
   .ax-thinking-copy {
@@ -400,9 +341,20 @@
     margin-top: 2rem;
   }
 
+  .ax-practice {
+    grid-template-columns: 1fr;
+    gap: .55rem;
+  }
+
+  .ax-principles li {
+    grid-template-columns: 1fr;
+    gap: .45rem;
+  }
+
   .ax-milestone {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    gap: .75rem;
+    grid-template-columns: minmax(6.5rem, .55fr) minmax(0, 1.45fr);
+    gap: .9rem;
+    padding-bottom: 1.6rem;
   }
 
   .ax-closing {
@@ -415,45 +367,32 @@
     --ax-pad: 1rem;
   }
 
-  .ax-eyebrow {
-    align-items: flex-start;
-    font-size: .62rem;
+  .ax-intro-index {
+    font-size: .78rem;
   }
 
-  .ax-location {
-    max-width: 9.5rem;
-    font-size: .58rem;
-  }
-
-  .ax-intro-foot,
-  .ax-closing-foot {
-    font-size: .61rem;
-  }
-
-  .ax-practice {
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-    gap: .5rem;
-  }
-
-  .ax-practice-main h3 {
-    font-size: clamp(2rem, 10vw, 3rem);
-  }
-
-  .ax-principles li {
-    grid-template-columns: 1.5rem minmax(0, 1fr) 1rem;
-    gap: .65rem;
+  .ax-intro-copy h1 {
+    font-size: clamp(2.85rem, 12.5vw, 3.7rem);
   }
 
   .ax-milestone {
-    grid-template-columns: 4.6rem minmax(0, 1fr);
-    gap: .6rem;
+    grid-template-columns: 1fr;
+    gap: .35rem;
+    padding-left: 1.5rem;
+  }
+
+  .ax-milestone-date {
+    font-size: .8rem;
+  }
+
+  .ax-closing h2 {
+    font-size: clamp(2.7rem, 12vw, 4rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ax.ax-motion-ready [data-reveal],
-  .ax [data-reveal],
-  .ax-principle-mark {
+  .ax [data-reveal] {
     opacity: 1;
     transform: none;
     transition: none;
