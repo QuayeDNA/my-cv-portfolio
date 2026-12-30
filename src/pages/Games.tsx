@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import '@/styles/games.css'
 
 const PLAYGROUND = 'https://dna-playground.vercel.app'
@@ -8,7 +9,7 @@ const ASSETS = {
   abodeTema: 'https://raw.githubusercontent.com/QuayeDNA/Dave-s-Component-Playground/main/public/abode/concept-tema.png',
 }
 
-function ProjectLink({ href, children }: { href: string; children: React.ReactNode }) {
+function ProjectLink({ href, children }: { href: string; children: ReactNode }) {
   return <a className="games-link" href={href} target="_blank" rel="noopener noreferrer">{children}<span className="games-arrow" aria-hidden="true">↗</span></a>
 }
 
