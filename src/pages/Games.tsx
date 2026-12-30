@@ -67,7 +67,7 @@ export function Games() {
             <p className="games-project-kind">TOP-DOWN 2D <b>·</b> HIGH-DETAIL PIXEL ART</p>
             <p className="games-project-description">A world built on perfect shapes begins to fracture. As Hexa, the search for a taken family opens onto a deeper question about order, belonging and everything the old world chose to leave outside.</p>
             <div className="games-project-details">
-              <div><span>WORLD</span><strong>Geometria</strong></div><div><span>CAMERA</span><strong>Top-down</strong></div><div><span>ART DIRECTION</span><strong>Pixel art</strong></div>
+              <div><span>WORLD</span><strong>Five territories</strong></div><div><span>CAMERA</span><strong>Top-down</strong></div><div><span>ART DIRECTION</span><strong>Pixel art</strong></div>
             </div>
             <ProjectLink href={`${PLAYGROUND}/games/irregular`}>Explore the design bible</ProjectLink>
           </div>
