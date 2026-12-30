@@ -28,13 +28,13 @@ export const GAMES: GameItem[] = [
   {
     id: 'irregulars',
     kind: 'game',
-    title: 'Irregulars',
+    title: 'IRREGULAR',
     status: 'In ideation',
     pitch:
-      'A 2D game drawn in dark, high-contrast vector art, in the vein of Hollow Knight and Dead Cells.',
+      'A top-down 2D game built around a geometric world, family, identity and high-detail pixel art.',
     facts: [
       'Status: in ideation',
-      'Art: 2D vector',
+      'Art: high-detail pixel art',
       'On paper: story, world and rules in the design bible',
     ],
     href: GAME_IRREGULAR_URL,
@@ -44,10 +44,10 @@ export const GAMES: GameItem[] = [
   {
     id: 'abode',
     kind: 'game',
-    title: 'Abode',
+    title: 'The Long Road Home',
     status: 'In ideation',
     // TODO(owner): replace with one true sentence when it exists.
-    pitch: 'In ideation. Everything about it is written in its design bible.',
+    pitch: 'A retired colonel, a collapsed country, and two children somewhere in the wreckage. Survival was never the mission — family was.',
     // TODO(owner): add one more true fact, or keep two facts.
     facts: ['Status: in ideation', 'On paper: design bible'],
     href: GAME_ABODE_URL,
@@ -57,10 +57,10 @@ export const GAMES: GameItem[] = [
   {
     id: 'gold-and-iron',
     kind: 'game',
-    title: 'Gold and Iron',
+    title: 'Gold & Iron',
     status: 'In ideation',
     // TODO(owner): replace with one true sentence when it exists.
-    pitch: 'In ideation. Everything about it is written in its design bible.',
+    pitch: 'A warrior betrayed before the fight began. Taken from his family, he breaks free to burn a path back to everyone he loves.',
     // TODO(owner): add one more true fact, or keep two facts.
     facts: ['Status: in ideation', 'On paper: design bible'],
     href: GAME_GOLD_AND_IRON_URL,
