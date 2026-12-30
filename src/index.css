@@ -1825,164 +1825,337 @@ button {
 
 /* Resume ----------------------------------------------------------------- */
 
-.rs-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(15rem, 0.6fr);
-  gap: 2rem;
-  align-items: end;
-  padding-bottom: 1.6rem;
-  animation: up 0.8s var(--e) backwards;
+.rs-page {
+  --rs-ink: #1b1722;
+  --rs-muted: color-mix(in srgb, var(--rs-ink) 68%, transparent);
+  --rs-rule: color-mix(in srgb, var(--rs-ink) 22%, transparent);
+  color: var(--rs-ink);
+  padding-top: clamp(1.5rem, 3.5vw, 3.25rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
 }
 
-.rs-kicker {
-  margin-bottom: 1rem;
-  font: 600 0.72rem/1 "Funnel Sans";
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0.6;
+.rs-intro {
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
 }
 
-.rs-title {
-  max-width: 12ch;
-  font: 800 clamp(2.5rem, 7vw, 6.5rem) / 0.9 "Funnel Display";
-  letter-spacing: -0.04em;
-}
-
-.rs-lead {
-  max-width: 38rem;
-  margin-top: 1rem;
-  font-size: 1.02rem;
-  line-height: 1.5;
-}
-
-.rs-side {
+.rs-intro-top {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rs-rule);
+}
+
+.rs-location,
+.rs-file-note,
+.rs-section-heading p,
+.rs-period,
+.rs-record-title p,
+.rs-education-record > div > p,
+.rs-end > p {
+  font-family: "Funnel Sans", system-ui, sans-serif;
+}
+
+.rs-location {
+  margin: 0;
+  font-size: .84rem;
+  font-weight: 600;
+}
+
+.rs-location span {
+  padding-inline: .3rem;
+  opacity: .5;
 }
 
 .rs-download {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.1rem;
-  border: 2px solid;
-  background: var(--c);
-  color: var(--s);
+  gap: .65rem;
+  color: inherit;
+  font: 650 .9rem/1 "Funnel Sans", system-ui, sans-serif;
   text-decoration: none;
-  transition:
-    transform 0.3s var(--e),
-    opacity 0.3s;
+  border-bottom: 1px solid currentColor;
+  padding: .45rem 0;
+  transition: opacity .2s ease;
 }
 
 .rs-download:hover,
 .rs-download:focus-visible {
-  transform: translateY(-2px);
+  opacity: .58;
 }
 
-.rs-download span {
-  font: 700 clamp(1rem, 1.4vw, 1.15rem) "Funnel Sans";
+.rs-download svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.rs-download em {
-  padding: 0.4rem 0.5rem;
-  border: 1px solid currentColor;
-  border-radius: 99px;
-  font: 700 0.62rem/1 "Funnel Sans";
-  font-style: normal;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.rs-note {
-  font-size: 0.78rem;
-  line-height: 1.4;
-  opacity: 0.65;
-}
-
-.rs-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.5rem;
-  margin: 0;
-  padding: 1rem 0 0;
-  list-style: none;
-}
-
-.rs-skills li {
-  padding: 0.35rem 0.7rem;
-  border: 1px solid;
-  border-radius: 99px;
-  font: 600 0.72rem/1 "Funnel Sans";
-  letter-spacing: 0.02em;
-}
-
-.rs-skills + .row {
-  margin-top: 1.5rem;
-}
-
-.row {
+.rs-intro-main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 2rem;
-  padding-block: 1.4rem 3rem;
-  border-top: 2px solid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(16rem, .65fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: end;
+  padding-top: clamp(3rem, 7vw, 6rem);
 }
 
-.yr {
-  position: sticky;
-  top: 1rem;
-  align-self: start;
-  color: var(--c);
-  font: 800 clamp(3.5rem, 13vw, 11rem) / 0.85 "Funnel Display";
-  letter-spacing: -0.04em;
-  -webkit-text-stroke: 2px var(--c);
+.rs-intro-main h1 {
+  margin: 0;
+  font: 800 clamp(3.6rem, 9vw, 8.8rem)/.88 "Funnel Display", sans-serif;
+  letter-spacing: -.075em;
+  text-wrap: balance;
 }
 
-.row h3 {
-  font: 700 clamp(1.5rem, 2.6vw, 2.2rem) / 1.1 "Funnel Display";
+.rs-intro-aside {
+  max-width: 30rem;
+  padding-bottom: .25rem;
 }
 
-.row .o {
-  margin: 0.3rem 0 0.8rem;
-  opacity: 0.7;
+.rs-role {
+  margin: 0 0 1rem;
+  font: 700 clamp(1.15rem, 1.8vw, 1.55rem)/1.15 "Funnel Display", sans-serif;
+  letter-spacing: -.035em;
 }
 
-.row ul {
-  max-width: 34rem;
-  padding-left: 1.1rem;
-  list-style: disc;
+.rs-intro-aside > p:not(.rs-role) {
+  margin: 0;
+  color: var(--rs-muted);
+  font: 400 .98rem/1.65 "Funnel Sans", system-ui, sans-serif;
 }
 
-.row li + li {
-  margin-top: 0.4rem;
+.rs-file-note {
+  display: inline-block;
+  margin-top: 1.35rem;
+  color: var(--rs-muted);
+  font-size: .72rem;
+  letter-spacing: .04em;
 }
 
-@media (max-width: 700px) {
-  .rs-head {
+.rs-section {
+  display: grid;
+  grid-template-columns: minmax(11rem, .62fr) minmax(0, 1.38fr);
+  gap: clamp(1.5rem, 5vw, 5.5rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--rs-ink);
+}
+
+.rs-section-heading h2 {
+  margin: 0;
+  font: 750 clamp(2rem, 4vw, 3.8rem)/.98 "Funnel Display", sans-serif;
+  letter-spacing: -.065em;
+}
+
+.rs-section-heading p {
+  margin: .7rem 0 0;
+  color: var(--rs-muted);
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+.rs-records {
+  border-top: 1px solid var(--rs-rule);
+}
+
+.rs-record {
+  display: grid;
+  grid-template-columns: minmax(5rem, .34fr) minmax(0, 1.66fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: 1.6rem 0 1.8rem;
+  border-bottom: 1px solid var(--rs-rule);
+}
+
+.rs-period {
+  margin: .2rem 0 0;
+  color: var(--rs-muted);
+  font-size: .82rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.rs-record-title h3,
+.rs-education-record h3 {
+  margin: 0;
+  font: 700 clamp(1.3rem, 2.3vw, 2rem)/1.08 "Funnel Display", sans-serif;
+  letter-spacing: -.045em;
+}
+
+.rs-record-title p {
+  margin: .4rem 0 0;
+  color: var(--rs-muted);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+.rs-record ul {
+  max-width: 45rem;
+  margin: 1rem 0 0;
+  padding-left: 1.05rem;
+  color: var(--rs-muted);
+  font: 400 .92rem/1.65 "Funnel Sans", system-ui, sans-serif;
+}
+
+.rs-record li + li {
+  margin-top: .55rem;
+}
+
+.rs-capability-list {
+  border-top: 1px solid var(--rs-rule);
+}
+
+.rs-capability {
+  display: grid;
+  grid-template-columns: minmax(8rem, .7fr) minmax(0, 1.3fr);
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--rs-rule);
+}
+
+.rs-capability h3 {
+  margin: 0;
+  font: 700 1.08rem/1.2 "Funnel Display", sans-serif;
+  letter-spacing: -.025em;
+}
+
+.rs-capability p {
+  margin: 0;
+  color: var(--rs-muted);
+  font: 400 .94rem/1.65 "Funnel Sans", system-ui, sans-serif;
+}
+
+.rs-education-list {
+  border-top: 1px solid var(--rs-rule);
+}
+
+.rs-education-record {
+  display: grid;
+  grid-template-columns: minmax(5rem, .34fr) minmax(0, 1.66fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rs-rule);
+}
+
+.rs-education-record > div > p {
+  margin: .4rem 0 0;
+  color: var(--rs-muted);
+  font-size: .9rem;
+}
+
+.rs-education-record span {
+  display: inline-block;
+  margin-top: .7rem;
+  font: 650 .78rem/1 "Funnel Sans", system-ui, sans-serif;
+}
+
+.rs-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rs-ink);
+}
+
+.rs-end > p {
+  margin: 0;
+  color: var(--rs-muted);
+  font-size: .9rem;
+}
+
+.rs-end a {
+  color: inherit;
+  font: 750 clamp(1.4rem, 3vw, 2.5rem)/1 "Funnel Display", sans-serif;
+  letter-spacing: -.05em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+
+.rs-end a span {
+  display: inline-block;
+  font: 400 .7em/1 "Funnel Sans", sans-serif;
+  transition: transform .2s ease;
+}
+
+.rs-end a:hover span {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 760px) {
+  .rs-intro-main,
+  .rs-section {
     grid-template-columns: 1fr;
-    gap: 1.4rem;
+    gap: 1.6rem;
   }
 
-  .rs-title {
-    max-width: 10ch;
+  .rs-intro-main {
+    padding-top: 3.5rem;
+  }
+
+  .rs-intro-main h1 {
+    font-size: clamp(3.5rem, 13vw, 6.2rem);
+  }
+
+  .rs-intro-aside {
+    max-width: 38rem;
+  }
+
+  .rs-section {
+    padding-block: 2.5rem;
+  }
+
+  .rs-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .rs-section-heading p {
+    text-align: right;
+  }
+}
+
+@media (max-width: 520px) {
+  .rs-intro-top {
+    align-items: flex-start;
+  }
+
+  .rs-location {
+    max-width: 10rem;
+    line-height: 1.4;
   }
 
   .rs-download {
-    padding: 0.9rem 1rem;
+    flex-shrink: 0;
+    font-size: .82rem;
   }
 
-  .row {
+  .rs-record,
+  .rs-education-record {
     grid-template-columns: 1fr;
-    gap: 0.6rem;
+    gap: .55rem;
   }
 
-  .yr {
-    position: static;
+  .rs-period {
+    margin: 0;
+  }
+
+  .rs-capability {
+    grid-template-columns: 1fr;
+    gap: .45rem;
+  }
+
+  .rs-end {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
+
+/* Contact ---------------------------------------------------------------- */
 
 /* Contact ---------------------------------------------------------------- */
 
