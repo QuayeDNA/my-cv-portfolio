@@ -71,7 +71,7 @@ export function Resume() {
           <p>Selected work and roles</p>
         </div>
         <div className="rs-records">
-          {roles.map((role, index) => (
+          {roles.map((role) => (
             <article className="rs-record" key={role.year + role.title}>
               <p className="rs-period">{role.year}</p>
               <div className="rs-record-body">
