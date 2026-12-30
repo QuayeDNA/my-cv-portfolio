@@ -37,9 +37,19 @@ function AbodeArtwork() {
 
 function GoldIronArtwork() {
   return (
-    <div className="games-gold-art" aria-label="Gold and Iron project artwork treatment">
-      <span className="games-gold-roman">III</span><span className="games-gold-rule" />
-      <span className="games-gold-seal">G · I</span><span className="games-gold-caption">THE GOLD COAST CHRONICLE</span>
+    <div className="games-gold-art" aria-label="Gold and Iron historical setting concept artwork">
+      <img
+        className="games-gold-city"
+        src="https://raw.githubusercontent.com/QuayeDNA/Dave-s-Component-Playground/main/public/assets/gold-and-iron/ancient-city-dawn.png"
+        alt="Ancient city at dawn, concept artwork for Gold and Iron"
+      />
+      <img
+        className="games-gold-village"
+        src="https://raw.githubusercontent.com/QuayeDNA/Dave-s-Component-Playground/main/public/assets/gold-and-iron/coastal-village.png"
+        alt="Coastal village at sunset, concept artwork for Gold and Iron"
+        loading="lazy"
+      />
+      <span className="games-gold-art-label">THE GOLD COAST / TWO WORLDS</span>
     </div>
   )
 }
