@@ -89,6 +89,8 @@ export function About() {
       return
     }
 
+    element.classList.add('ax-motion-ready')
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -105,7 +107,10 @@ export function About() {
     )
 
     targets.forEach((target) => observer.observe(target))
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      element.classList.remove('ax-motion-ready')
+    }
   }, [])
 
   return (
