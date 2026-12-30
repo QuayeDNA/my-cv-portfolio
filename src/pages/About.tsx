@@ -116,7 +116,7 @@ export function About() {
       <div ref={root} className="ax">
         <header className="ax-intro">
           <div className="ax-intro-grid">
-            <p className="ax-intro-index" data-reveal>David Quaye<br />DNA-Studios<br />Accra, Ghana</p>
+            <p className="ax-intro-index" data-reveal>David Quaye <span aria-hidden="true">·</span> DNA-Studios <span aria-hidden="true">·</span> Accra, Ghana</p>
             <div className="ax-intro-copy" data-reveal>
               <h1>
                 I’m Dave. I make things for people to <span className="ax-highlight">use</span>.
