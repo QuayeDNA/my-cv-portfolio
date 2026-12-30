@@ -63,3 +63,10 @@
 .fx-create path{fill:none;stroke:var(--ax-red,#a82a2a);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
 /* 20 level up */
 .fx-level .fx-ch{translate:0 calc(var(--i) * -.05em)}
+
+/* Handhelds keep every effect, minus the per-frame filter, blend and reflow costs. */
+@media (max-width:767px),(pointer:coarse){
+  .fx-glitch::before,.fx-glitch::after{display:none}
+  .fx-flip{transition:none}
+  .fx-depth{text-shadow:.045em .045em 0 rgba(42,60,168,.5)}
+}

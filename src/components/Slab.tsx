@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import gsap from 'gsap'
 import type { SlabId } from './stage/config'
 import { MOBILE_QUERY, prefersReduced, useMedia } from '@/hooks/motion'
@@ -28,7 +28,18 @@ export function Slab({ id, index, title, blurb, active, ready, onSelect, art }: 
   const ref = useRef<HTMLElement>(null)
   const ctx = useRef<gsap.Context | null>(null)
   const mobile = useMedia(MOBILE_QUERY)
-  const live = active && ready
+  const [inView, setInView] = useState(false)
+  // Only let the open slab run its scene clock/autoplay while it is actually on screen.
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      root: el.closest('.sheet'),
+    })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const live = active && ready && inView
   const { scene, goTo, scenes, seconds } = useStage(id, live, ref)
 
   useLayoutEffect(() => {
@@ -75,7 +86,8 @@ export function Slab({ id, index, title, blurb, active, ready, onSelect, art }: 
 
   const onMove = (e: PointerEvent<HTMLElement>) => {
     const el = ref.current
-    if (!active || !el || prefersReduced()) return
+    // Touch drags scroll the sheet; don't run pointer parallax or layout reads for them.
+    if (e.pointerType !== 'mouse' || !active || !el || prefersReduced()) return
     const r = el.getBoundingClientRect()
     const px = (e.clientX - r.left) / r.width - 0.5
     const py = (e.clientY - r.top) / r.height - 0.5
@@ -84,9 +96,9 @@ export function Slab({ id, index, title, blurb, active, ready, onSelect, art }: 
       gsap.to(n, { xPercent: px * d, yPercent: py * d * 0.6, duration: 0.7, ease: 'power2.out', overwrite: 'auto' })
     })
   }
-  const onLeave = () => {
+  const onLeave = (e: PointerEvent<HTMLElement>) => {
     const el = ref.current
-    if (!el) return
+    if (e.pointerType !== 'mouse' || !el) return
     gsap.to(gsap.utils.toArray<HTMLElement>('[data-d]', el), { xPercent: 0, yPercent: 0, duration: 0.8, ease: 'power3.out' })
   }
 

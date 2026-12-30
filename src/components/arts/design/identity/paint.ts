@@ -1,13 +1,14 @@
+import { svgRefs } from '../../svgRefs'
 import { frameAt } from './script'
 
 /** Applies one frame of the identity script to the scene's data-r elements (both SVG layers). */
 export function paint(svg: ParentNode, t: number) {
   const f = frameAt(t)
-  const one = (id: string) => svg.querySelector<SVGElement>(`[data-r="${id}"]`)
+  const r = svgRefs(svg)
+  const one = (id: string) => r[id]?.[0]
   const set = (id: string, attr: string, v: string | number) => one(id)?.setAttribute(attr, String(v))
 
-  const grid = one('grid')
-  if (grid) grid.setAttribute('opacity', String(f.gridOpacity))
+  one('grid')?.setAttribute('opacity', String(f.gridOpacity))
   set('gridClip', 'width', f.gridClip)
 
   for (const id of ['c1', 'c2'] as const) {
@@ -16,9 +17,10 @@ export function paint(svg: ParentNode, t: number) {
     el?.setAttribute('opacity', String(f.guideOpacity))
   }
 
-  svg.querySelectorAll<SVGElement>('[data-r="swatch"]').forEach((el, i) => {
+  r.swatch?.forEach((el, i) => {
     const c = f.swatchCentres[i]
     const s = f.swatches[i]
+    if (!c || !s) return
     el.setAttribute('transform', `translate(${c.x} ${c.y}) scale(${s.s})`)
     el.setAttribute('opacity', String(s.o))
   })

@@ -22,7 +22,7 @@ const at = (list: number[], index: number) =>
   list[Math.min(index, list.length - 1)] ?? 0;
 
 /** Builds the brand reveal (skeleton draw, thicken, swell, square + ping) for one lockup. */
-export function buildReveal(root: HTMLElement, times: RevealTimes): gsap.core.Timeline {
+export function buildReveal(root: HTMLElement, times: RevealTimes, animateWeight = true): gsap.core.Timeline {
   const strokes = Array.from(root.querySelectorAll<SVGPathElement>("[data-skeleton]"));
   const mark = root.querySelector<SVGSVGElement>("[data-mark-svg]");
   const square = root.querySelector<SVGRectElement>("[data-square]") ?? undefined;
@@ -40,7 +40,7 @@ export function buildReveal(root: HTMLElement, times: RevealTimes): gsap.core.Ti
   if (square) gsap.set(square, { attr: SQUARE_SEED, opacity: 0 });
   if (ping) gsap.set(ping, { opacity: 0 });
   if (divider) gsap.set(divider, { scaleY: 0, transformOrigin: "center" });
-  if (chars.length) gsap.set(chars, { opacity: 0, fontWeight: 300 });
+  if (chars.length) gsap.set(chars, { opacity: 0, fontWeight: animateWeight ? 300 : 800 });
 
   const tl = gsap.timeline({ paused: true });
 
@@ -101,7 +101,7 @@ export function buildReveal(root: HTMLElement, times: RevealTimes): gsap.core.Ti
     );
   }
 
-  swell(tl, divider, chars, times.swellAt);
+  swell(tl, divider, chars, times.swellAt, animateWeight);
 
   tl.set({}, {}, times.total);
   return tl;

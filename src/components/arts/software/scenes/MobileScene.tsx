@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
 import { prefersReduced } from '@/hooks/motion'
+import { addSceneTicker } from '../../sceneTicker'
 import { paint } from '../mobile/paint'
 import { MobileView } from '../mobile/MobileView'
 import { DURATION, POSTER_T } from '../mobile/script'
@@ -18,12 +18,10 @@ export function MobileScene({ active }: { active: boolean }) {
       return
     }
     clock.current = 0
-    const tick = (_time: number, deltaMs: number) => {
-      clock.current = (clock.current + deltaMs / 1000) % DURATION
+    return addSceneTicker((dt) => {
+      clock.current = (clock.current + dt) % DURATION
       paint(el, clock.current)
-    }
-    gsap.ticker.add(tick)
-    return () => gsap.ticker.remove(tick)
+    })
   }, [active])
 
   return (

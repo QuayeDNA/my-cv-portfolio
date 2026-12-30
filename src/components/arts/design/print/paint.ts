@@ -1,9 +1,11 @@
+import { svgRefs } from '../../svgRefs'
 import { frameAt } from './script'
 
 /** Applies one frame of the print script to the SVG's data-r elements. */
 export function paint(svg: SVGSVGElement, t: number) {
   const f = frameAt(t)
-  const one = (id: string) => svg.querySelector<SVGElement>(`[data-r="${id}"]`)
+  const r = svgRefs(svg)
+  const one = (id: string) => r[id]?.[0]
 
   one('grid')?.setAttribute('opacity', String(f.gridOpacity))
 

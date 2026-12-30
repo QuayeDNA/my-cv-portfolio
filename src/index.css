@@ -104,7 +104,6 @@ button {
   border-radius: 14px 14px 0 0;
   background-color: var(--s);
   background-image: var(--tex);
-  background-attachment: fixed;
   font-size: 15px;
   font-weight: 600;
   transition: transform 0.16s;
@@ -130,7 +129,6 @@ button {
   height: var(--f);
   background-color: var(--s);
   background-image: var(--tex);
-  background-attachment: fixed;
   content: "";
 }
 
@@ -163,7 +161,6 @@ button {
   border-radius: var(--r);
   background-color: var(--s);
   background-image: var(--tex);
-  background-attachment: fixed;
   color: var(--c);
 }
 

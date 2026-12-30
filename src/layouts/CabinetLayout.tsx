@@ -3,7 +3,7 @@ import type { CSSProperties, KeyboardEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { prefersReduced } from '@/hooks/motion'
+import { isHandheld, prefersReduced } from '@/hooks/motion'
 import { useNav } from '@/lib/nav'
 import { SECTIONS, sectionIndex } from '@/lib/sections'
 import type { SectionContent } from '@/lib/sections'
@@ -19,7 +19,8 @@ export function CabinetLayout({ content }: { content: SectionContent }) {
 
   useLayoutEffect(() => {
     const sheet = sheetRef.current
-    if (!sheet || prefersReduced()) return
+    // Lenis only smooths wheel input; touch scrolling is already native, so don't run its loop on handhelds.
+    if (!sheet || prefersReduced() || isHandheld()) return
     gsap.registerPlugin(ScrollTrigger)
     const lenis = new Lenis({
       wrapper: sheet,

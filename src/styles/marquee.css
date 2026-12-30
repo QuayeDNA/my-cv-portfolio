@@ -13,3 +13,4 @@
 .mqx--path{inset:0}
 .mqx-svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .3rem .8rem rgba(0,0,0,.16))}
 .mqx-probe{visibility:hidden}
+@media (max-width:767px),(pointer:coarse){.mqx-svg{filter:none}}

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
 import { prefersReduced } from '@/hooks/motion'
+import { addSceneTicker } from '../../sceneTicker'
 import { paint } from '../identity/paint'
 import { IdentityView } from '../identity/IdentityView'
 import type { BrandLockupHandle } from '../identity/BrandLockup'
@@ -25,13 +25,11 @@ export function IdentityScene({ active }: { active: boolean }) {
       return
     }
     clock.current = 0
-    const tick = (_time: number, deltaMs: number) => {
-      clock.current = (clock.current + deltaMs / 1000) % DURATION
+    return addSceneTicker((dt) => {
+      clock.current = (clock.current + dt) % DURATION
       paint(root, clock.current)
       lock.current?.seek(clock.current)
-    }
-    gsap.ticker.add(tick)
-    return () => gsap.ticker.remove(tick)
+    })
   }, [active])
 
   return (

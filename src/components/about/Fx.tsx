@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { isHandheld } from '@/hooks/motion'
 import '@/styles/fx.css'
 
 /**
@@ -65,7 +66,12 @@ export function Simple({ children }: { children: ReactNode }) {
 /* 3 Focus  pulls into focus as it scrolls up */
 export function Focus({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null)
-  useFx(ref, (el, scroller) => { gsap.fromTo(el, { filter: 'blur(14px)', opacity: 0.35, scale: 1.06 }, { filter: 'blur(0px)', opacity: 1, scale: 1, ease: 'none', scrollTrigger: scrub(el, scroller, 'top 90%', 'top 58%') }) })
+  useFx(ref, (el, scroller) => {
+    const st = scrub(el, scroller, 'top 90%', 'top 58%')
+    // a per-frame blur is too costly to paint on phones; opacity + scale still pull focus
+    if (isHandheld()) { gsap.fromTo(el, { opacity: 0.35, scale: 1.06 }, { opacity: 1, scale: 1, ease: 'none', scrollTrigger: st }); return }
+    gsap.fromTo(el, { filter: 'blur(14px)', opacity: 0.35, scale: 1.06 }, { filter: 'blur(0px)', opacity: 1, scale: 1, ease: 'none', scrollTrigger: st })
+  })
   return <span ref={ref} className="fx fx-focus" data-fx="focus">{children}</span>
 }
 
@@ -132,9 +138,11 @@ export function Flip({ items }: { items: string[] }) {
   const ref = useRef<HTMLSpanElement>(null)
   useFx(ref, (el, scroller) => {
     const els = gsap.utils.toArray<HTMLElement>('.fx-fl', el)
+    const handheld = isHandheld()
     let cur = 0
     gsap.set(els.slice(1), { opacity: 0, rotationX: 90 })
-    const fit = (i: number) => { el.style.width = `${els[i].getBoundingClientRect().width}px` }
+    // sizing the box to the visible word reflows every switch; on phones the grid keeps the widest word's width
+    const fit = (i: number) => { if (!handheld) el.style.width = `${els[i].getBoundingClientRect().width}px` }
     fit(0)
     const step = () => {
       const nxt = (cur + 1) % els.length
@@ -158,7 +166,7 @@ export function Flip({ items }: { items: string[] }) {
 export function Wavy({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   useFx(ref, (el, scroller) => {
-    const tw = gsap.to(chars(el), { y: '-0.14em', duration: 0.55, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.09, paused: true })
+    const tw = gsap.fromTo(chars(el), { y: '0em' }, { y: '-0.14em', duration: 0.55, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.09, paused: true })
     ScrollTrigger.create({ trigger: el, scroller, start: 'top 95%', end: 'bottom 5%', onToggle: (s) => tw.paused(!s.isActive) })
   })
   return <span ref={ref} className="fx fx-wavy" data-fx="wavy"><Letters text={text} /></span>
@@ -169,8 +177,8 @@ export function Split({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   useFx(ref, (el, scroller) => {
     const st = scrub(el, scroller, 'top 90%', 'top 58%')
-    gsap.fromTo(el.querySelector('.fx-a'), { y: '-0.5em', x: '-0.04em' }, { y: 0, x: 0, ease: 'none', scrollTrigger: st })
-    gsap.fromTo(el.querySelector('.fx-b'), { y: '0.5em', x: '0.04em' }, { y: 0, x: 0, ease: 'none', scrollTrigger: st })
+    gsap.fromTo(el.querySelector('.fx-a'), { y: '-0.5em', x: '-0.04em' }, { y: '0em', x: '0em', ease: 'none', scrollTrigger: st })
+    gsap.fromTo(el.querySelector('.fx-b'), { y: '0.5em', x: '0.04em' }, { y: '0em', x: '0em', ease: 'none', scrollTrigger: st })
   })
   return <span ref={ref} className="fx fx-split" data-fx="split"><span className="ax-sr">{text}</span><span className="fx-a" aria-hidden="true">{text}</span><span className="fx-b" aria-hidden="true">{text}</span></span>
 }
@@ -179,6 +187,8 @@ export function Split({ text }: { text: string }) {
 export function Depth({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null)
   useFx(ref, (el, scroller) => {
+    // the six-shadow extrusion repaints the glyphs every scroll frame; phones get one fixed shadow (fx.css)
+    if (isHandheld()) return
     const o = { d: 0 }
     const paint = () => { el.style.textShadow = Array.from({ length: 6 }, (_, i) => `${((i + 1) * o.d * 0.0085).toFixed(4)}em ${((i + 1) * o.d * 0.0085).toFixed(4)}em 0 hsl(231 ${58 - i * 2}% ${52 - i * 3}%)`).join(',') }
     paint()
@@ -208,7 +218,7 @@ export function CodeTag({ children }: { children: ReactNode }) {
 /* 16 Bounce  letters drop in and bounce */
 export function Bounce({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null)
-  useFx(ref, (el, scroller) => { gsap.fromTo(chars(el), { y: '-1.3em', opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'bounce.out', stagger: 0.07, scrollTrigger: on(el, scroller, 'top 82%') }) })
+  useFx(ref, (el, scroller) => { gsap.fromTo(chars(el), { y: '-1.3em', opacity: 0 }, { y: '0em', opacity: 1, duration: 0.9, ease: 'bounce.out', stagger: 0.07, scrollTrigger: on(el, scroller, 'top 82%') }) })
   return <span ref={ref} className="fx fx-bounce" data-fx="bounce"><Letters text={text} /></span>
 }
 
@@ -253,6 +263,6 @@ export function Create({ children }: { children: ReactNode }) {
 /* 20 LEVEL UP  letters climb a staircase (the stair is a permanent CSS offset; GSAP animates the climb on top) */
 export function LevelUp({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null)
-  useFx(ref, (el, scroller) => { gsap.fromTo(chars(el), { y: '0.7em', opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'back.out(2.2)', stagger: 0.05, scrollTrigger: on(el, scroller, 'top 88%') }) })
+  useFx(ref, (el, scroller) => { gsap.fromTo(chars(el), { y: '0.7em', opacity: 0 }, { y: '0em', opacity: 1, duration: 0.6, ease: 'back.out(2.2)', stagger: 0.05, scrollTrigger: on(el, scroller, 'top 88%') }) })
   return <span ref={ref} className="fx fx-level" data-fx="levelup"><Letters text={text} /></span>
 }

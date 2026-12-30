@@ -1,12 +1,15 @@
+import { svgRefs } from '../../svgRefs'
 import { frameAt } from './script'
 
 /** Applies one frame of the social script to the SVG's data-r elements. */
 export function paint(svg: SVGSVGElement, t: number) {
   const f = frameAt(t)
-  const one = (id: string) => svg.querySelector<SVGElement>(`[data-r="${id}"]`)
+  const r = svgRefs(svg)
+  const one = (id: string) => r[id]?.[0]
+  const set = (id: string, attr: string, v: string | number) => one(id)?.setAttribute(attr, String(v))
 
-  one('bgClip')?.setAttribute('width', String(f.bgW))
-  one('dots')?.setAttribute('opacity', String(f.dots))
+  set('bgClip', 'width', f.bgW)
+  set('dots', 'opacity', f.dots)
 
   const photo = one('photo')
   if (photo) {
@@ -14,8 +17,8 @@ export function paint(svg: SVGSVGElement, t: number) {
     photo.setAttribute('transform', `translate(20 ${13 + f.photo.y}) rotate(${f.photo.rot}) scale(${f.photo.scale}) translate(-20 -13)`)
   }
 
-  one('line0')?.setAttribute('transform', `translate(0 ${f.lines[0].dy})`)
-  one('line1')?.setAttribute('transform', `translate(0 ${f.lines[1].dy})`)
+  set('line0', 'transform', `translate(0 ${f.lines[0].dy})`)
+  set('line1', 'transform', `translate(0 ${f.lines[1].dy})`)
 
   const badge = one('badge')
   if (badge) {
@@ -23,7 +26,7 @@ export function paint(svg: SVGSVGElement, t: number) {
     badge.setAttribute('transform', `translate(29 8) scale(${f.badge.scale})`)
   }
 
-  one('sel')?.setAttribute('opacity', String(f.sel))
+  set('sel', 'opacity', f.sel)
 
   const shadow = one('shadow')
   if (shadow) {
@@ -31,7 +34,7 @@ export function paint(svg: SVGSVGElement, t: number) {
     shadow.setAttribute('opacity', String(f.shadow.opacity))
   }
 
-  one('main')?.setAttribute('transform', `translate(${f.main.tx} ${f.main.ty}) scale(${f.main.s})`)
+  set('main', 'transform', `translate(${f.main.tx} ${f.main.ty}) scale(${f.main.s})`)
 
   const story = one('story')
   if (story) {
@@ -44,7 +47,7 @@ export function paint(svg: SVGSVGElement, t: number) {
     banner.setAttribute('transform', `translate(${f.banner.dx} ${f.banner.dy})`)
   }
 
-  for (let i = 0; i < 3; i++) one(`label${i}`)?.setAttribute('opacity', String(f.labels[i].opacity))
+  for (let i = 0; i < 3; i++) set(`label${i}`, 'opacity', f.labels[i].opacity)
 
   const cursor = one('cursor')
   if (cursor) {

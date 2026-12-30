@@ -96,7 +96,8 @@ export function swell(
   tl: gsap.core.Timeline,
   divider: HTMLElement | undefined,
   chars: HTMLElement[],
-  at: number
+  at: number,
+  animateWeight = true
 ) {
   if (divider) {
     tl.to(
@@ -116,7 +117,9 @@ export function swell(
       chars,
       {
         opacity: 1,
-        fontWeight: 800,
+        // Re-flowing 12 variable-font glyphs every frame is costly on phones; there the
+        // wordmark settles at its display weight and only fades/swells in opacity.
+        ...(animateWeight ? { fontWeight: 800 } : null),
         duration: MOTION.swell.letters,
         ease: easeOut,
         stagger: MOTION.swell.stagger,

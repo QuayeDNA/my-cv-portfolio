@@ -5,6 +5,7 @@ import '@/styles/about.css'
 import { Scribble, Words } from '@/components/about/Kinetic'
 import { Bounce, Boom, Cheap, CodeTag, Counter, Create, Decode, Depth, FillWord, Flip, Focus, Glitch, Highlight, LevelUp, Pop, Simple, Space, Split, Typewriter, Wavy } from '@/components/about/Fx'
 import { Marquee } from '@/components/Marquee'
+import { MOBILE_QUERY, isHandheld } from '@/hooks/motion'
 
 const prefersReduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -43,24 +44,34 @@ export function About() {
     gsap.registerPlugin(ScrollTrigger)
     const scroller = (el.closest('.sheet') as HTMLElement | null) ?? undefined
     const all = <T extends Element>(sel: string) => gsap.utils.toArray<T>(sel, el)
+    const handheld = isHandheld()
+    const narrow = window.matchMedia(MOBILE_QUERY).matches
 
     const ctx = gsap.context(() => {
       const near = (pos: string) => `clamp(${pos})` // keeps an END (or a one-shot start) reachable at the very end of the scroll range
 
-      // every paragraph: words rise and brighten one by one as you read (do not clamp the START of a scrubbed range)
-      all<HTMLElement>('[data-ax="words"]').forEach((p) =>
+      // every paragraph brightens as you read. On handhelds one tween per paragraph replaces the per-word
+      // stagger: the staggered words force a tween and style write for every word on every scroll frame.
+      all<HTMLElement>('[data-ax="words"]').forEach((p) => {
+        if (handheld) {
+          gsap.fromTo(p, { opacity: 0.32, y: 18 }, {
+            opacity: 1, y: 0, ease: 'none',
+            scrollTrigger: { trigger: p, scroller, start: 'top 92%', end: near('top 64%'), scrub: true },
+          })
+          return
+        }
         gsap.fromTo(p.querySelectorAll(':scope > .ax-w'), { opacity: 0.16, y: '0.25em' }, {
-          opacity: 1, y: 0, ease: 'none', stagger: { each: 0.08 },
+          opacity: 1, y: '0em', ease: 'none', stagger: { each: 0.08 },
           scrollTrigger: { trigger: p, scroller, start: 'top 92%', end: near('top 50%'), scrub: true },
-        }),
-      )
+        })
+      })
 
       // beat 1 is the first thing on screen: wipe the headline in and lift the subline on mount
       const headline = el.querySelector<HTMLElement>('[data-intro="headline"]')
       const sub = el.querySelector<HTMLElement>('[data-intro="sub"]')
       if (headline && sub) {
         gsap.timeline({ defaults: { ease: 'power3.out' } })
-          .fromTo(headline, { clipPath: 'inset(0% 0% 100% 0%)', y: '0.14em' }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 0.95, ease: 'power4.out', onComplete: () => gsap.set(headline, { clearProps: 'clipPath,y' }) }, 0.15)
+          .fromTo(headline, { clipPath: 'inset(0% 0% 100% 0%)', y: '0.14em' }, { clipPath: 'inset(0% 0% 0% 0%)', y: '0em', duration: 0.95, ease: 'power4.out', onComplete: () => gsap.set(headline, { clearProps: 'clipPath,y' }) }, 0.15)
           .fromTo(sub, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.65 }, 0.6)
       }
 
@@ -78,7 +89,8 @@ export function About() {
       }
 
       // the short version: the path draws and each stop pops just as the line reaches it
-      const trailPath = el.querySelector<SVGPathElement>('.ax-trail path')
+      // small screens hide the drawn path and stack the stops, so there is nothing to scrub there
+      const trailPath = narrow ? null : el.querySelector<SVGPathElement>('.ax-trail path')
       const stops = all<HTMLElement>('.ax-stop')
       if (trailPath) {
         const total = trailPath.getTotalLength()
@@ -92,8 +104,8 @@ export function About() {
         })
       }
 
-      // decoration drifts at its own speed (parallax)
-      all<HTMLElement>('[data-speed]').forEach((d) => gsap.to(d, { y: () => -Number(d.dataset.speed) * 260, ease: 'none', scrollTrigger: { trigger: el, scroller, start: 'top top', end: 'bottom bottom', scrub: true } }))
+      // decoration drifts at its own speed (parallax); hidden on small screens
+      if (!narrow) all<HTMLElement>('[data-speed]').forEach((d) => gsap.to(d, { y: () => -Number(d.dataset.speed) * 260, ease: 'none', scrollTrigger: { trigger: el, scroller, start: 'top top', end: 'bottom bottom', scrub: true } }))
     }, el)
 
     // recalibrate when fonts load and whenever the page changes size (e.g. the tab goes from hidden to visible)

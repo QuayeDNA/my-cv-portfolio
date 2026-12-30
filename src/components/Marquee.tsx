@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import '@/styles/marquee.css'
 import { subscribe } from '@/components/core/engine'
+import { HANDHELD_QUERY, useMedia } from '@/hooks/motion'
 
 export type MarqueeProps = {
   /** band colour (was --ms) */
@@ -44,14 +45,14 @@ const prefersReduced = () => typeof window !== 'undefined' && window.matchMedia(
 const mod = (a: number, p: number) => ((a % p) + p) % p
 
 /** Drives `apply(offset)` every frame while the band is on screen. Reduced motion: one static frame. */
-function useMotion(host: RefObject<Element | null>, speed: number, direction: 1 | -1, reactive: MarqueeProps['reactive'], apply: (offset: number) => void) {
+function useMotion(host: RefObject<Element | null>, speed: number, direction: 1 | -1, reactive: MarqueeProps['reactive'], apply: (offset: number) => void, animate = true) {
   const applyRef = useRef(apply)
   applyRef.current = apply
   useEffect(() => {
     const el = host.current
     if (!el) return
     applyRef.current(0)
-    if (prefersReduced()) return
+    if (prefersReduced() || !animate) return
     let off = 0
     let unsub: (() => void) | null = null
     const run = () => {
@@ -67,7 +68,7 @@ function useMotion(host: RefObject<Element | null>, speed: number, direction: 1 
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? run() : stop()), { rootMargin: '200px' })
     io.observe(el)
     return () => { io.disconnect(); stop() }
-  }, [host, speed, direction, reactive])
+  }, [host, speed, direction, reactive, animate])
 }
 
 function LineBand({ stock, ink, text, sep = '+', angle = 0, at = '50%', size = '3.2rem', speed = 70, direction = 1, reactive = 'boost', z = 1, className, style }: MarqueeProps) {
@@ -123,6 +124,9 @@ function PathBand({ stock, ink, text, sep = '+', shape, inset = 0, radius = 56, 
   const [box, setBox] = useState({ w: 0, h: 0 })
   const [fit, setFit] = useState({ unit: 0, n: 4 })
   const unitRef = useRef(1)
+  // Moving SVG text along a path forces a text layout every frame. On phones/tablets the ribbon
+  // stays as a still frame; straight line bands still ride the shared transform loop.
+  const handheld = useMedia(HANDHELD_QUERY)
 
   useLayoutEffect(() => {
     const h = host.current
@@ -163,7 +167,7 @@ function PathBand({ stock, ink, text, sep = '+', shape, inset = 0, radius = 56, 
   useMotion(host, speed, direction, reactive, (off) => {
     // text starts one repeat early and slides forward, so the loop point is invisible
     tp.current?.setAttribute('startOffset', String(-unitRef.current + mod(off, unitRef.current)))
-  })
+  }, !handheld)
 
   return (
     <div ref={host} className={`mqx mqx--path ${className ?? ''}`} aria-hidden="true" style={{ '--z': z, ...style } as CSSProperties}>

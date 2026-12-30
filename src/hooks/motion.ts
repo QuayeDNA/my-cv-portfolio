@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
 
 export const MOBILE_QUERY = '(max-width: 767px)'
+/** Narrow viewport or touch-first device: used to skip or thin expensive per-frame work. */
+export const HANDHELD_QUERY = `${MOBILE_QUERY}, (pointer: coarse)`
+
+export const isHandheld = () =>
+  typeof window !== 'undefined' && window.matchMedia(HANDHELD_QUERY).matches
 
 export const prefersReduced = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches

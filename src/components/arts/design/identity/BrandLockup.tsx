@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react'
 import { AnimatedWordmark } from '@/components/brand/AnimatedWordmark'
 import { buildReveal, type RevealTimes } from '@/components/brand/reveal'
+import { isHandheld } from '@/hooks/motion'
 import { clamp01 } from '../../ease'
 import { DURATION, POSTER_T, frameAt } from './script'
 
@@ -27,7 +28,7 @@ export function BrandLockup({ lockRef }: { lockRef: RefObject<BrandLockupHandle 
   useLayoutEffect(() => {
     const el = inner.current
     if (!el) return
-    const tl = buildReveal(el, TIMES)
+    const tl = buildReveal(el, TIMES, !isHandheld())
     tl.progress(POSTER_T / DURATION)
     lockRef.current = {
       seek(t: number) {
