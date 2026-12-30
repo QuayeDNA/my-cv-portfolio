@@ -3,73 +3,70 @@ import '@/styles/about.css'
 
 const practices = [
   {
-    number: '01',
     name: 'Software',
-    note: 'Web and mobile products, APIs, and the systems that make them dependable.',
-    detail: 'React · TypeScript · Node · Kotlin',
+    note: 'I build web and mobile products, APIs, and the systems behind them. The work should be useful, dependable, and straightforward to live with.',
   },
   {
-    number: '02',
     name: 'Design',
-    note: 'Interfaces and visual identities shaped around the people who use them.',
-    detail: 'Product UI · UX · Brand identity',
+    note: 'I shape interfaces and visual identities, paying attention to how something works just as much as how it looks.',
   },
   {
-    number: '03',
     name: 'Games',
-    note: 'Playable worlds, mechanics, and small experiments built with curiosity.',
-    detail: 'Godot · Unity · Pixel art',
+    note: 'I make games and explore the worlds around them — from mechanics and interaction to visual direction and pixel art.',
   },
 ]
 
 const principles = [
   {
-    number: '01',
-    title: 'Subtract first.',
-    note: 'The best solution is often the one that asks less of the person using it.',
+    title: 'Start with the person.',
+    note: 'Understand what someone needs to do before deciding what to build.',
   },
   {
-    number: '02',
-    title: 'Make the moment trustworthy.',
-    note: 'A confirmation should mean something. A button should do what it says.',
+    title: 'Make it clear.',
+    note: 'Remove anything that gets between a person and the thing they came to do.',
   },
   {
-    number: '03',
-    title: 'Own the seam.',
-    note: 'Design and code are not separate phases. The decisions between them matter.',
+    title: 'Stay with the details.',
+    note: 'The work is not finished at handoff. Design decisions and implementation decisions belong in the same conversation.',
   },
 ]
 
 const milestones = [
   {
-    date: '2019—20',
+    date: '2019–2020',
     title: 'Graphic design teaching assistant',
     place: 'Kids Seminar Program',
-    note: 'Taught children design fundamentals using Adobe tools.',
+    note: 'Taught children the fundamentals of graphic design using Adobe tools.',
   },
   {
-    date: '2021—24',
-    title: 'Information Technology',
+    date: '2021–2024',
+    title: 'HND, Information Technology',
     place: 'Takoradi Technical University',
-    note: 'HND in IT · Second Class Upper.',
+    note: 'Completed with Second Class Upper.',
   },
   {
-    date: '2022',
+    date: 'Aug–Nov 2022',
     title: 'Teaching assistant · Internship',
     place: 'IPMC, Accra',
-    note: 'Supported React and Node.js lessons, code reviews, and debugging.',
+    note: 'Supported React and Node.js lessons, code reviews, and debugging sessions.',
   },
   {
-    date: '2024—25',
+    date: 'Oct 2024–Sep 2025',
     title: 'Frontend developer',
     place: 'AmaliTech Ghana',
-    note: 'Built production interfaces with Angular, React, and CMS platforms.',
+    note: 'Built production interfaces with Angular, React, and content management platforms.',
   },
   {
-    date: '2025—now',
-    title: 'Independent full-stack developer',
+    date: '2025',
+    title: 'B.Tech, Information Technology',
+    place: 'Takoradi Technical University',
+    note: 'Completed the bachelor’s degree in Information Technology.',
+  },
+  {
+    date: 'Sep 2025–now',
+    title: 'Independent developer',
     place: 'DNA-Studios',
-    note: 'Taking products from interface and implementation through deployment.',
+    note: 'Building web, mobile, and client products from interface design through implementation and deployment.',
   },
 ]
 
@@ -80,15 +77,15 @@ export function About() {
     const element = root.current
     if (!element) return
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const sheet = element.closest('.sheet') as HTMLElement | null
     const targets = element.querySelectorAll<HTMLElement>('[data-reveal]')
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     if (reduced || !('IntersectionObserver' in window)) {
       targets.forEach((target) => target.classList.add('is-visible'))
       return
     }
 
+    const sheet = element.closest('.sheet') as HTMLElement | null
     element.classList.add('ax-motion-ready')
 
     const observer = new IntersectionObserver(
@@ -101,12 +98,13 @@ export function About() {
       },
       {
         root: sheet,
-        rootMargin: '0px 0px -8% 0px',
-        threshold: 0.12,
+        rootMargin: '0px 0px -64px 0px',
+        threshold: 0.08,
       },
     )
 
     targets.forEach((target) => observer.observe(target))
+
     return () => {
       observer.disconnect()
       element.classList.remove('ax-motion-ready')
@@ -117,49 +115,31 @@ export function About() {
     <section id="about" className="pg on">
       <div ref={root} className="ax">
         <header className="ax-intro">
-          <div className="ax-eyebrow" data-reveal>
-            <span className="ax-blue-dot" />
-            A little about me
-            <span className="ax-location">Accra, Ghana · Working everywhere</span>
-          </div>
-
           <div className="ax-intro-grid">
-            <p className="ax-intro-index" data-reveal>01 / THE PERSON</p>
+            <p className="ax-intro-index" data-reveal>David Quaye<br />DNA-Studios<br />Accra, Ghana</p>
             <div className="ax-intro-copy" data-reveal>
               <h1>
-                I’m Dave. I work where <span className="ax-highlight">design</span> and
-                technology meet.
+                I’m Dave. I make things for people to <span className="ax-highlight">use</span>.
               </h1>
               <p className="ax-lede">
-                I build software, shape visual identities, and make games. I like
-                understanding the problem, making the important decisions, and
-                carrying the work through to something people can actually use.
+                That means software, visual identities, and games. I like getting
+                close to a problem, working out what matters, and staying involved
+                until the result works in the real world.
               </p>
             </div>
-          </div>
-
-          <div className="ax-intro-foot" data-reveal>
-            <span>David Quaye</span>
-            <span>Independent developer & designer</span>
-            <span>DNA-Studios</span>
           </div>
         </header>
 
         <section className="ax-section ax-practice-section" aria-labelledby="ax-practice-title">
           <div className="ax-section-head" data-reveal>
-            <p className="ax-index">02 / THE PRACTICE</p>
-            <h2 id="ax-practice-title">Three disciplines.<br />One way of thinking.</h2>
+            <h2 id="ax-practice-title">What I spend my time making.</h2>
           </div>
 
           <div className="ax-practices">
             {practices.map((practice) => (
-              <article className="ax-practice" key={practice.number} data-reveal>
-                <span className="ax-practice-number">{practice.number}</span>
-                <div className="ax-practice-main">
-                  <h3>{practice.name}<span className="ax-practice-period">.</span></h3>
-                  <p>{practice.note}</p>
-                </div>
-                <span className="ax-practice-detail">{practice.detail}</span>
+              <article className="ax-practice" key={practice.name} data-reveal>
+                <h3>{practice.name}</h3>
+                <p>{practice.note}</p>
               </article>
             ))}
           </div>
@@ -167,32 +147,27 @@ export function About() {
 
         <section className="ax-section ax-thinking" aria-labelledby="ax-thinking-title">
           <div className="ax-section-head" data-reveal>
-            <p className="ax-index">03 / THE APPROACH</p>
-            <h2 id="ax-thinking-title">The tool has to<br />earn its place.</h2>
+            <h2 id="ax-thinking-title">How I approach the work.</h2>
           </div>
 
           <div className="ax-thinking-copy" data-reveal>
             <p>
-              I start with the person using the thing. What are they trying to do?
-              What is getting in their way? What does the moment need — and what
-              can be left out?
+              I start by understanding what someone is trying to do and where
+              things become difficult. That usually tells me more than choosing
+              a tool or a visual style too early.
             </p>
             <p>
-              Working across design and engineering keeps those questions close
-              to the decisions that answer them. There is less lost in handoff,
-              and fewer gaps between what a product promises and what it does.
+              Moving between design and engineering lets me carry those decisions
+              through. I can think about the experience and the implementation
+              together, rather than treating one as a handoff to the other.
             </p>
           </div>
 
           <ol className="ax-principles">
             {principles.map((principle) => (
-              <li key={principle.number} data-reveal>
-                <span className="ax-principle-number">{principle.number}</span>
-                <div>
-                  <h3>{principle.title}</h3>
-                  <p>{principle.note}</p>
-                </div>
-                <span className="ax-principle-mark" aria-hidden="true">↗</span>
+              <li key={principle.title} data-reveal>
+                <h3>{principle.title}</h3>
+                <p>{principle.note}</p>
               </li>
             ))}
           </ol>
@@ -200,14 +175,13 @@ export function About() {
 
         <section className="ax-section ax-history" aria-labelledby="ax-history-title">
           <div className="ax-section-head" data-reveal>
-            <p className="ax-index">04 / THE SHORT VERSION</p>
-            <h2 id="ax-history-title">A few steps<br />along the way.</h2>
+            <h2 id="ax-history-title">How I got here.</h2>
           </div>
 
           <ol className="ax-timeline">
             {milestones.map((milestone) => (
               <li className="ax-milestone" key={milestone.date + milestone.place} data-reveal>
-                <span className="ax-milestone-date">{milestone.date}</span>
+                <time className="ax-milestone-date">{milestone.date}</time>
                 <div className="ax-milestone-copy">
                   <h3>{milestone.title}</h3>
                   <p className="ax-milestone-place">{milestone.place}</p>
@@ -219,13 +193,8 @@ export function About() {
         </section>
 
         <footer className="ax-closing" data-reveal>
-          <p className="ax-index">05 / THE POINT</p>
           <h2>I’d rather ship a little that <span>works</span> than a lot that doesn’t.</h2>
-          <div className="ax-closing-foot">
-            <span>Rooted in Accra.</span>
-            <span>Open to good work, wherever it is.</span>
-            <span>DNA-Studios ↗</span>
-          </div>
+          <p>Rooted in Accra. Open to good work, wherever it is.</p>
         </footer>
       </div>
     </section>
