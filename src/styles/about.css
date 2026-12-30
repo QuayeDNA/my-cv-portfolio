@@ -1,91 +1,461 @@
-/* About page. All classes are prefixed ax-. Colours come from the sheet (pink) and the site's palette;
-   change --ax-ink / --ax-blue etc. here. Fonts come from the site's theme vars (Funnel Display + hand font). */
-.ax{--ax-ink:#2a1620;--ax-blue:#2a3ca8;--ax-amber:#f2c94c;--ax-green:#1f5d3a;--ax-red:#a82a2a;--ax-pad:clamp(1.25rem,6vw,6rem);
-  position:relative;overflow:hidden;color:var(--ax-ink);font-family:var(--font-display,"Funnel Display",system-ui,sans-serif);
-  margin-inline:calc(var(--p) * -1);
-  padding:clamp(2rem,8vh,5rem) calc(var(--ax-pad) + var(--p)) clamp(5rem,14vh,9rem)}
-.ax-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ax-hand{font-family:var(--font-hand,"Segoe Script","Bradley Hand",cursive);font-weight:400}
-
-/* beats: each one is a screen of its own, offset differently so it never reads as one vertical column */
-.ax-b2{padding-left:clamp(0rem,12vw,14rem)}
-.ax-b4{padding-left:clamp(0rem,6vw,8rem)}
-.ax-b7{align-items:center;text-align:center}
-.ax-b8{min-height:auto;margin-bottom:0}
-
-/* type scale */
-.ax-big{margin:0;font-size:clamp(2.1rem,6.2vw,5.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:600;max-width:17em}
-.ax-mid{margin:0;font-size:clamp(1.25rem,2.6vw,2.2rem);line-height:1.25;letter-spacing:-.02em;font-weight:500;max-width:30em}
-
-/* hand-drawn marks (revealed with clip-path, so they stretch to any word) */
-.ax-sc{position:relative}
-.ax-sc svg{position:absolute;overflow:visible;pointer-events:none}
-.ax-sc path{fill:none;stroke:var(--ax-red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.ax-sc--underline svg{left:-3%;bottom:-.12em;width:106%;height:.32em}
-.ax-sc--strike svg{left:-4%;top:38%;width:108%;height:.3em}
-.ax-sc--circle svg{left:-8%;top:-20%;width:116%;height:140%}
-.ax-sc--box svg{left:-6%;top:-12%;width:112%;height:124%}
-.ax-sc--stitch svg{left:0;bottom:-.1em;width:100%;height:.16em}
-.ax-sc--stitch path{stroke:var(--ax-blue);stroke-dasharray:6 7;stroke-width:3}
-.ax-sc--circle path{stroke:var(--ax-blue)}
-.ax-sc--box path{stroke:var(--ax-green)}
-
-/* beat 2: a racetrack ribbon (the "lane") around the headline; the second line drops out of it */
-.ax-b2{padding:clamp(4.5rem,11vh,7rem) clamp(3rem,8vw,8rem)}
-.ax-lane{position:relative;z-index:3}
-.ax-pop{display:inline-block;margin-top:.12em;font-size:clamp(2.1rem,6.2vw,5.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:600;color:var(--ax-blue);transform-origin:left bottom;-webkit-text-stroke:1px rgba(255,250,240,.6)}
-
-/* crossing bands between the quote and the closing line */
-.ax-cross{position:relative;height:clamp(12rem,30vh,18rem);margin:clamp(1rem,4vh,3rem) calc((var(--ax-pad) + var(--p)) * -1);overflow:hidden}
-
-/* beat 3: practices as a staircase of outlined words that fill in as they pass the middle of the screen */
-.ax-practices{list-style:none;margin:clamp(2rem,6vh,4rem) 0 0;padding:0;display:grid;gap:clamp(1.5rem,4vh,3rem)}
-.ax-prac{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-items:end}
-.ax-prac:nth-child(2){padding-left:clamp(0rem,9vw,12rem)}.ax-prac:nth-child(3){padding-left:clamp(0rem,18vw,24rem)}
-.ax-idx{font-family:var(--font-hand,"Segoe Script","Bradley Hand",cursive);font-size:clamp(1rem,1.6vw,1.4rem);align-self:start;padding-top:.6em}
-.ax-pnote{grid-column:2;margin:.4rem 0 0;max-width:28ch;font-size:clamp(.95rem,1.25vw,1.1rem);line-height:1.45;font-weight:500}
-
-.ax-ch{display:inline-block;white-space:pre}
-
-/* beat 6: the short version, a path with three stops (stacked list on small screens) */
-.ax-b6{min-height:auto}
-.ax-trail{position:relative;width:100%;aspect-ratio:5/1;margin:1rem 0 4rem}
-.ax-trail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ax-trail path{fill:none;stroke:var(--ax-ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
-.ax-stop{position:absolute;translate:-50% -50%}
-.ax-stop i{display:block;width:clamp(.8rem,1.4vw,1.1rem);height:clamp(.8rem,1.4vw,1.1rem);border-radius:50%;background:var(--ax-blue);box-shadow:0 0 0 4px var(--ax-bg,#d9958e),0 0 0 6px var(--ax-ink)}
-.ax-stop div{position:absolute;top:1.6rem;left:50%;translate:-50% 0;width:max-content;max-width:16rem;text-align:center;font-size:clamp(.9rem,1.2vw,1.05rem);line-height:1.3}
-.ax-stop b{display:block;font-size:1.15em;letter-spacing:-.01em}
-.ax-stop:first-of-type div{left:0;translate:0 0;text-align:left}
-.ax-stop:last-of-type div{left:auto;right:0;translate:0 0;text-align:right}
-
-/* beat 7: the size of the words is the joke */
-.ax-quote .ax-big{max-width:15em}
-.ax-little{font-size:.5em;vertical-align:.18em}
-.ax-lot{font-size:1.5em;color:var(--ax-blue);letter-spacing:-.05em}
-
-/* decoration that drifts at its own speed */
-.ax-deco{position:absolute;pointer-events:none;color:var(--ax-ink);opacity:.4;z-index:0}
-.ax-deco svg{display:block;width:100%;height:auto;overflow:visible}
-.ax-deco path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-
-@media (max-width:767px){
-  .ax-deco{display:none}
-  .ax-b4{padding-inline:0}
-  .ax-b2{padding:4.6rem 3.5rem}
-  .ax-lane .ax-big,.ax-pop{font-size:clamp(1.7rem,8vw,3rem)}
-  .ax-prac:nth-child(n){padding-left:0}
-  .ax-prac{grid-template-columns:1fr}.ax-idx{padding:0}.ax-pnote{grid-column:1}
-  .ax-trail{aspect-ratio:auto;margin:1rem 0}
-  .ax-trail svg{display:none}
-  .ax-stop{position:relative;left:auto!important;top:auto!important;translate:none;display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.4rem}
-  .ax-stop i{flex:none;margin-top:.35rem}
-  .ax-stop div{position:static;translate:none!important;text-align:left!important;max-width:none}
+/* Editorial About page — deliberately quiet, with motion used only to pace reading. */
+.ax {
+  --ax-ink: #2a1620;
+  --ax-blue: #2f44b8;
+  --ax-yellow: #f2c94c;
+  --ax-muted: color-mix(in srgb, var(--ax-ink) 62%, transparent);
+  --ax-rule: color-mix(in srgb, var(--ax-ink) 24%, transparent);
+  --ax-pad: clamp(1.25rem, 6vw, 6rem);
+  position: relative;
+  overflow: hidden;
+  margin-inline: calc(var(--p) * -1);
+  padding: clamp(2.5rem, 7vw, 6.5rem) calc(var(--ax-pad) + var(--p)) clamp(3.5rem, 9vw, 8rem);
+  color: var(--ax-ink);
+  font-family: var(--font-display, "Funnel Display", system-ui, sans-serif);
 }
-@media (prefers-reduced-motion:reduce){.ax-deco{display:none}}
 
-.ax-mid .fx-count b{font-size:1.9em}
-.fx-space,.fx-wavy,.fx-bounce,.fx-level{white-space:nowrap}
+.ax p,
+.ax h1,
+.ax h2,
+.ax h3 {
+  margin-top: 0;
+}
 
-/* effect-driven words */
-.ax-quote .fx-pop{color:var(--ax-ink)}
+.ax-eyebrow,
+.ax-index,
+.ax-intro-index,
+.ax-intro-foot,
+.ax-practice-number,
+.ax-practice-detail,
+.ax-principle-number,
+.ax-milestone-date,
+.ax-closing-foot {
+  font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.ax-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--ax-rule);
+}
+
+.ax-blue-dot {
+  width: .55rem;
+  height: .55rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ax-blue);
+}
+
+.ax-location {
+  margin-left: auto;
+  color: var(--ax-muted);
+  text-align: right;
+}
+
+.ax-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(7rem, .34fr) minmax(0, 1.66fr);
+  gap: clamp(1.5rem, 5vw, 6rem);
+  padding-block: clamp(4rem, 10vw, 9rem) clamp(3rem, 7vw, 6rem);
+}
+
+.ax-intro-index,
+.ax-index {
+  margin-bottom: 0;
+  color: var(--ax-muted);
+}
+
+.ax-intro-copy {
+  max-width: 66rem;
+}
+
+.ax-intro-copy h1 {
+  max-width: 13ch;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(3rem, 8.4vw, 8.4rem);
+  font-weight: 650;
+  letter-spacing: -.075em;
+  line-height: .94;
+  text-wrap: balance;
+}
+
+.ax-highlight {
+  position: relative;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.ax-highlight::before {
+  position: absolute;
+  z-index: -1;
+  right: -.07em;
+  bottom: .04em;
+  left: -.07em;
+  height: .42em;
+  background: var(--ax-yellow);
+  content: "";
+}
+
+.ax-lede {
+  max-width: 39rem;
+  margin-bottom: 0;
+  color: var(--ax-muted);
+  font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.ax-intro-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ax-rule);
+}
+
+.ax-section {
+  display: grid;
+  grid-template-columns: minmax(11rem, .72fr) minmax(0, 1.28fr);
+  column-gap: clamp(1.5rem, 5vw, 6rem);
+  padding-block: clamp(4rem, 9vw, 8rem);
+  border-top: 1px solid var(--ax-rule);
+}
+
+.ax-section-head h2 {
+  margin: 1.3rem 0 0;
+  font-size: clamp(2.2rem, 4.5vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -.065em;
+  line-height: .98;
+  text-wrap: balance;
+}
+
+.ax-practices {
+  border-top: 1px solid var(--ax-ink);
+}
+
+.ax-practice {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: .5rem 1rem;
+  align-items: start;
+  padding: 1.35rem 0 1.5rem;
+  border-bottom: 1px solid var(--ax-rule);
+}
+
+.ax-practice-number {
+  padding-top: .55rem;
+  color: var(--ax-muted);
+}
+
+.ax-practice-main h3 {
+  margin-bottom: .45rem;
+  font-size: clamp(2.1rem, 4.3vw, 4.4rem);
+  font-weight: 600;
+  letter-spacing: -.065em;
+  line-height: .98;
+  transition: color .25s ease;
+}
+
+.ax-practice:hover .ax-practice-main h3 {
+  color: var(--ax-blue);
+}
+
+.ax-practice-period {
+  color: var(--ax-blue);
+}
+
+.ax-practice-main p {
+  max-width: 34rem;
+  margin-bottom: 0;
+  color: var(--ax-muted);
+  font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
+  font-size: .98rem;
+  line-height: 1.55;
+}
+
+.ax-practice-detail {
+  grid-column: 2;
+  color: var(--ax-muted);
+  font-size: .62rem;
+  letter-spacing: .08em;
+}
+
+.ax-thinking-copy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-self: end;
+  padding-bottom: 1.5rem;
+}
+
+.ax-thinking-copy p {
+  margin-bottom: 0;
+  font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
+  font-size: clamp(.98rem, 1.25vw, 1.1rem);
+  line-height: 1.7;
+}
+
+.ax-principles {
+  grid-column: 1 / -1;
+  margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ax-ink);
+  list-style: none;
+}
+
+.ax-principles li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 1.5rem;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--ax-rule);
+}
+
+.ax-principle-number {
+  padding-top: .55rem;
+  color: var(--ax-muted);
+}
+
+.ax-principles h3 {
+  margin-bottom: .35rem;
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+
+.ax-principles p {
+  max-width: 38rem;
+  margin-bottom: 0;
+  color: var(--ax-muted);
+  font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.ax-principle-mark {
+  padding-top: .35rem;
+  color: var(--ax-blue);
+  font-size: 1.2rem;
+  transition: transform .25s ease;
+}
+
+.ax-principles li:hover .ax-principle-mark {
+  transform: translate(3px, -3px);
+}
+
+.ax-history {
+  align-items: start;
+}
+
+.ax-timeline {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ax-ink);
+  list-style: none;
+}
+
+.ax-milestone {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, .42fr) minmax(0, 1.58fr);
+  gap: 1.25rem;
+  padding: 1.35rem 0 1.5rem;
+  border-bottom: 1px solid var(--ax-rule);
+}
+
+.ax-milestone-date {
+  padding-top: .35rem;
+  color: var(--ax-blue);
+  letter-spacing: .06em;
+}
+
+.ax-milestone-copy h3 {
+  margin-bottom: .25rem;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+.ax-milestone-place {
+  margin-bottom: .45rem;
+  font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.ax-milestone-note {
+  max-width: 36rem;
+  margin-bottom: 0;
+  color: var(--ax-muted);
+  font-family: var(--font-sans, "Funnel Sans", system-ui, sans-serif);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.ax-closing {
+  padding-top: clamp(3rem, 7vw, 6rem);
+  border-top: 1px solid var(--ax-ink);
+}
+
+.ax-closing h2 {
+  max-width: 16ch;
+  margin: 1.5rem 0 clamp(2.5rem, 6vw, 5rem);
+  font-size: clamp(2.8rem, 7.5vw, 7.4rem);
+  font-weight: 600;
+  letter-spacing: -.075em;
+  line-height: .96;
+  text-wrap: balance;
+}
+
+.ax-closing h2 span {
+  color: var(--ax-blue);
+}
+
+.ax-closing-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ax-rule);
+  color: var(--ax-muted);
+}
+
+.ax [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.ax.ax-motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .55s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+}
+
+.ax.ax-motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  .ax {
+    padding-top: 2rem;
+  }
+
+  .ax-location {
+    max-width: 12rem;
+  }
+
+  .ax-intro-grid,
+  .ax-section {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .ax-intro-grid {
+    padding-block: 3.5rem 2.5rem;
+  }
+
+  .ax-intro-copy h1 {
+    max-width: 11ch;
+    font-size: clamp(3.1rem, 13vw, 5.8rem);
+  }
+
+  .ax-intro-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ax-intro-foot span:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .ax-section {
+    padding-block: 3.5rem;
+  }
+
+  .ax-section-head h2 {
+    margin-top: .8rem;
+  }
+
+  .ax-thinking-copy {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .ax-principles {
+    margin-top: 2rem;
+  }
+
+  .ax-milestone {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  .ax-closing {
+    padding-top: 3rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .ax {
+    --ax-pad: 1rem;
+  }
+
+  .ax-eyebrow {
+    align-items: flex-start;
+    font-size: .62rem;
+  }
+
+  .ax-location {
+    max-width: 9.5rem;
+    font-size: .58rem;
+  }
+
+  .ax-intro-foot,
+  .ax-closing-foot {
+    font-size: .61rem;
+  }
+
+  .ax-practice {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: .5rem;
+  }
+
+  .ax-practice-main h3 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  .ax-principles li {
+    grid-template-columns: 1.5rem minmax(0, 1fr) 1rem;
+    gap: .65rem;
+  }
+
+  .ax-milestone {
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+    gap: .6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax.ax-motion-ready [data-reveal],
+  .ax [data-reveal],
+  .ax-principle-mark {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
