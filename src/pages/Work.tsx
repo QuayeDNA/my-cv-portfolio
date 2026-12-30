@@ -107,37 +107,39 @@ export function Work() {
 
   return (
     <section id="work" className="pg on">
-      <div className="work-scroll">
-        <ul className="idx">
-          {WORK_PROJECTS.map((project, index) => (
-            <li
-              key={project.slug}
-              style={{ '--i': index, '--ml': OFFSETS[index % OFFSETS.length] } as CSSProperties}
-            >
-              <button
-                type="button"
-                className="work-open"
-                aria-haspopup="dialog"
-                aria-label={`${project.title}, ${project.year}, ${statusLabel(project.status)}`}
-                onMouseEnter={() => setCaption(project.summary)}
-                onFocus={() => setCaption(project.summary)}
-                onClick={() => {
-                  setCaption(project.summary)
-                  setSelected(project)
-                }}
+      <div className="pg-shell work-shell">
+        <div className="work-scroll">
+          <ul className="idx">
+            {WORK_PROJECTS.map((project, index) => (
+              <li
+                key={project.slug}
+                style={{ '--i': index, '--ml': OFFSETS[index % OFFSETS.length] } as CSSProperties}
               >
-                <sup>{String(index + 1).padStart(2, '0')}</sup>
-                <span className="work-name">{project.label}</span>
-                <span className="work-kind">{KIND_LABEL[project.kind]}</span>
-                <em>{statusLabel(project.status)}</em>
-              </button>
-            </li>
-          ))}
-        </ul>
+                <button
+                  type="button"
+                  className="work-open"
+                  aria-haspopup="dialog"
+                  aria-label={`${project.title}, ${project.year}, ${statusLabel(project.status)}`}
+                  onMouseEnter={() => setCaption(project.summary)}
+                  onFocus={() => setCaption(project.summary)}
+                  onClick={() => {
+                    setCaption(project.summary)
+                    setSelected(project)
+                  }}
+                >
+                  <sup>{String(index + 1).padStart(2, '0')}</sup>
+                  <span className="work-name">{project.label}</span>
+                  <span className="work-kind">{KIND_LABEL[project.kind]}</span>
+                  <em>{statusLabel(project.status)}</em>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="cap" aria-live="polite">
+          {caption}
+        </p>
       </div>
-      <p className="cap" aria-live="polite">
-        {caption}
-      </p>
 
       <dialog
         ref={dialogRef}

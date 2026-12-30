@@ -5,10 +5,6 @@
   --ax-yellow: #f2c94c;
   --ax-muted: color-mix(in srgb, var(--ax-ink) 78%, transparent);
   --ax-rule: color-mix(in srgb, var(--ax-ink) 24%, transparent);
-  --ax-pad: clamp(1.25rem, 6vw, 6rem);
-  position: relative;
-  margin-inline: calc(var(--p) * -1);
-  padding: clamp(2.5rem, 7vw, 6.5rem) calc(var(--ax-pad) + var(--p)) clamp(3.5rem, 9vw, 8rem);
   color: var(--ax-ink);
   font-family: var(--font-display, "Funnel Display", system-ui, sans-serif);
 }
@@ -321,10 +317,6 @@
 }
 
 @media (max-width: 760px) {
-  .ax {
-    padding-top: 1.5rem;
-  }
-
   .ax-intro-grid,
   .ax-section {
     grid-template-columns: 1fr;
@@ -387,10 +379,6 @@
 }
 
 @media (max-width: 420px) {
-  .ax {
-    --ax-pad: 1rem;
-  }
-
   .ax-intro-index {
     font-size: .78rem;
   }

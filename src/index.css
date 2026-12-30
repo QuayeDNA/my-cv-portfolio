@@ -165,16 +165,29 @@ button {
 }
 
 .pg {
-  --p: clamp(1.25rem, 5vw, 4rem);
+  --page-max: 90rem;
+  --page-pad-x: clamp(1.25rem, 5vw, 4rem);
+  --page-pad-top: clamp(1.25rem, 4vw, 3rem);
+  --page-pad-bottom: clamp(3rem, 7vw, 6rem);
   position: relative;
   display: none;
   flex: 1;
   flex-direction: column;
-  padding: clamp(1.25rem, 4vw, 3rem) var(--p) 1rem;
 }
 
 .pg.on {
   display: flex;
+}
+
+.pg-shell {
+  position: relative;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-max);
+  flex-direction: column;
+  margin-inline: auto;
+  padding: var(--page-pad-top) var(--page-pad-x) var(--page-pad-bottom);
 }
 
 /* Marquee ---------------------------------------------------------------- */
@@ -233,6 +246,10 @@ button {
 #hello > :not(.lamp) {
   position: relative;
   z-index: 1;
+}
+
+.hello-do {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .lamp {
@@ -741,11 +758,6 @@ button {
 }
 
 @media (max-height: 860px) and (min-width: 641px), (max-height: 700px) and (max-width: 640px) {
-  #hello {
-    padding-top: clamp(1rem, 3.5vh, 2rem);
-    padding-bottom: 0.75rem;
-  }
-
   .hero {
     min-height: clamp(10rem, 36vh, 20rem);
     margin-top: 0.75rem;
@@ -786,6 +798,11 @@ button {
   overflow: hidden;
 }
 
+.work-shell {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .work-scroll {
   flex: 1;
   min-height: 0;
@@ -798,7 +815,7 @@ button {
 }
 
 .idx {
-  margin: 1.5rem 0 1rem;
+  margin: 0 0 1rem;
   padding: 0;
   list-style: none;
 }
@@ -1830,8 +1847,6 @@ button {
   --rs-muted: color-mix(in srgb, var(--rs-ink) 68%, transparent);
   --rs-rule: color-mix(in srgb, var(--rs-ink) 22%, transparent);
   color: var(--rs-ink);
-  padding-top: clamp(1.5rem, 3.5vw, 3.25rem);
-  padding-bottom: clamp(3rem, 7vw, 6rem);
 }
 
 .rs-intro {
@@ -2121,11 +2136,12 @@ button {
 
 @media (max-width: 520px) {
   .rs-intro-top {
-    align-items: flex-start;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
   }
 
   .rs-location {
-    max-width: 10rem;
     line-height: 1.4;
   }
 
@@ -2249,8 +2265,8 @@ button {
 
 .badge {
   position: absolute;
-  top: clamp(0.5rem, 2vw, 1.5rem);
-  right: clamp(1rem, 4vw, 3rem);
+  top: var(--page-pad-top);
+  right: var(--page-pad-x);
   width: clamp(6.5rem, 14vw, 11rem);
   animation: sp 32s linear infinite;
   transform-origin: center;

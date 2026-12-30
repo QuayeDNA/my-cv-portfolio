@@ -2,13 +2,13 @@
    so the greeting, your arrow and the photo gap scale together. Your existing .arrow* CSS and the
    arrow-draw / arrow-fade keyframes (from the earlier lockup) are reused unchanged. */
 .hr {
-    --hr-pad: clamp(1.25rem, 5vw, 5rem);
+    --hr-pad: var(--page-pad-x, clamp(1.25rem, 5vw, 4rem));
     --hr-ph: clamp(18rem, 26vw, 30rem);
     position: relative;
     display: flex;
     align-items: center;
+    width: 100%;
     min-height: calc(100svh - var(--hr-chrome, 3.75rem));
-    padding: clamp(1.25rem, 3.5vh, 2.5rem) var(--hr-pad) clamp(3rem, 7vh, 5rem);
     color: #fff;
     font-family: var(--font-display, "Funnel Display", system-ui, sans-serif);
 }
@@ -219,21 +219,14 @@
     line-height: 1.5;
     color: rgb(244 241 234/0.82);
 }
-/* below desktop the content sits at the top of the hero, so clear the lockup above it */
-@media (max-width: 1023px) {
-    .hr {
-        padding-top: calc(clamp(1.25rem, 3.5vh, 2.5rem) + 2.4rem);
-    }
-}
-
 /* desktop: [greeting + arrow | photo] on the first row, manifesto and subline under the greeting */
 @media (min-width: 1024px) {
     .hr-lock {
-        /* the greeting + arrow (13.4em) fill whatever width the photo column leaves, so the whole thing spans the sheet; also capped by viewport height so short laptops still fit the hero */
+        /* the greeting + arrow (13.4em) fill whatever width the photo column leaves, so the whole thing spans the shell; also capped by viewport height so short laptops still fit the hero */
         --hf: min(
             clamp(
                 1.9rem,
-                calc((100vw - 2 * var(--hr-pad) - var(--hr-ph) - 3rem) / 13.8),
+                calc((min(100vw - 28px, var(--page-max, 90rem)) - 2 * var(--hr-pad) - var(--hr-ph) - 3rem) / 13.8),
                 4.6rem
             ),
             6.9vh

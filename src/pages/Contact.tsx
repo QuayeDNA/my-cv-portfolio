@@ -45,73 +45,75 @@ export function Contact() {
 
   return (
     <section id="contact" className="pg on">
-      <svg className="badge" viewBox="0 0 200 200" aria-hidden="true">
-        <defs>
-          <path id="cp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
-        </defs>
-        <text
-          x="0"
-          y="0"
-          fontSize="15"
-          fontWeight="700"
-          fill="currentColor"
-          fontFamily="Funnel Display"
+      <div className="pg-shell contact-shell">
+        <svg className="badge" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <path id="cp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
+          </defs>
+          <text
+            x="0"
+            y="0"
+            fontSize="15"
+            fontWeight="700"
+            fill="currentColor"
+            fontFamily="Funnel Display"
+          >
+            <textPath href="#cp" textLength={498} lengthAdjust="spacing">
+              Open to remote, hybrid, and on-site work • Accra, GMT •{' '}
+            </textPath>
+          </text>
+        </svg>
+
+        <h1 className="say" aria-label="Say hello.">
+          <span>Say</span>
+          <br />
+          <span>hello.</span>
+        </h1>
+
+        <a
+          id="mail"
+          className="mail"
+          href={`mailto:${EMAIL}`}
+          aria-label={`Email David Quaye at ${EMAIL}`}
+          onPointerMove={liftLetters}
+          onPointerLeave={resetLetters}
+          onBlur={resetLetters}
         >
-          <textPath href="#cp" textLength={498} lengthAdjust="spacing">
-            Open to remote, hybrid, and on-site work • Accra, GMT •{' '}
-          </textPath>
-        </text>
-      </svg>
+          <span id="m1">
+            {Array.from(LOCAL).map((char, index) => (
+              <span key={index} ref={setLetterRef(index)} className="l">
+                {char}
+              </span>
+            ))}
+          </span>
+          <span id="m2">
+            {Array.from(DOMAIN).map((char, index) => (
+              <span key={index} ref={setLetterRef(LOCAL.length + index)} className="l">
+                {char}
+              </span>
+            ))}
+          </span>
+        </a>
 
-      <h1 className="say" aria-label="Say hello.">
-        <span>Say</span>
-        <br />
-        <span>hello.</span>
-      </h1>
+        <div className="mail-actions">
+          <button type="button" className="mail-copy" onClick={copyEmail}>
+            Copy email address
+          </button>
+          <p className="hint" role="status" aria-live="polite">
+            {hint}
+          </p>
+        </div>
 
-      <a
-        id="mail"
-        className="mail"
-        href={`mailto:${EMAIL}`}
-        aria-label={`Email David Quaye at ${EMAIL}`}
-        onPointerMove={liftLetters}
-        onPointerLeave={resetLetters}
-        onBlur={resetLetters}
-      >
-        <span id="m1">
-          {Array.from(LOCAL).map((char, index) => (
-            <span key={index} ref={setLetterRef(index)} className="l">
-              {char}
-            </span>
+        <ul className="routes">
+          {CONTACT_ROUTES.filter((route) => route.label !== 'Write').map((route) => (
+            <li key={route.label}>
+              <a href={route.href} target="_blank" rel="noopener noreferrer">
+                {route.label}
+              </a>
+            </li>
           ))}
-        </span>
-        <span id="m2">
-          {Array.from(DOMAIN).map((char, index) => (
-            <span key={index} ref={setLetterRef(LOCAL.length + index)} className="l">
-              {char}
-            </span>
-          ))}
-        </span>
-      </a>
-
-      <div className="mail-actions">
-        <button type="button" className="mail-copy" onClick={copyEmail}>
-          Copy email address
-        </button>
-        <p className="hint" role="status" aria-live="polite">
-          {hint}
-        </p>
+        </ul>
       </div>
-
-      <ul className="routes">
-        {CONTACT_ROUTES.filter((route) => route.label !== 'Write').map((route) => (
-          <li key={route.label}>
-            <a href={route.href} target="_blank" rel="noopener noreferrer">
-              {route.label}
-            </a>
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }

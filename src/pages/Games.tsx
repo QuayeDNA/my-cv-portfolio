@@ -57,10 +57,9 @@ function GoldIronArtwork() {
 export function Games() {
   return (
     <section id="games" className="pg on games-page">
-      <div className="games-shell">
+      <div className="pg-shell games-shell">
         <header className="games-intro">
           <div className="games-intro-main">
-            <p className="games-overline">DNA-STUDIOS <span>/</span> GAME DEVELOPMENT</p>
             <h1>Worlds in<br /><em>the making.</em></h1>
             <p className="games-intro-copy">Original game projects, each with its own world, rules and visual language.</p>
           </div>

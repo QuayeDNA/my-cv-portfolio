@@ -113,10 +113,9 @@ export function About() {
 
   return (
     <section id="about" className="pg on">
-      <div ref={root} className="ax">
+      <div ref={root} className="pg-shell ax">
         <header className="ax-intro">
           <div className="ax-intro-grid">
-            <p className="ax-intro-index" data-reveal>David Quaye <span aria-hidden="true">·</span> DNA-Studios <span aria-hidden="true">·</span> Accra, Ghana</p>
             <div className="ax-intro-copy" data-reveal>
               <h1>
                 I’m Dave. I make things for people to <span className="ax-highlight">use</span>.
