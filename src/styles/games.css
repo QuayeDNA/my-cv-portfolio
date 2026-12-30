@@ -176,3 +176,25 @@
   .games-ui-specimens { grid-template-columns:1fr; }
 }
 @media (prefers-reduced-motion:reduce) { .games-link { transition:none; } }
+
+
+/* Follow-up polish from rendered preview review */
+.games-featured h2 {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-size: clamp(2.55rem, 5vw, 5.35rem);
+  letter-spacing: -.07em;
+}
+.games-featured { min-width: 0; }
+.games-featured-copy { min-width: 0; }
+@media (max-width: 900px) {
+  .games-featured { grid-template-columns: minmax(0, 1fr); }
+  .games-irr-art { min-height: clamp(340px, 58vw, 520px); }
+  .games-featured h2 { font-size: clamp(3rem, 8vw, 5.5rem); }
+}
+@media (max-width: 680px) {
+  .games-featured h2 { font-size: clamp(3rem, 12vw, 5.1rem); }
+}
+@media (max-width: 380px) {
+  .games-featured h2 { font-size: clamp(2.55rem, 11vw, 3.25rem); }
+}
